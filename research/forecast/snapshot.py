@@ -428,20 +428,34 @@ def settle_snapshots(snapshots: list[dict], final_games: list[dict],
                 continue
             if key in previously_settled or scheduled >= now or created + buffer >= scheduled:
                 continue
-            candidates = by_key.get((f["scheduledEasternDate"],
-                                     canonical(f["home"]), canonical(f["away"])), [])
+            # Neutral-site events may be "home" for ESPN but "away" for
+            # the NCAA schedule. Invert NCAA orientation ONLY if both
+            # sources independently agree on each *named team's* final score.
+            # Ambiguous repeated games and contradictory sources stay pending.
+            direct = by_key.get((f["scheduledEasternDate"],
+                                 canonical(f["home"]), canonical(f["away"])), [])
+            inverse = by_key.get((f["scheduledEasternDate"],
+                                  canonical(f["away"]), canonical(f["home"])), [])
+            candidates = direct + inverse
             if len(candidates) != 1:
                 continue
             game = candidates[0]
+            reverse_venue = bool(inverse)
+            if reverse_venue and verified_finals is None:
+                # Historical/offline legacy settlement has no independent
+                # ESPN identity; only the old exactly oriented rule is safe.
+                continue
+            home_score = game["awayScore"] if reverse_venue else game["homeScore"]
+            away_score = game["homeScore"] if reverse_venue else game["awayScore"]
             if verified_finals is not None:
                 check = verified_finals.get(str(f["eventId"]))
                 if (check is None or check["date"] != f["scheduledEasternDate"] or
-                    check["homeScore"] != game["homeScore"] or
-                    check["awayScore"] != game["awayScore"]):
-                    # No independent final, unexpected score, or changed date.
-                    # Refuse settlement instead of counting provisional scores.
+                    check["homeScore"] != home_score or
+                    check["awayScore"] != away_score):
+                    # A same-team score reversal is an actual source
+                    # conflict, not a venue mismatch. Fail closed.
                     continue
-            outcome = int(game["homeScore"] > game["awayScore"])
+            outcome = int(home_score > away_score)
             p = float(f["homeWinProbability"])
             if not (0 < p < 1):
                 continue
@@ -450,14 +464,17 @@ def settle_snapshots(snapshots: list[dict], final_games: list[dict],
                 "eventId": f["eventId"], "forecastAtUtc": snap["generatedAtUtc"],
                 "scheduledStartUtc": f["scheduledStartUtc"],
                 "actualResultDate": game["date"], "ncaaContestId": game["id"],
-                "home": game["home"], "away": game["away"],
-                "homeScore": game["homeScore"], "awayScore": game["awayScore"],
+                "home": f["home"], "away": f["away"],
+                "homeScore": home_score, "awayScore": away_score,
                 "predictedHome": p, "observedHome": outcome,
                 "brier": round((p-outcome)**2, 7),
                 "logLoss": round(-math.log(p if outcome else 1-p), 7),
                 "winnerCorrect": int((p>.5 and outcome==1) or (p<.5 and outcome==0))
                                  if p != .5 else .5,
-                "settlementPolicy": "exact canonical team pair + Eastern scheduled date",
+                "settlementPolicy": ("NCAA reversed venue with exact ESPN event-ID final "
+                                     "and source-agreed named-team scores on original date"
+                                     if reverse_venue else
+                                     "exact canonical team pair + Eastern scheduled date"),
                 "espnFinalVerified": verified_finals is not None,
                 "independentVerification": ("ESPN STATUS_FINAL / matching NCAA score"
                                              if verified_finals is not None else
