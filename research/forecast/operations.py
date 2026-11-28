@@ -31,11 +31,14 @@ def build_operations(folder:Path,now:datetime|None=None)->dict:
     index_path=folder/"index.json"
     index=json.loads(index_path.read_text(encoding="utf-8")) if index_path.exists() else {}
     changes=(index.get("archiveHealth") or {}).get("observedScheduleChanges") or []
+    review=settlement.get("latestSourceReview") or {}
+    cross_conflicts=(review.get("counts") or {}).get("crossSourceTeamScoreConflict",0)
+    date_conflicts=(review.get("counts") or {}).get("espnNCAAOrScheduledDateMismatch",0)
     # Severity reflects verifiability, not predictive skill; delayed finals
     # alone are a review notice, never an automatic prediction failure.
     status=health["status"]
     state=("degraded" if status in {"stale","source-partial","no-picks-yet","awaiting-first-archive"}
-           else "review" if delays>0 or changes else
+           else "review" if delays>0 or changes or cross_conflicts or date_conflicts else
            "off-season" if status=="off-season" else "operational")
     latest=health.get("lastArchiveUtc")
     return {
@@ -57,6 +60,9 @@ def build_operations(folder:Path,now:datetime|None=None)->dict:
          "detail":f"{len(warnings)} feed-day warnings in last completed archive; unverified source days never become picks"},
         {"name":"Verified-final backlog","state":"review" if delays else "pass",
          "detail":f"{delays} timestamped snapshot entries older than 48h without independently verified settlement"},
+        {"name":"NCAA ↔ ESPN named-team final-score agreement",
+         "state":"review" if cross_conflicts or date_conflicts else "pass",
+         "detail":f"{cross_conflicts} unresolved unique events have contradictory named-team final scores and {date_conflicts} have unresolved source/scheduled date differences. They are never graded without exact independent agreement."},
         {"name":"Rescheduled ESPN start times","state":"review" if changes else "pass",
          "detail":f"{len(changes)} original archived ESPN event IDs have a different listed start in the fetched source; no archived start is overwritten"},
         {"name":"Repeat captures","state":"review" if repeated else "pass",
