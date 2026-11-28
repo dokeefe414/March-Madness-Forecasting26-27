@@ -1,3 +1,17 @@
+## Safer independently verified settlement of ESPN/NCAA games — November 28, 2026
+
+Opposite home/away designation at neutral-site games no longer hides a
+legitimate settled pick **when both providers exactly agree on each named
+team's final score**. True source-score contradictions and ambiguous/different
+dates stay withheld and explicitly reported, rather than arbitrarily
+assigned a winner. The archive rechecks older pending date ranges with a
+bounded rotating ESPN request budget, keeps every original pretipoff snapshot
+immutable, and publishes unique-event source disagreement counts in
+Accuracy & Picks. The active forecast and Elo 3.0 promotion policy are
+unchanged.
+
+[Settlement source reconciliation and audit runbook](docs/settlement-source-reconciliation.md).
+
 ## Elo 3.0 prospective cohort diagnostics — November 25, 2026
 
 Model Lab now separates **all captured** Elo 3.0 predictions from genuinely
