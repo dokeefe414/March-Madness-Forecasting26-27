@@ -20,7 +20,7 @@ def pick(eid="ESPN-1",home="Duke",away="North Carolina"):
     return {"eventId":eid,"home":home,"away":away,
             "scheduledStartUtc":"2026-11-17T01:00:00Z",
             "scheduledEasternDate":FINAL_DAY,
-            "homeWinProbability":.67}
+            "homeWinProbability":.67,"awayWinProbability":.33}
 
 
 def snapshot(predictions=None):
