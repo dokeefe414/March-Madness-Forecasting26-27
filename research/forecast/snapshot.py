@@ -428,20 +428,34 @@ def settle_snapshots(snapshots: list[dict], final_games: list[dict],
                 continue
             if key in previously_settled or scheduled >= now or created + buffer >= scheduled:
                 continue
-            candidates = by_key.get((f["scheduledEasternDate"],
-                                     canonical(f["home"]), canonical(f["away"])), [])
+            # Neutral-site events may be "home" for ESPN but "away" for
+            # the NCAA schedule. Invert NCAA orientation ONLY if both
+            # sources independently agree on each *named team's* final score.
+            # Ambiguous repeated games and contradictory sources stay pending.
+            direct = by_key.get((f["scheduledEasternDate"],
+                                 canonical(f["home"]), canonical(f["away"])), [])
+            inverse = by_key.get((f["scheduledEasternDate"],
+                                  canonical(f["away"]), canonical(f["home"])), [])
+            candidates = direct + inverse
             if len(candidates) != 1:
                 continue
             game = candidates[0]
+            reverse_venue = bool(inverse)
+            if reverse_venue and verified_finals is None:
+                # Historical/offline legacy settlement has no independent
+                # ESPN identity; only the old exactly oriented rule is safe.
+                continue
+            home_score = game["awayScore"] if reverse_venue else game["homeScore"]
+            away_score = game["homeScore"] if reverse_venue else game["awayScore"]
             if verified_finals is not None:
                 check = verified_finals.get(str(f["eventId"]))
                 if (check is None or check["date"] != f["scheduledEasternDate"] or
-                    check["homeScore"] != game["homeScore"] or
-                    check["awayScore"] != game["awayScore"]):
-                    # No independent final, unexpected score, or changed date.
-                    # Refuse settlement instead of counting provisional scores.
+                    check["homeScore"] != home_score or
+                    check["awayScore"] != away_score):
+                    # A same-team score reversal is an actual source
+                    # conflict, not a venue mismatch. Fail closed.
                     continue
-            outcome = int(game["homeScore"] > game["awayScore"])
+            outcome = int(home_score > away_score)
             p = float(f["homeWinProbability"])
             if not (0 < p < 1):
                 continue
@@ -450,14 +464,17 @@ def settle_snapshots(snapshots: list[dict], final_games: list[dict],
                 "eventId": f["eventId"], "forecastAtUtc": snap["generatedAtUtc"],
                 "scheduledStartUtc": f["scheduledStartUtc"],
                 "actualResultDate": game["date"], "ncaaContestId": game["id"],
-                "home": game["home"], "away": game["away"],
-                "homeScore": game["homeScore"], "awayScore": game["awayScore"],
+                "home": f["home"], "away": f["away"],
+                "homeScore": home_score, "awayScore": away_score,
                 "predictedHome": p, "observedHome": outcome,
                 "brier": round((p-outcome)**2, 7),
                 "logLoss": round(-math.log(p if outcome else 1-p), 7),
                 "winnerCorrect": int((p>.5 and outcome==1) or (p<.5 and outcome==0))
                                  if p != .5 else .5,
-                "settlementPolicy": "exact canonical team pair + Eastern scheduled date",
+                "settlementPolicy": ("NCAA reversed venue with exact ESPN event-ID final "
+                                     "and source-agreed named-team scores on original date"
+                                     if reverse_venue else
+                                     "exact canonical team pair + Eastern scheduled date"),
                 "espnFinalVerified": verified_finals is not None,
                 "independentVerification": ("ESPN STATUS_FINAL / matching NCAA score"
                                              if verified_finals is not None else
@@ -504,6 +521,99 @@ def detect_schedule_changes(snapshots: list[dict], scoreboards: list[dict]) -> l
     return sorted(changes.values(),key=lambda r:r["eventId"])[:40]
 
 
+def choose_espn_final_days(today: date, now: datetime,
+                           unresolved_days: set[date],
+                           max_backlog: int = 12) -> list[date]:
+    """Always recheck the last 3 days; round-robin older unresolved dates.
+
+    Unlike selecting the oldest twelve forever, this gives each delayed
+    date a bounded opportunity for an independently verified source revisit.
+    The deterministic six-hour rotation keeps the ESPN request budget fixed.
+    """
+    if now.tzinfo is None or max_backlog < 1:
+        raise ValueError("Final source coverage requires aware time and positive budget")
+    recent = {today - timedelta(days=i) for i in range(1, 4)}
+    backlog = sorted(day for day in unresolved_days
+                     if today-timedelta(days=45) <= day <= today and day not in recent)
+    selected = []
+    if backlog:
+        cursor = (int(now.timestamp()//21600) * max_backlog) % len(backlog)
+        selected = [backlog[(cursor+i) % len(backlog)]
+                    for i in range(min(max_backlog,len(backlog)))]
+    return sorted(recent | set(selected))
+
+
+def review_unsettled_sources(snapshots: list[dict], final_games: list[dict],
+                             settlements: list[dict], now: datetime,
+                             espn: dict[str,dict] | None,
+                             checked_days: list[str] | None) -> dict:
+    """Classify unresolved unique events, never assert missing data is a loss.
+
+    A conflict is only reported when both the ESPN completed event and an
+    NCAA scored game with the same named team pair and date can be checked.
+    This is read-only; it never creates a settlement or changes a forecast.
+    """
+    from collections import Counter
+    if espn is None:
+        return {"status":"no-independent-finals","counts":{},"examples":[],
+                "checkedEspnDays":checked_days or []}
+    done = {str(row["eventId"]) for row in settlements}
+    first:dict[str,dict] = {}
+    for snap in sorted(snapshots,key=lambda x:(x["generatedAtUtc"],x["snapshotId"])):
+        for pred in snap.get("predictions",[]):
+            first.setdefault(str(pred["eventId"]),pred)
+    by_pair:dict[tuple[str,frozenset[str]],list[dict]] = {}
+    for game in final_games:
+        key=(game["date"],frozenset((canonical(game["home"]),canonical(game["away"]))))
+        by_pair.setdefault(key,[]).append(game)
+    checked = set(checked_days or [])
+    counts=Counter()
+    examples=[]
+    considered=0
+    for eid,pred in sorted(first.items()):
+        start=parse_time(pred["scheduledStartUtc"])
+        if eid in done or start+timedelta(hours=5)>now:
+            continue
+        considered+=1
+        day=pred["scheduledEasternDate"]
+        confirm=espn.get(eid)
+        if confirm is None:
+            category=("espnDayNotRechecked" if checked and day not in checked else
+                      "espnFinalAbsentOrNotComplete")
+        elif confirm["date"]!=day:
+            category="espnNCAAOrScheduledDateMismatch"
+        else:
+            matches=by_pair.get((day,frozenset((
+                canonical(pred["home"]),canonical(pred["away"])))),[])
+            if len(matches)!=1:
+                category=("missingNCAAResult" if not matches else
+                          "ambiguousNCAAResult")
+            else:
+                game=matches[0]
+                if canonical(game["home"])==canonical(pred["home"]) and canonical(game["away"])==canonical(pred["away"]):
+                    home_score,away_score=game["homeScore"],game["awayScore"]
+                    venue="aligned"
+                elif canonical(game["home"])==canonical(pred["away"]) and canonical(game["away"])==canonical(pred["home"]):
+                    home_score,away_score=game["awayScore"],game["homeScore"]
+                    venue="reversed"
+                else:
+                    raise ValueError("Unordered NCAA pair failed identity check")
+                category=("crossSourceTeamScoreConflict"
+                          if (home_score,away_score)!=(confirm["homeScore"],confirm["awayScore"])
+                          else "independentlyMatchedButPending"+venue.capitalize())
+        counts[category]+=1
+        if len(examples)<25 and category in (
+          "crossSourceTeamScoreConflict","missingNCAAResult",
+          "espnNCAAOrScheduledDateMismatch","ambiguousNCAAResult"):
+            examples.append({"eventId":eid,"home":pred["home"],"away":pred["away"],
+                             "originalGameDate":day,"issue":category})
+    return {"status":"read-only-source-review","uniquePastGamesConsidered":considered,
+            "counts":dict(sorted(counts.items())),
+            "checkedEspnDays":sorted(checked),
+            "examples":examples,
+            "policy":"All counts are unresolved unique first-published ESPN events with listed start >=5 hours ago. Absence of a final in a checked day is not proof no game occurred. Cross-source score conflict is quarantined, not a loss or an inferred winner."}
+
+
 def _existing(path: Path) -> list[dict]:
     return [json.loads(f.read_text(encoding="utf-8")) for f in sorted(path.glob("*.json"))]
 
@@ -519,7 +629,8 @@ def _write_json(path: Path, data: dict) -> None:
 def write_ledger(out_dir: Path, snapshot: dict, finals: list[dict], now: datetime,
                  verified_finals: dict[str,dict] | None = None,
                  source_warnings: list[str] | None = None,
-                 schedule_changes: list[dict] | None = None) -> dict:
+                 schedule_changes: list[dict] | None = None,
+                 checked_final_dates: list[str] | None = None) -> dict:
     """Append-only source-based archives; index is a replaceable derived view."""
     folder = Path(out_dir)
     snapshot_dir, settlement_dir = folder / "snapshots", folder / "settlements"
@@ -550,6 +661,8 @@ def write_ledger(out_dir: Path, snapshot: dict, finals: list[dict], now: datetim
         "winnerAccuracy": round(sum(r["winnerCorrect"] for r in combined) / len(combined), 6) if combined else None,
     }
     forward = summarize_forward(all_snapshots,combined)
+    source_review = review_unsettled_sources(all_snapshots,finals,combined,now,
+                                           verified_finals,checked_final_dates)
     index = {
         "schemaVersion": 1, "generatedAtUtc": now.isoformat().replace("+00:00", "Z"),
         "uniqueGames": forward,
@@ -564,6 +677,7 @@ def write_ledger(out_dir: Path, snapshot: dict, finals: list[dict], now: datetim
             "independentFinalVerification": verified_finals is not None,
             "completedEspnEventsChecked": len(verified_finals or {}),
             "sourceWarnings": source_warnings or [],
+            "settlementSourceReview": source_review,
             "status": ("source-partial" if source_warnings else
                        "no-pregame-forecasts" if not all_snapshots else "recording"),
             "policy": "No final settlement without completed ESPN and same-score NCAA evidence",
@@ -619,10 +733,16 @@ def main() -> None:
     today = now.astimezone(LOCAL).date()
     source_warnings: list[str] = []
     schedule_changes: list[dict] = []
+    checked_final_dates:list[str] = []
     if args.scoreboard_json:
         fixture_data = json.loads(args.scoreboard_json.read_text(encoding="utf-8"))
         scoreboards = fixture_data if isinstance(fixture_data, list) else [fixture_data]
         finals_scoreboards = scoreboards
+        checked_final_dates = sorted({
+            parse_time(event["date"]).astimezone(LOCAL).date().isoformat()
+            for board in finals_scoreboards for event in board.get("events",[])
+            if event.get("date")
+        })
     else:
         # Revisit unresolved scheduled dates, including previously delayed
         # independently unverified finals, with a bounded lookback and API budget.
@@ -637,11 +757,10 @@ def main() -> None:
             and today - timedelta(days=45) <=
                 date.fromisoformat(pred["scheduledEasternDate"]) <= today
         }
-        # Always check recent finals, plus up to 12 oldest unresolved dates.
-        # This caps the external ESPN source request budget per run.
-        completed_dates = sorted((past_days and set(sorted(past_days)[:12]) or set()) | {
-            today - timedelta(days=i) for i in range(1,4)
-        })
+        # Keep the recent three days on every run; rotate the other 12
+        # checks across all unresolved older days. Old missing/conflicting
+        # games no longer starve recently unresolved games indefinitely.
+        completed_dates = choose_espn_final_days(today, now, past_days)
         by_date = {}
         for day in sorted(set(dates + completed_dates)):
             try:
@@ -650,6 +769,7 @@ def main() -> None:
                 source_warnings.append(f"{day.isoformat()}: {type(exc).__name__}")
         scoreboards = [by_date[day] for day in dates if day in by_date]
         finals_scoreboards = [by_date[day] for day in completed_dates if day in by_date]
+        checked_final_dates = [day.isoformat() for day in completed_dates if day in by_date]
         if not scoreboards:
             raise RuntimeError("All scheduled ESPN fixture checks failed; no false archive created")
         schedule_changes = detect_schedule_changes(all_old, list(by_date.values()))
@@ -665,7 +785,8 @@ def main() -> None:
     confirmations = independently_verified_finals(finals_scoreboards)
     index = write_ledger(args.out_dir, forecast, finals, now,
                          verified_finals=confirmations, source_warnings=source_warnings,
-                         schedule_changes=schedule_changes)
+                         schedule_changes=schedule_changes,
+                         checked_final_dates=checked_final_dates)
     print(f"Pregame futures: {len(forecast['predictions'])} "
           f"(unmatched {forecast['coverage']['unmatchedOrAmbiguous']}). "
           f"Settled archive predictions: {index['scores']['settledPredictions']}. "

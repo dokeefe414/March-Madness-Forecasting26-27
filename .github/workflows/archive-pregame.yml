@@ -78,6 +78,36 @@ jobs:
         env:
           PYTHONPATH: research
         run: python -m forecast.snapshot --ratings web/public/current/2027.json --games web/public/current/2027-games.json --online-model web/public/current/2027-online-model.json --state-space web/public/current/2027-state-space.json --opponent-model web/public/current/2027-opponents.json --ensemble-model web/public/current/forward-ensemble.json --elo3-boxes web/public/current/2027-box-games.json --out-dir web/public/forecasts
+      - name: Report latest independently verified source settlement reconciliation
+        env:
+          PYTHONPATH: research
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          index=json.loads(Path("web/public/forecasts/index.json").read_text())
+          health=index["archiveHealth"]
+          audit=health["settlementSourceReview"]
+          assert audit["status"]=="read-only-source-review"
+          counts=audit["counts"]
+          assert all(type(n) is int and n>=0 for n in counts.values())
+          assert sum(counts.values())==audit["uniquePastGamesConsidered"]
+          lines=[
+              f"New independently confirmed settlement records: {health['verifiedNewSettlements']}",
+              f"ESPN days successfully checked: {len(audit['checkedEspnDays'])}",
+              f"Unresolved unique past events reviewed: {audit['uniquePastGamesConsidered']}",
+              f"Contradictory team scores withheld: {counts.get('crossSourceTeamScoreConflict',0)}",
+              f"Original-date disagreements withheld: {counts.get('espnNCAAOrScheduledDateMismatch',0)}",
+              f"No matching NCAA result: {counts.get('missingNCAAResult',0)}",
+          ]
+          note=chr(10).join(lines)
+          print(note)
+          path=os.environ.get("GITHUB_STEP_SUMMARY")
+          if path:
+              with open(path,"a",encoding="utf-8") as stream:
+                  stream.write("### Independent final-score reconciliation"+chr(10)+chr(10)+note+chr(10))
+          PY
       - name: Audit source timestamps, forecast buffer and score arithmetic
         env:
           PYTHONPATH: research

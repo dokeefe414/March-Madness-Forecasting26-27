@@ -50,6 +50,10 @@ def settlement_diagnostics(folder:Path,now:datetime|None=None)->dict:
             "settledUniqueGames":forward.get("settledUniqueGames",0),
             "counters":counters,
             "pendingUniqueEvents":len(unique),
+            "latestSourceReview":((data.get("archiveHealth") or {}).get(
+                "settlementSourceReview") or
+                {"status":"not-yet-archived","counts":{},"examples":[],
+                 "checkedEspnDays":[]}),
             "oldestDelayed":sorted((r for r in unique.values() if r["status"]=="delayedOver48h"),
                                    key=lambda r:r["scheduledStartUtc"])[:25],
             "policy":"Descriptive delays since scheduled tipoff, not confirmation of actual game completion. No speculative settlement or changed probabilities."}
