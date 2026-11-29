@@ -1224,6 +1224,19 @@
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
+      "away": "Buffalo",
+      "awayEspnTeamId": "2084",
+      "awayScore": 69,
+      "date": "2026-11-28",
+      "eventId": "401911032",
+      "firstObservedAtUtc": "2026-11-29T01:57:59.122906Z",
+      "home": "Towson",
+      "homeEspnTeamId": "119",
+      "homeScore": 73,
+      "scheduledStartUtc": "2026-11-28T20:30:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
       "away": "Cincinnati",
       "awayEspnTeamId": "2132",
       "awayScore": 95,
@@ -1393,6 +1406,19 @@
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
+      "away": "VMI",
+      "awayEspnTeamId": "2678",
+      "awayScore": 87,
+      "date": "2026-11-28",
+      "eventId": "401911242",
+      "firstObservedAtUtc": "2026-11-29T01:57:59.122906Z",
+      "home": "Richmond",
+      "homeEspnTeamId": "257",
+      "homeScore": 89,
+      "scheduledStartUtc": "2026-11-28T23:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
       "away": "High Point",
       "awayEspnTeamId": "2272",
       "awayScore": 68,
@@ -1533,6 +1559,19 @@
       "homeEspnTeamId": "261",
       "homeScore": 84,
       "scheduledStartUtc": "2026-11-22T00:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
+      "away": "Brown",
+      "awayEspnTeamId": "225",
+      "awayScore": 72,
+      "date": "2026-11-28",
+      "eventId": "401911312",
+      "firstObservedAtUtc": "2026-11-29T01:57:59.122906Z",
+      "home": "Air Force",
+      "homeEspnTeamId": "2005",
+      "homeScore": 83,
+      "scheduledStartUtc": "2026-11-28T20:00:00Z",
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
@@ -1897,6 +1936,19 @@
       "homeEspnTeamId": "44",
       "homeScore": 64,
       "scheduledStartUtc": "2026-11-27T21:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
+      "away": "UMass Lowell",
+      "awayEspnTeamId": "2349",
+      "awayScore": 63,
+      "date": "2026-11-28",
+      "eventId": "401912214",
+      "firstObservedAtUtc": "2026-11-29T01:57:59.122906Z",
+      "home": "American",
+      "homeEspnTeamId": "44",
+      "homeScore": 60,
+      "scheduledStartUtc": "2026-11-28T21:00:00Z",
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
@@ -2576,6 +2628,45 @@
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
+      "away": "UC Irvine",
+      "awayEspnTeamId": "300",
+      "awayScore": 83,
+      "date": "2026-11-28",
+      "eventId": "401917548",
+      "firstObservedAtUtc": "2026-11-29T01:57:59.122906Z",
+      "home": "Seattle U",
+      "homeEspnTeamId": "2547",
+      "homeScore": 80,
+      "scheduledStartUtc": "2026-11-28T22:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
+      "away": "Northern Colo.",
+      "awayEspnTeamId": "2458",
+      "awayScore": 66,
+      "date": "2026-11-28",
+      "eventId": "401917549",
+      "firstObservedAtUtc": "2026-11-29T01:57:59.122906Z",
+      "home": "San Diego",
+      "homeEspnTeamId": "301",
+      "homeScore": 78,
+      "scheduledStartUtc": "2026-11-28T21:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
+      "away": "Utah Tech",
+      "awayEspnTeamId": "3101",
+      "awayScore": 52,
+      "date": "2026-11-28",
+      "eventId": "401917550",
+      "firstObservedAtUtc": "2026-11-29T01:57:59.122906Z",
+      "home": "Santa Clara",
+      "homeEspnTeamId": "2541",
+      "homeScore": 79,
+      "scheduledStartUtc": "2026-11-29T00:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
       "away": "San Francisco",
       "awayEspnTeamId": "2539",
       "awayScore": 73,
@@ -2677,6 +2768,19 @@
       "homeEspnTeamId": "2046",
       "homeScore": 73,
       "scheduledStartUtc": "2026-11-21T20:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
+      "away": "Austin Peay",
+      "awayEspnTeamId": "2046",
+      "awayScore": 86,
+      "date": "2026-11-28",
+      "eventId": "401917954",
+      "firstObservedAtUtc": "2026-11-29T01:57:59.122906Z",
+      "home": "Furman",
+      "homeEspnTeamId": "231",
+      "homeScore": 90,
+      "scheduledStartUtc": "2026-11-28T21:00:00Z",
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
@@ -3616,6 +3720,19 @@
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
+      "away": "Northern Ariz.",
+      "awayEspnTeamId": "2464",
+      "awayScore": 67,
+      "date": "2026-11-28",
+      "eventId": "401920139",
+      "firstObservedAtUtc": "2026-11-29T01:57:59.122906Z",
+      "home": "CSU Bakersfield",
+      "homeEspnTeamId": "2934",
+      "homeScore": 61,
+      "scheduledStartUtc": "2026-11-28T22:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
       "away": "Cal St. Fullerton",
       "awayEspnTeamId": "2239",
       "awayScore": 71,
@@ -3639,6 +3756,19 @@
       "homeEspnTeamId": "2502",
       "homeScore": 75,
       "scheduledStartUtc": "2026-11-22T22:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
+      "away": "Weber St.",
+      "awayEspnTeamId": "2692",
+      "awayScore": 92,
+      "date": "2026-11-28",
+      "eventId": "401920160",
+      "firstObservedAtUtc": "2026-11-29T01:57:59.122906Z",
+      "home": "Cal St. Fullerton",
+      "homeEspnTeamId": "2239",
+      "homeScore": 102,
+      "scheduledStartUtc": "2026-11-28T22:00:00Z",
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
@@ -4029,6 +4159,19 @@
       "homeEspnTeamId": "2752",
       "homeScore": 71,
       "scheduledStartUtc": "2026-11-27T16:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
+      "away": "San Jose St.",
+      "awayEspnTeamId": "23",
+      "awayScore": 81,
+      "date": "2026-11-28",
+      "eventId": "401920436",
+      "firstObservedAtUtc": "2026-11-29T01:57:59.122906Z",
+      "home": "Utah Valley",
+      "homeEspnTeamId": "3084",
+      "homeScore": 66,
+      "scheduledStartUtc": "2026-11-28T21:00:00Z",
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
@@ -5085,6 +5228,19 @@
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
+      "away": "Delaware",
+      "awayEspnTeamId": "48",
+      "awayScore": 69,
+      "date": "2026-11-28",
+      "eventId": "401920906",
+      "firstObservedAtUtc": "2026-11-29T01:57:59.122906Z",
+      "home": "Stony Brook",
+      "homeEspnTeamId": "2619",
+      "homeScore": 74,
+      "scheduledStartUtc": "2026-11-28T21:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
       "away": "NIU",
       "awayEspnTeamId": "2459",
       "awayScore": 72,
@@ -5108,6 +5264,19 @@
       "homeEspnTeamId": "2565",
       "homeScore": 65,
       "scheduledStartUtc": "2026-11-26T00:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
+      "away": "NIU",
+      "awayEspnTeamId": "2459",
+      "awayScore": 72,
+      "date": "2026-11-28",
+      "eventId": "401920917",
+      "firstObservedAtUtc": "2026-11-29T01:57:59.122906Z",
+      "home": "Eastern Ill.",
+      "homeEspnTeamId": "2197",
+      "homeScore": 68,
+      "scheduledStartUtc": "2026-11-28T20:00:00Z",
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
@@ -5147,6 +5316,19 @@
       "homeEspnTeamId": "2415",
       "homeScore": 74,
       "scheduledStartUtc": "2026-11-25T00:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
+      "away": "Drexel",
+      "awayEspnTeamId": "2182",
+      "awayScore": 70,
+      "date": "2026-11-28",
+      "eventId": "401920924",
+      "firstObservedAtUtc": "2026-11-29T01:57:59.122906Z",
+      "home": "Mount St. Mary's",
+      "homeEspnTeamId": "116",
+      "homeScore": 60,
+      "scheduledStartUtc": "2026-11-28T21:00:00Z",
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
@@ -5329,6 +5511,19 @@
       "homeEspnTeamId": "140",
       "homeScore": 72,
       "scheduledStartUtc": "2026-11-25T01:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
+      "away": "Southeast Mo. St.",
+      "awayEspnTeamId": "2546",
+      "awayScore": 83,
+      "date": "2026-11-28",
+      "eventId": "401921009",
+      "firstObservedAtUtc": "2026-11-29T01:57:59.122906Z",
+      "home": "Kansas City",
+      "homeEspnTeamId": "140",
+      "homeScore": 91,
+      "scheduledStartUtc": "2026-11-28T20:00:00Z",
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
@@ -5706,6 +5901,19 @@
       "homeEspnTeamId": "219",
       "homeScore": 61,
       "scheduledStartUtc": "2026-11-27T23:40:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
+      "away": "Bucknell",
+      "awayEspnTeamId": "2083",
+      "awayScore": 68,
+      "date": "2026-11-28",
+      "eventId": "401921186",
+      "firstObservedAtUtc": "2026-11-29T01:57:59.122906Z",
+      "home": "Penn",
+      "homeEspnTeamId": "219",
+      "homeScore": 83,
+      "scheduledStartUtc": "2026-11-28T23:00:00Z",
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
@@ -6996,6 +7204,19 @@
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
+      "away": "Maine",
+      "awayEspnTeamId": "311",
+      "awayScore": 82,
+      "date": "2026-11-28",
+      "eventId": "401923305",
+      "firstObservedAtUtc": "2026-11-29T01:57:59.122906Z",
+      "home": "Lafayette",
+      "homeEspnTeamId": "322",
+      "homeScore": 73,
+      "scheduledStartUtc": "2026-11-28T21:30:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
       "away": "New Hampshire",
       "awayEspnTeamId": "160",
       "awayScore": 47,
@@ -7295,6 +7516,19 @@
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
+      "away": "Merrimack",
+      "awayEspnTeamId": "2771",
+      "awayScore": 65,
+      "date": "2026-11-28",
+      "eventId": "401924811",
+      "firstObservedAtUtc": "2026-11-29T01:57:59.122906Z",
+      "home": "Hofstra",
+      "homeEspnTeamId": "2275",
+      "homeScore": 54,
+      "scheduledStartUtc": "2026-11-28T20:30:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
       "away": "Niagara",
       "awayEspnTeamId": "315",
       "awayScore": 103,
@@ -7386,6 +7620,19 @@
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
+      "away": "UTRGV",
+      "awayEspnTeamId": "292",
+      "awayScore": 76,
+      "date": "2026-11-28",
+      "eventId": "401924913",
+      "firstObservedAtUtc": "2026-11-29T01:57:59.122906Z",
+      "home": "UNLV",
+      "homeEspnTeamId": "2439",
+      "homeScore": 99,
+      "scheduledStartUtc": "2026-11-28T20:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
       "away": "Wyoming",
       "awayEspnTeamId": "2751",
       "awayScore": 76,
@@ -7461,6 +7708,19 @@
       "homeEspnTeamId": "2320",
       "homeScore": 87,
       "scheduledStartUtc": "2026-11-24T23:30:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
+      "away": "McNeese",
+      "awayEspnTeamId": "2377",
+      "awayScore": 54,
+      "date": "2026-11-28",
+      "eventId": "401925033",
+      "firstObservedAtUtc": "2026-11-29T01:57:59.122906Z",
+      "home": "Louisiana",
+      "homeEspnTeamId": "309",
+      "homeScore": 49,
+      "scheduledStartUtc": "2026-11-28T21:00:00Z",
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
@@ -8218,6 +8478,32 @@
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
+      "away": "Tennessee Tech",
+      "awayEspnTeamId": "2635",
+      "awayScore": 95,
+      "date": "2026-11-28",
+      "eventId": "401926218",
+      "firstObservedAtUtc": "2026-11-29T01:57:59.122906Z",
+      "home": "Eastern Ky.",
+      "homeEspnTeamId": "2198",
+      "homeScore": 70,
+      "scheduledStartUtc": "2026-11-28T21:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
+      "away": "Denver",
+      "awayEspnTeamId": "2172",
+      "awayScore": 54,
+      "date": "2026-11-28",
+      "eventId": "401926229",
+      "firstObservedAtUtc": "2026-11-29T01:57:59.122906Z",
+      "home": "New Mexico St.",
+      "homeEspnTeamId": "166",
+      "homeScore": 65,
+      "scheduledStartUtc": "2026-11-28T20:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
       "away": "Lehigh",
       "awayEspnTeamId": "2329",
       "awayScore": 43,
@@ -8361,6 +8647,19 @@
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
+      "away": "Liberty",
+      "awayEspnTeamId": "2335",
+      "awayScore": 80,
+      "date": "2026-11-28",
+      "eventId": "401926796",
+      "firstObservedAtUtc": "2026-11-29T01:57:59.122906Z",
+      "home": "UNCW",
+      "homeEspnTeamId": "350",
+      "homeScore": 83,
+      "scheduledStartUtc": "2026-11-28T20:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
       "away": "Col. of Charleston",
       "awayEspnTeamId": "232",
       "awayScore": 70,
@@ -8475,6 +8774,19 @@
       "homeEspnTeamId": "68",
       "homeScore": 88,
       "scheduledStartUtc": "2026-11-27T22:30:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
+      "away": "Drake",
+      "awayEspnTeamId": "2181",
+      "awayScore": 82,
+      "date": "2026-11-28",
+      "eventId": "401927367",
+      "firstObservedAtUtc": "2026-11-29T01:57:59.122906Z",
+      "home": "North Dakota St.",
+      "homeEspnTeamId": "2449",
+      "homeScore": 70,
+      "scheduledStartUtc": "2026-11-28T23:00:00Z",
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
@@ -8894,6 +9206,19 @@
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
+      "away": "Toledo",
+      "awayEspnTeamId": "2649",
+      "awayScore": 64,
+      "date": "2026-11-28",
+      "eventId": "401928848",
+      "firstObservedAtUtc": "2026-11-29T01:57:59.122906Z",
+      "home": "Valparaiso",
+      "homeEspnTeamId": "2674",
+      "homeScore": 74,
+      "scheduledStartUtc": "2026-11-28T20:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
       "away": "UIC",
       "awayEspnTeamId": "82",
       "awayScore": 67,
@@ -8998,6 +9323,19 @@
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
+      "away": "Western Ill.",
+      "awayEspnTeamId": "2710",
+      "awayScore": 57,
+      "date": "2026-11-28",
+      "eventId": "401929048",
+      "firstObservedAtUtc": "2026-11-29T01:57:59.122906Z",
+      "home": "Coastal Carolina",
+      "homeEspnTeamId": "324",
+      "homeScore": 60,
+      "scheduledStartUtc": "2026-11-28T20:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
       "away": "Texas Southern",
       "awayEspnTeamId": "2640",
       "awayScore": 51,
@@ -9008,6 +9346,19 @@
       "homeEspnTeamId": "21",
       "homeScore": 97,
       "scheduledStartUtc": "2026-11-19T03:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
+      "away": "North Texas",
+      "awayEspnTeamId": "249",
+      "awayScore": 71,
+      "date": "2026-11-28",
+      "eventId": "401929172",
+      "firstObservedAtUtc": "2026-11-29T01:57:59.122906Z",
+      "home": "Boise St.",
+      "homeEspnTeamId": "68",
+      "homeScore": 84,
+      "scheduledStartUtc": "2026-11-28T20:30:00Z",
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
@@ -9255,6 +9606,19 @@
       "homeEspnTeamId": "233",
       "homeScore": 86,
       "scheduledStartUtc": "2026-11-25T19:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
+      "away": "South Alabama",
+      "awayEspnTeamId": "6",
+      "awayScore": 82,
+      "date": "2026-11-28",
+      "eventId": "401929413",
+      "firstObservedAtUtc": "2026-11-29T01:57:59.122906Z",
+      "home": "South Dakota St.",
+      "homeEspnTeamId": "2571",
+      "homeScore": 72,
+      "scheduledStartUtc": "2026-11-28T23:00:00Z",
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
