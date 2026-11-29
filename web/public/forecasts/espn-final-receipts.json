@@ -5046,6 +5046,19 @@
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
+      "away": "Merrimack",
+      "awayEspnTeamId": "2771",
+      "awayScore": 54,
+      "date": "2026-11-29",
+      "eventId": "401920776",
+      "firstObservedAtUtc": "2026-11-29T19:09:22.569969Z",
+      "home": "Colgate",
+      "homeEspnTeamId": "2142",
+      "homeScore": 61,
+      "scheduledStartUtc": "2026-11-29T17:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
       "away": "Southeastern La.",
       "awayEspnTeamId": "2545",
       "awayScore": 69,
@@ -7331,6 +7344,19 @@
       "homeEspnTeamId": "322",
       "homeScore": 73,
       "scheduledStartUtc": "2026-11-28T21:30:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
+      "away": "Niagara",
+      "awayEspnTeamId": "315",
+      "awayScore": 89,
+      "date": "2026-11-29",
+      "eventId": "401923306",
+      "firstObservedAtUtc": "2026-11-29T19:09:22.569969Z",
+      "home": "Maine",
+      "homeEspnTeamId": "311",
+      "homeScore": 80,
+      "scheduledStartUtc": "2026-11-29T17:00:00Z",
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
