@@ -1,0 +1,41 @@
+name: Isolated March 2027 research
+on:
+  pull_request:
+    paths:
+      - 'research/forecast/march_*.py'
+      - 'research/tests/test_march_strength.py'
+      - '.github/workflows/march-research.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  march-research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Regression tests
+        env:
+          PYTHONPATH: research
+        run: python -m unittest discover -s research/tests -p test_march_strength.py -v
+      - name: Fetch source-aligned scores and possession boxes (read only)
+        env:
+          PYTHONPATH: research
+        run: |
+          python -m forecast.live --out research/outputs/march/2027.json --games-out research/outputs/march/2027-games.json --box-out research/outputs/march/2027-source-game-boxes.json --skip-espn
+      - name: Evaluate March research
+        env:
+          PYTHONPATH: research
+        run: |
+          python -m forecast.march_strength --current research/outputs/march --out research/outputs/march/march-strength.json --summary-limit 24
+      - name: Assert no production or archive files changed
+        run: git diff --exit-code -- web/public/forecasts web/app web/components
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: march-2027-research
+          path: research/outputs/march/
+          if-no-files-found: warn
