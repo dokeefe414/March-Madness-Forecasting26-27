@@ -1,3 +1,7 @@
+## Shared Elo 3.0 power boards — November 30, 2026
+
+Teams and 2027 Pulse now use a shared source-validated Elo 3.0 display ranking, with a consistent original game-aware fallback. Original Elo trajectories and matchup probabilities retain their original inputs; Model Lab comparisons and archived predictions are unchanged. [Display contract and regression test](docs/unified-power-ranking.md).
+
 ## March 2027 model strengthening research — November 30, 2026
 
 An isolated research action evaluates verified raw box enrichment, historical ESPN identity priors, opponent-adjusted latent skills, chronological tuning/calibration, adaptive ensemble reconstruction and prediction failure diagnostics. It publishes research artifacts only; production and the archive are unchanged. See [research protocol and limitations](docs/march-strengthening-2026-11-30.md).
