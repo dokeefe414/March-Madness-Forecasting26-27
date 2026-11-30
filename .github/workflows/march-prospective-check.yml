@@ -1,0 +1,72 @@
+name: March prospective source and shadow checks
+on:
+  pull_request:
+    paths:
+      - 'research/forecast/march_*.py'
+      - 'research/forecast/native_factors.py'
+      - 'research/forecast/live.py'
+      - 'research/forecast/snapshot.py'
+      - 'research/tests/test_march_prospective.py'
+      - '.github/workflows/march-prospective-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  march:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run March causal and immutable ledger tests
+        env:
+          PYTHONPATH: research
+        run: python -m unittest discover -s research/tests -p 'test_march*.py' -v
+      - name: Fetch real source scores and native box pairs without writing archive
+        env:
+          PYTHONPATH: research
+        run: python -m forecast.live --out research/outputs/prospective/ratings.json --games-out research/outputs/prospective/games.json --box-out research/outputs/prospective/legacy-boxes.json --research-box-out research/outputs/prospective/boxes.json --skip-espn
+      - name: Resolve historical season identities
+        env:
+          PYTHONPATH: research
+        run: python -m forecast.march_identity --ratings research/outputs/prospective/ratings.json --out research/outputs/prospective/priors.json
+      - name: Real-source shadow smoke test (NOT archived predictions)
+        env:
+          PYTHONPATH: research
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from datetime import date,datetime,timedelta,timezone
+          from forecast.march_pregame import MarchPregame
+          from forecast.march_forward import read_first
+          folder=Path("research/outputs/prospective")
+          load=lambda n:json.loads((folder/n).read_text())
+          ratings,games,boxes,prior=map(load,("ratings.json","games.json","boxes.json","priors.json"))
+          now=datetime.now(timezone.utc)
+          rows,_,_=read_first(Path("web/public/forecasts"),now)
+          model=MarchPregame(ratings,games,boxes,prior,rows,now)
+          day=(date.fromisoformat(ratings["lastGameDate"])+timedelta(days=1)).isoformat()
+          teams=sorted(ratings["teams"],key=lambda t:-(t["wins"]+t["losses"]))
+          sample=model.predict(teams[0]["name"],teams[1]["name"],day,False,.6)
+          assert sample["fourFactorGames"]>0
+          assert sample["trainedThroughDate"]<day and sample["automaticPromotion"] is False
+          assert "efficiency" in sample["probabilities"] and "factors" in sample["probabilities"] and "score" in sample["probabilities"]
+          assert sample["ensemble"]["weights"]["production"]>=.6
+          print("Real-source smoke (not prospective evidence):",json.dumps(sample))
+          (folder/"shadow-smoke.json").write_text(json.dumps(sample,indent=2))
+          PY
+      - name: Grade only already-archived first picks
+        env:
+          PYTHONPATH: research
+        run: python -m forecast.march_forward --ledger web/public/forecasts --boxes research/outputs/prospective/boxes.json --priors research/outputs/prospective/priors.json --out research/outputs/prospective/march-forward.json
+      - name: Verify the original archive was not changed
+        run: git diff --exit-code -- web/public/forecasts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: march-prospective-research
+          path: research/outputs/prospective/
+          if-no-files-found: warn
