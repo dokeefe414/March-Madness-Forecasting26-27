@@ -17,6 +17,7 @@ from datetime import timedelta
 from pathlib import Path
 
 from .snapshot import BUFFER_MINUTES, parse_time
+from .march_forward import validate_research
 
 
 def _read_all(folder: Path) -> list[tuple[Path, dict]]:
@@ -132,6 +133,8 @@ def audit_ledger(folder: Path) -> dict:
                     abs((home_points-away_points)-margin)>.11 or
                     abs((home_points+away_points)-total)>.11):
                     raise ValueError(f"Frozen score arithmetic mismatch: {key}")
+            if pred.get("marchResearch") is not None:
+                validate_research(pred["marchResearch"],pred,snap)
             original[key] = (snap, pred)
     scored: list[dict] = []
     seen: set[str] = set()
