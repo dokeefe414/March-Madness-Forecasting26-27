@@ -1041,3 +1041,38 @@ test("v2.7 Elo2 refuses mismatched research timestamps instead of misleading rat
   await expect(studio).toContainText("different retrieval timestamps");
   await expect(studio.locator(".ev2-table tbody tr")).toHaveCount(0);
 });
+
+
+test("Teams and Pulse share Elo3 order and rating, with original forecast inputs and atomic fallback",async ({page})=>{
+ const stamp="2026-11-29T12:00:00Z";
+ const team=(id:string,name:string,rank:number,rating:number,projectedRating:number)=>({teamId:id,name,rank,rating,projectedRating,trend:9,wins:6,losses:2,history:[1500,rating]});
+ const original=[team("a","Alpha",1,1600,1690),team("b","Beta",2,1500,1510)];
+ let stale=false;
+ const json=(x:unknown)=>({contentType:"application/json",body:JSON.stringify(x)});
+ await page.route("**/current/2027.json",r=>r.fulfill(json({season:2027,mode:"current",retrievedAtUtc:stamp,lastGameDate:"2026-11-28",teams:original})));
+ await page.route("**/current/elo-v3-teams.json",r=>r.fulfill(json({schemaVersion:1,season:2027,model:"elo3",retrievedAtUtc:stale?"2026-11-28T12:00:00Z":stamp,lastGameDate:"2026-11-28",
+ teams:[{teamId:"b",name:"Beta",rank:1,rating:1642},{teamId:"a",name:"Alpha",rank:2,rating:1534}]})));
+ await page.route("**/current/2027-games.json",r=>r.fulfill(json({games:[]})));
+ await page.route("**/current/upcoming.json",r=>r.fulfill(json({games:[]})));
+ await page.goto("/?view=teams");
+ await expect(page.locator(".v12-team-scroll button").first()).toContainText("Beta");
+ await expect(page.locator(".v12-team-scroll button").first()).toContainText("1642");
+ await expect(page.locator(".v12-team-scroll button").nth(1)).toContainText("1534");
+ await page.goto("/?view=current");
+ await expect(page.locator(".live-ranking-row").first()).toContainText("Beta");
+ await expect(page.locator(".live-ranking-row").first()).toContainText("1642");
+ await expect(page.locator(".live-ranking-row").nth(1)).toContainText("1534");
+ await expect(page.locator(".live-rating")).toContainText("1642");
+ await expect(page.getByText("Original game-aware Elo history (reference)")).toBeVisible();
+ // Beta vs Alpha must still use 1500 vs 1600, not the reversed display ratings.
+ await expect(page.locator(".live-probability")).toContainText("36.0%");
+ stale=true;
+ await page.reload();
+ await expect(page.locator(".live-ranking-row").first()).toContainText("Alpha");
+ await expect(page.locator(".live-ranking-row").first()).toContainText("1600");
+ await expect(page.getByText(/Elo 3.0 is unavailable or out of sync/)).toBeVisible();
+ await page.goto("/?view=teams");
+ await expect(page.locator(".v12-team-scroll button").first()).toContainText("Alpha");
+ await expect(page.locator(".v12-team-scroll button").first()).toContainText("1600");
+ await expect(page.getByText(/Elo 3.0 is unavailable or out of sync/)).toBeVisible();
+});
