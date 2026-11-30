@@ -1,3 +1,7 @@
+## March 2027 prospective model competition — November 30, 2026
+
+Separate frozen native Four Factors, efficiency-only, verified-prior Elo and possession-score candidates enter the existing pretipoff archive only for future captures. Daily paired competition, score uncertainty and identity coverage appear in Model Lab; production predictions and prior snapshots remain unchanged. [Research protocol](docs/march-prospective-competition.md).
+
 ## Shared Elo 3.0 power boards — November 30, 2026
 
 Teams and 2027 Pulse now use a shared source-validated Elo 3.0 display ranking, with a consistent original game-aware fallback. Original Elo trajectories and matchup probabilities retain their original inputs; Model Lab comparisons and archived predictions are unchanged. [Display contract and regression test](docs/unified-power-ranking.md).

@@ -29,6 +29,8 @@ from .forward_ensemble import candidate as ensemble_candidate, validate_for_fixt
 from .performance import summarize_forward
 from .score_shadow import score_shadow
 from .elo_v3_shadow import Elo3Pregame
+from .march_pregame import MarchPregame
+from .march_forward import read_first
 
 ESPN_BASE = "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard"
 LOCAL = ZoneInfo("America/New_York")
@@ -160,7 +162,8 @@ def forecast_scheduled(scoreboards: list[dict], ratings: dict,
                        opponent_model: dict | None = None,
                        ensemble_model: dict | None = None,
                        scored_games: list[dict] | None = None,
-                       elo3_shadow: Elo3Pregame | None = None) -> dict:
+                       elo3_shadow: Elo3Pregame | None = None,
+                       march_shadow: MarchPregame | None = None) -> dict:
     """Strict as-of future-start verification and source identity matching."""
     generated_at = generated_at.astimezone(timezone.utc)
     retrieved = parse_time(ratings["retrievedAtUtc"])
@@ -311,6 +314,13 @@ def forecast_scheduled(scoreboards: list[dict], ratings: dict,
             elo3_result = (elo3_shadow.predict(home["name"],away["name"],
                                                future_eastern_day,neutral)
                            if elo3_shadow is not None else None)
+            march_result=None
+            if march_shadow is not None:
+                try:
+                    march_result=march_shadow.predict(home["name"],away["name"],future_eastern_day,neutral,round(p,7))
+                except (ValueError,KeyError,TypeError,ArithmeticError) as exc:
+                    # Research failure never withholds a valid production pick.
+                    print("Optional March shadow withheld:",event_id,type(exc).__name__)
             unique[event_id] = {
                 "eventId": event_id, "scheduledStartUtc": starts.isoformat().replace("+00:00", "Z"),
                 "scheduledEasternDate": starts.astimezone(LOCAL).date().isoformat(),
@@ -323,6 +333,7 @@ def forecast_scheduled(scoreboards: list[dict], ratings: dict,
                 "baselineHomeWinProbability":round(baseline,7),
                 "elo3HomeWinProbability":round(elo3_result[0],7) if elo3_result else None,
                 "elo3Research":elo3_result[1] if elo3_result else None,
+                "marchResearch":march_result,
                 "challengerHomeWinProbability":round(challenger,7) if challenger is not None else None,
                 "stateSpaceHomeWinProbability":round(state_probability,7) if state_probability is not None else None,
                 "opponentAdjustedHomeWinProbability":round(opponent_probability,7) if opponent_probability is not None else None,
@@ -702,6 +713,8 @@ def main() -> None:
     parser.add_argument("--ratings", type=Path, default=Path("web/public/current/2027.json"))
     parser.add_argument("--elo3-boxes", type=Path,
                         help="Same-source 2027 paired boxes; activates immutable Elo3 pretipoff challenger")
+    parser.add_argument("--march-boxes",type=Path,help="Optional separate native Four Factors artifact")
+    parser.add_argument("--march-priors",type=Path,help="Optional season-verified prior artifact")
     parser.add_argument("--games", type=Path, default=Path("web/public/current/2027-games.json"),
                         help="Exact accepted scored games from the same source retrieval as ratings")
     parser.add_argument("--online-model", type=Path, help="Current-source 2027 chronologically retrained model JSON")
@@ -722,6 +735,14 @@ def main() -> None:
     elo3_shadow = (Elo3Pregame(ratings,games_file,
                    json.loads(args.elo3_boxes.read_text(encoding="utf-8")))
                    if args.elo3_boxes else None)
+    march_shadow=None
+    if args.march_boxes and args.march_boxes.exists():
+        try:
+            prior=json.loads(args.march_priors.read_text()) if args.march_priors and args.march_priors.exists() else None
+            rows,_,_=read_first(args.out_dir,now)
+            march_shadow=MarchPregame(ratings,games_file,json.loads(args.march_boxes.read_text()),prior,rows,now)
+        except (OSError,ValueError,KeyError,TypeError,ArithmeticError) as exc:
+            print("Optional March pretipoff model unavailable:",type(exc).__name__)
     online_model = json.loads(args.online_model.read_text(encoding="utf-8")) if args.online_model else None
     state_space = json.loads(args.state_space.read_text(encoding="utf-8")) if args.state_space else None
     opponent_model = json.loads(args.opponent_model.read_text(encoding="utf-8")) if args.opponent_model else None
@@ -776,7 +797,7 @@ def main() -> None:
     forecast = forecast_scheduled(scoreboards, ratings, now, online_model=online_model,
                                   state_space=state_space, opponent_model=opponent_model,
                                   ensemble_model=ensemble_model, scored_games=scored_games,
-                                  elo3_shadow=elo3_shadow)
+                                  elo3_shadow=elo3_shadow,march_shadow=march_shadow)
     if args.finals_csv:
         finals_text = args.finals_csv.read_text(encoding="utf-8-sig")
     else:

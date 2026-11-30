@@ -28,6 +28,7 @@ from .selection import build_watchlist
 from .division import GROUP_SEASONS_URL, TEAM_MEMBERSHIP_URL, ALIASES_URL, CROSSWALK_URL, parse_division_members, parse_ncaa_aliases, parse_ncaa_espn_ids, annotate_division
 from .dynamics import regime_features
 from .possession_research import source_game_boxes
+from .native_factors import enrich_native
 
 SOURCE_URL = (
     "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/"
@@ -389,6 +390,7 @@ def main() -> None:
     parser.add_argument("--out", type=Path, default=Path("web/public/current/2027.json"))
     parser.add_argument("--games-out", type=Path, help="Save the exact accepted source games with snapshot timestamp for causal in-season training")
     parser.add_argument("--box-out", type=Path, help="Save exact source-linked two-sided box-game rows, or honest unavailable status")
+    parser.add_argument("--research-box-out", type=Path, help="Separate same-retrieval native Four Factors artifact; never changes legacy boxes")
     parser.add_argument("--espn-scoreboards-json", type=Path,
                         help="Offline list of ESPN scoreboard JSON objects; never access web")
     parser.add_argument("--espn-receipts-path", type=Path,
@@ -522,10 +524,19 @@ def main() -> None:
         }
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(output, indent=2) + "\n", encoding="utf-8")
-    if args.box_out:
+    if args.box_out or args.research_box_out:
         box_report = source_game_boxes(games, verified["box_csv"], output["retrievedAtUtc"])
-        args.box_out.parent.mkdir(parents=True, exist_ok=True)
-        args.box_out.write_text(json.dumps(box_report, indent=2) + "\n", encoding="utf-8")
+        if args.box_out:
+            args.box_out.parent.mkdir(parents=True, exist_ok=True)
+            args.box_out.write_text(json.dumps(box_report, indent=2) + "\n", encoding="utf-8")
+        if args.research_box_out:
+            try:
+                raw=verified["box_csv"]
+                enriched=enrich_native(games,box_report,raw,output) if raw is not None else box_report
+                args.research_box_out.parent.mkdir(parents=True,exist_ok=True)
+                args.research_box_out.write_text(json.dumps(enriched,indent=2)+"\n",encoding="utf-8")
+            except (ValueError,KeyError,TypeError,OSError) as exc:
+                print("Optional native research boxes unavailable:",type(exc).__name__)
     if args.games_out:
         args.games_out.parent.mkdir(parents=True, exist_ok=True)
         args.games_out.write_text(json.dumps({

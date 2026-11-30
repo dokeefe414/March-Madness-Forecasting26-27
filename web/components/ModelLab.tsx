@@ -13,6 +13,7 @@ import EloV2Comparison from "./EloV2Comparison";
 import EloV3Evidence from "./EloV3Evidence";
 import EloV3BoxEvidence from "./EloV3BoxEvidence";
 import EloV3ProspectiveEvidence from "./EloV3ProspectiveEvidence";
+import MarchForwardEvidence from "./MarchForwardEvidence";
 
 const base=process.env.NEXT_PUBLIC_BASE_PATH||"";
 type Paired={pairedGames:number;pairedDates:number;baselineEloBrier:number|null;
@@ -109,6 +110,7 @@ export default function ModelLab({onOpenGames,onOpenAccuracy}:{onOpenGames?:()=>
    <EloV3Evidence/>
    <EloV3BoxEvidence/>
    <EloV3ProspectiveEvidence/>
+   <MarchForwardEvidence/>
    <ApPollComparison/>
    {!loaded?<p className="premium-empty" role="status">Reading source-linked experiment and archive reports…</p>:<>
    <div className="ml-metrics">

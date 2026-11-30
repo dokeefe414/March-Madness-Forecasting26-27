@@ -88,7 +88,13 @@ jobs:
       - name: Validate and build 2027 NCAA-source results
         env:
           PYTHONPATH: research
-        run: python -m forecast.live --model-report web/public/research/benchmark.json --out web/public/current/2027.json --games-out web/public/current/2027-games.json --box-out web/public/current/2027-box-games.json --espn-receipts-path web/public/forecasts/espn-final-receipts.json
+        run: python -m forecast.live --model-report web/public/research/benchmark.json --out web/public/current/2027.json --games-out web/public/current/2027-games.json --box-out web/public/current/2027-box-games.json --research-box-out web/public/current/2027-native-box-games.json --espn-receipts-path web/public/forecasts/espn-final-receipts.json
+      - name: Resolve optional historical NCAA-to-ESPN prior identities
+        continue-on-error: true
+        timeout-minutes: 4
+        env:
+          PYTHONPATH: research
+        run: python -m forecast.march_identity --ratings web/public/current/2027.json --out web/public/current/march-priors.json
       - name: Publish source-matched Elo 3.0 team rankings
         env:
           PYTHONPATH: research
@@ -137,6 +143,11 @@ jobs:
         env:
           PYTHONPATH: research
         run: python -m forecast.accuracy_research --ledger web/public/forecasts --out web/public/current/accuracy-research.json
+      - name: Publish daily March prospective model competition
+        continue-on-error: true
+        env:
+          PYTHONPATH: research
+        run: python -m forecast.march_forward --ledger web/public/forecasts --boxes web/public/current/2027-native-box-games.json --priors web/public/current/march-priors.json --out web/public/current/march-forward.json
       - name: Build independently auditable settlement backlog report
         env:
           PYTHONPATH: research
