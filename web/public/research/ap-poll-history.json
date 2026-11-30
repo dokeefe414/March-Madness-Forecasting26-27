@@ -912,6 +912,460 @@
         "Rank comparisons are among source-linked rated 2027 Division I programs, not all rated opponents.",
         "Existing immutable historical poll comparisons never change after the first successful capture."
       ]
+    },
+    {
+      "pollKey": "AP-2027-2026-11-30",
+      "sourceWeekStart": "2026-11-30",
+      "sourceWeekNumber": 5,
+      "capturedAtUtc": "2026-11-30T20:08:23.967119Z",
+      "eloGameCutoffDate": "2026-11-29",
+      "eloModelVersion": "source-aware-game-elo-v2-espn-final",
+      "sourcePollName": "AP Top 25",
+      "ncaaPlusEspnRatedGamesThroughCutoff": 1628,
+      "divisionIRatedProgramsAtCutoff": 365,
+      "matchedApTeams": 25,
+      "missingApTeams": 0,
+      "status": "ready",
+      "top25Overlap": 10,
+      "top10Overlap": 3,
+      "meanAbsoluteRankGap": 28.52,
+      "spearmanWithinMatched": 0.28154,
+      "teams": [
+        {
+          "apRank": 1,
+          "apName": "Cougars",
+          "espnTeamId": "248",
+          "eloRank": 5,
+          "elo": 1610.2,
+          "eloTeamName": "Houston",
+          "eloGames": 8,
+          "rankGap": 4,
+          "eloTop25": true
+        },
+        {
+          "apRank": 2,
+          "apName": "Cavaliers",
+          "espnTeamId": "258",
+          "eloRank": 2,
+          "elo": 1622.9,
+          "eloTeamName": "Virginia",
+          "eloGames": 9,
+          "rankGap": 0,
+          "eloTop25": true
+        },
+        {
+          "apRank": 3,
+          "apName": "Gators",
+          "espnTeamId": "57",
+          "eloRank": 27,
+          "elo": 1582.0,
+          "eloTeamName": "Florida",
+          "eloGames": 8,
+          "rankGap": 24,
+          "eloTop25": false
+        },
+        {
+          "apRank": 4,
+          "apName": "Fighting Illini",
+          "espnTeamId": "356",
+          "eloRank": 26,
+          "elo": 1583.7,
+          "eloTeamName": "Illinois",
+          "eloGames": 8,
+          "rankGap": 22,
+          "eloTop25": false
+        },
+        {
+          "apRank": 5,
+          "apName": "Longhorns",
+          "espnTeamId": "251",
+          "eloRank": 7,
+          "elo": 1604.7,
+          "eloTeamName": "Texas",
+          "eloGames": 8,
+          "rankGap": 2,
+          "eloTop25": true
+        },
+        {
+          "apRank": 6,
+          "apName": "Wildcats",
+          "espnTeamId": "12",
+          "eloRank": 22,
+          "elo": 1584.6,
+          "eloTeamName": "Arizona",
+          "eloGames": 8,
+          "rankGap": 16,
+          "eloTop25": true
+        },
+        {
+          "apRank": 7,
+          "apName": "Cardinals",
+          "espnTeamId": "97",
+          "eloRank": 11,
+          "elo": 1594.4,
+          "eloTeamName": "Louisville",
+          "eloGames": 8,
+          "rankGap": 4,
+          "eloTop25": true
+        },
+        {
+          "apRank": 8,
+          "apName": "Spartans",
+          "espnTeamId": "127",
+          "eloRank": 57,
+          "elo": 1563.3,
+          "eloTeamName": "Michigan St.",
+          "eloGames": 7,
+          "rankGap": 49,
+          "eloTop25": false
+        },
+        {
+          "apRank": 9,
+          "apName": "Red Raiders",
+          "espnTeamId": "2641",
+          "eloRank": 40,
+          "elo": 1575.2,
+          "eloTeamName": "Texas Tech",
+          "eloGames": 8,
+          "rankGap": 31,
+          "eloTop25": false
+        },
+        {
+          "apRank": 10,
+          "apName": "Jayhawks",
+          "espnTeamId": "2305",
+          "eloRank": 64,
+          "elo": 1558.3,
+          "eloTeamName": "Kansas",
+          "eloGames": 8,
+          "rankGap": 54,
+          "eloTop25": false
+        },
+        {
+          "apRank": 11,
+          "apName": "Volunteers",
+          "espnTeamId": "2633",
+          "eloRank": 28,
+          "elo": 1581.6,
+          "eloTeamName": "Tennessee",
+          "eloGames": 8,
+          "rankGap": 17,
+          "eloTop25": false
+        },
+        {
+          "apRank": 12,
+          "apName": "Commodores",
+          "espnTeamId": "238",
+          "eloRank": 8,
+          "elo": 1601.2,
+          "eloTeamName": "Vanderbilt",
+          "eloGames": 8,
+          "rankGap": -4,
+          "eloTop25": true
+        },
+        {
+          "apRank": 13,
+          "apName": "Blue Devils",
+          "espnTeamId": "150",
+          "eloRank": 121,
+          "elo": 1535.9,
+          "eloTeamName": "Duke",
+          "eloGames": 7,
+          "rankGap": 108,
+          "eloTop25": false
+        },
+        {
+          "apRank": 14,
+          "apName": "Bruins",
+          "espnTeamId": "26",
+          "eloRank": 34,
+          "elo": 1578.5,
+          "eloTeamName": "UCLA",
+          "eloGames": 8,
+          "rankGap": 20,
+          "eloTop25": false
+        },
+        {
+          "apRank": 15,
+          "apName": "Red Storm",
+          "espnTeamId": "2599",
+          "eloRank": 44,
+          "elo": 1571.3,
+          "eloTeamName": "St. John's (NY)",
+          "eloGames": 8,
+          "rankGap": 29,
+          "eloTop25": false
+        },
+        {
+          "apRank": 16,
+          "apName": "Huskies",
+          "espnTeamId": "41",
+          "eloRank": 170,
+          "elo": 1518.1,
+          "eloTeamName": "UConn",
+          "eloGames": 6,
+          "rankGap": 154,
+          "eloTop25": false
+        },
+        {
+          "apRank": 17,
+          "apName": "Tigers",
+          "espnTeamId": "99",
+          "eloRank": 6,
+          "elo": 1609.1,
+          "eloTeamName": "LSU",
+          "eloGames": 8,
+          "rankGap": -11,
+          "eloTop25": true
+        },
+        {
+          "apRank": 18,
+          "apName": "Cornhuskers",
+          "espnTeamId": "158",
+          "eloRank": 16,
+          "elo": 1589.4,
+          "eloTeamName": "Nebraska",
+          "eloGames": 7,
+          "rankGap": -2,
+          "eloTop25": true
+        },
+        {
+          "apRank": 19,
+          "apName": "Hoosiers",
+          "espnTeamId": "84",
+          "eloRank": 10,
+          "elo": 1600.3,
+          "eloTeamName": "Indiana",
+          "eloGames": 8,
+          "rankGap": -9,
+          "eloTop25": true
+        },
+        {
+          "apRank": 20,
+          "apName": "Hurricanes",
+          "espnTeamId": "2390",
+          "eloRank": 37,
+          "elo": 1575.7,
+          "eloTeamName": "Miami (FL)",
+          "eloGames": 9,
+          "rankGap": 17,
+          "eloTop25": false
+        },
+        {
+          "apRank": 21,
+          "apName": "Cougars",
+          "espnTeamId": "252",
+          "eloRank": 42,
+          "elo": 1574.3,
+          "eloTeamName": "BYU",
+          "eloGames": 8,
+          "rankGap": 21,
+          "eloTop25": false
+        },
+        {
+          "apRank": 22,
+          "apName": "Trojans",
+          "espnTeamId": "30",
+          "eloRank": 35,
+          "elo": 1577.9,
+          "eloTeamName": "Southern California",
+          "eloGames": 8,
+          "rankGap": 13,
+          "eloTop25": false
+        },
+        {
+          "apRank": 23,
+          "apName": "Rebels",
+          "espnTeamId": "145",
+          "eloRank": 31,
+          "elo": 1579.8,
+          "eloTeamName": "Ole Miss",
+          "eloGames": 7,
+          "rankGap": 8,
+          "eloTop25": false
+        },
+        {
+          "apRank": 24,
+          "apName": "Crimson Tide",
+          "espnTeamId": "333",
+          "eloRank": 97,
+          "elo": 1545.1,
+          "eloTeamName": "Alabama",
+          "eloGames": 8,
+          "rankGap": 73,
+          "eloTop25": false
+        },
+        {
+          "apRank": 25,
+          "apName": "Panthers",
+          "espnTeamId": "221",
+          "eloRank": 4,
+          "elo": 1610.9,
+          "eloTeamName": "Pittsburgh",
+          "eloGames": 8,
+          "rankGap": -21,
+          "eloTop25": true
+        }
+      ],
+      "eloTop25": [
+        {
+          "eloRank": 1,
+          "team": "Texas St.",
+          "espnTeamId": "326",
+          "elo": 1625.4
+        },
+        {
+          "eloRank": 2,
+          "team": "Virginia",
+          "espnTeamId": "258",
+          "elo": 1622.9
+        },
+        {
+          "eloRank": 3,
+          "team": "Oregon St.",
+          "espnTeamId": "204",
+          "elo": 1612.4
+        },
+        {
+          "eloRank": 4,
+          "team": "Pittsburgh",
+          "espnTeamId": "221",
+          "elo": 1610.9
+        },
+        {
+          "eloRank": 5,
+          "team": "Houston",
+          "espnTeamId": "248",
+          "elo": 1610.2
+        },
+        {
+          "eloRank": 6,
+          "team": "LSU",
+          "espnTeamId": "99",
+          "elo": 1609.1
+        },
+        {
+          "eloRank": 7,
+          "team": "Texas",
+          "espnTeamId": "251",
+          "elo": 1604.7
+        },
+        {
+          "eloRank": 8,
+          "team": "Vanderbilt",
+          "espnTeamId": "238",
+          "elo": 1601.2
+        },
+        {
+          "eloRank": 9,
+          "team": "High Point",
+          "espnTeamId": "2272",
+          "elo": 1600.6
+        },
+        {
+          "eloRank": 10,
+          "team": "Indiana",
+          "espnTeamId": "84",
+          "elo": 1600.3
+        },
+        {
+          "eloRank": 11,
+          "team": "Louisville",
+          "espnTeamId": "97",
+          "elo": 1594.4
+        },
+        {
+          "eloRank": 12,
+          "team": "UC Santa Barbara",
+          "espnTeamId": "2540",
+          "elo": 1592.3
+        },
+        {
+          "eloRank": 13,
+          "team": "Notre Dame",
+          "espnTeamId": "87",
+          "elo": 1591.1
+        },
+        {
+          "eloRank": 14,
+          "team": "Virginia Tech",
+          "espnTeamId": "259",
+          "elo": 1590.2
+        },
+        {
+          "eloRank": 15,
+          "team": "Cincinnati",
+          "espnTeamId": "2132",
+          "elo": 1590.0
+        },
+        {
+          "eloRank": 16,
+          "team": "Nebraska",
+          "espnTeamId": "158",
+          "elo": 1589.4
+        },
+        {
+          "eloRank": 17,
+          "team": "Miami (OH)",
+          "espnTeamId": "193",
+          "elo": 1588.7
+        },
+        {
+          "eloRank": 18,
+          "team": "Furman",
+          "espnTeamId": "231",
+          "elo": 1588.4
+        },
+        {
+          "eloRank": 19,
+          "team": "UNCW",
+          "espnTeamId": "350",
+          "elo": 1587.6
+        },
+        {
+          "eloRank": 20,
+          "team": "St. Bonaventure",
+          "espnTeamId": "179",
+          "elo": 1586.0
+        },
+        {
+          "eloRank": 21,
+          "team": "Georgia",
+          "espnTeamId": "61",
+          "elo": 1584.8
+        },
+        {
+          "eloRank": 22,
+          "team": "Arizona",
+          "espnTeamId": "12",
+          "elo": 1584.6
+        },
+        {
+          "eloRank": 23,
+          "team": "Utah St.",
+          "espnTeamId": "328",
+          "elo": 1584.5
+        },
+        {
+          "eloRank": 24,
+          "team": "Wichita St.",
+          "espnTeamId": "2724",
+          "elo": 1583.9
+        },
+        {
+          "eloRank": 25,
+          "team": "Grand Canyon",
+          "espnTeamId": "2253",
+          "elo": 1583.7
+        }
+      ],
+      "limitations": [
+        "AP is a voted ranking, not the truth for game prediction accuracy.",
+        "Elo replay uses only games with dates before the AP edition week. Backfilled game results may have been published after the poll; this is not a time-stamped prospective prediction.",
+        "Unmatched schools are not assigned a fictitious Elo rank; incomplete coverage suppresses agreement metrics.",
+        "Rank comparisons are among source-linked rated 2027 Division I programs, not all rated opponents.",
+        "Existing immutable historical poll comparisons never change after the first successful capture."
+      ]
     }
   ],
   "policy": "First valid ESPN-transmitted AP edition is frozen by source week. Compare to before-week Elo replays; source-aligned ESPN IDs only. NOT model training, promotion or independently graded forecast accuracy."
