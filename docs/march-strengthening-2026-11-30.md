@@ -45,3 +45,11 @@ production model replacement, or guaranteed accuracy improvement. Before
 promotion, expand verified box coverage, inspect identity proof and evaluate
 candidate-specific live first picks with existing model-readiness gates.
 Historical replay and reconstructed ensembles are not live prospective scores.
+
+## Real-source follow-up
+The initial run exposed the observed NCAA columns `tpm` and `to`, not `fg3m`
+and `tov`. The independent research path now validates and maps the native
+columns against both teams' exact points before using ESPN as a fallback.
+Historical schedules also audit direct source-provided ESPN IDs if present;
+conflicts with season-valid alias evidence are excluded. These source-linked
+statistics remain distinct from independently verified ESPN final receipts.

@@ -1,6 +1,6 @@
 import unittest
 from datetime import datetime, timezone, timedelta
-from forecast.march_sources import parse_summary, historical_games, header_audit
+from forecast.march_sources import parse_summary, historical_games, header_audit, native_factors
 from forecast.march_strength import replay, adaptive, current_tune, factor_signal, FIELDS, calibrate, metrics
 
 CONFIG=(18.,40.,350.,12.,12.,.55)
@@ -95,3 +95,11 @@ class MarchStrengthTests(unittest.TestCase):
         self.assertAlmostEqual(calibrate(.8,1),.8)
         self.assertLess(calibrate(.8,1.5),.8)
         self.assertEqual(metrics([{"p":.5,"y":1}],"p")["accuracy"],.5)
+
+    def test_native_aliases(self):
+        row=dict(fga="60",fgm="25",tpm="5",tpa="20",ftm="15",fta="20",
+                 to="10",orb="10",drb="20",pts="70",d_pts="65")
+        self.assertEqual(native_factors(row,70,65)["fg3m"],5)
+        self.assertEqual(native_factors(row,70,65)["tov"],10)
+        with self.assertRaises(ValueError):
+            native_factors(row,70,66)

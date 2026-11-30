@@ -7,7 +7,7 @@ from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from .march_sources import enrich, historical_sources, header_audit
+from .march_sources import enrich, enrich_native, historical_sources, header_audit
 from .efficiency import BOX_URL
 from .live import fetch_csv
 
@@ -268,7 +268,7 @@ def adaptive(rows):
         known=[r for r in rows if r["date"]<row["date"] and r["settled"]<row["at"]
                and all(f in r["p"] for f in available)]
         local=[r for r in known if regime(r)==regime(row)]
-        train=local if len(local)>=60 and len({r["date"] for r in local})>=8 else known
+        train=local if len(local)>=80 and len({r["date"] for r in local})>=8 else known
         candidate=row["elo"]; weights={FIELDS[0]:1.}
         if available and len(train)>=80 and len({r["date"] for r in train})>=8:
             # Inverse-error weighted experts; shrink toward the incumbent,
@@ -317,11 +317,13 @@ def main():
     if games["retrievedAtUtc"]!=ratings["retrievedAtUtc"] or len(games["games"])!=ratings["regularSeasonGames"]:
         raise ValueError("Current source manifest mismatch")
     records=games["games"]
-    enriched=enrich(a.ledger,ratings,records,boxes,a.summary_limit)
     try:
-        headers=header_audit(fetch_csv(BOX_URL))
+        raw=fetch_csv(BOX_URL)
+        headers=header_audit(raw)
+        boxes=enrich_native(records,boxes,raw,ratings)
     except (OSError,ValueError) as exc:
         headers={"status":"unavailable","error":type(exc).__name__}
+    enriched=enrich(a.ledger,ratings,records,boxes,a.summary_limit)
     try:
         past,history=historical_sources()
     except (OSError,ValueError,KeyError) as exc:
@@ -340,7 +342,7 @@ def main():
     archive=adaptive(frozen_rows(a.ledger))
     report={"schemaVersion":1,"researchOnly":True,"automaticPromotion":False,
             "generatedAtUtc":datetime.now(timezone.utc).isoformat(),"sourceHeaders":headers,
-            "boxSupplement":enriched["supplementAudit"],"completeFourFactorGames":enriched["completeFourFactorGames"],
+            "nativeFactorAudit":enriched.get("nativeFactorAudit"),"boxSupplement":enriched["supplementAudit"],"completeFourFactorGames":enriched["completeFourFactorGames"],
             "historicalIdentity":history,"currentIdentityGames":len(current),"currentScoreGames":len(records),
             "verifiedPriorTeams":len(set(priors)&set(current_ids.values())),
             "historicalTuning":season_tune(past),
@@ -357,6 +359,9 @@ def main():
     a.out.write_text(json.dumps(report,indent=2,allow_nan=False)+"\n")
     a.out.with_name("march-enriched-boxes.json").write_text(json.dumps(enriched,indent=2,allow_nan=False)+"\n")
     print("March research:",len(archive),"verified first picks;",enriched["completeFourFactorGames"],"complete factor games")
+    print("Native coverage",json.dumps(report["nativeFactorAudit"]))
+    print("Historical coverage",json.dumps(report["historicalIdentity"]))
+    print("Verified prior teams",report["verifiedPriorTeams"])
 
 
 if __name__=="__main__":
