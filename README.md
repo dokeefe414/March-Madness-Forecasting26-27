@@ -1,3 +1,7 @@
+## March 2027 model strengthening research — November 30, 2026
+
+An isolated research action evaluates verified raw box enrichment, historical ESPN identity priors, opponent-adjusted latent skills, chronological tuning/calibration, adaptive ensemble reconstruction and prediction failure diagnostics. It publishes research artifacts only; production and the archive are unchanged. See [research protocol and limitations](docs/march-strengthening-2026-11-30.md).
+
 ## Safer independently verified settlement of ESPN/NCAA games — November 28, 2026
 
 Opposite home/away designation at neutral-site games no longer hides a

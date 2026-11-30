@@ -129,7 +129,8 @@ def fetch_summary(event):
 
 
 def enrich(ledger, ratings, games, boxes, limit=24, fetch=fetch_summary):
-    if ratings["retrievedAtUtc"] != boxes["retrievedAtUtc"]:
+    if (ratings["retrievedAtUtc"] != boxes["retrievedAtUtc"] or boxes.get("season")!=2027
+            or boxes.get("acceptedScoreGames")!=len(games) or boxes.get("sourceUrl")!=BOX_URL):
         raise ValueError("Mismatched box/ratings source retrieval")
     if not 0 <= limit <= 100:
         raise ValueError("Bounded request budget required")
@@ -137,6 +138,11 @@ def enrich(ledger, ratings, games, boxes, limit=24, fetch=fetch_summary):
     by_id = {str(b["id"]):b for b in json.loads(json.dumps(boxes))["games"]}
     if len(by_id)!=len(boxes["games"]):
         raise ValueError("Duplicate paired box")
+    scored={str(g["id"]):g for g in games}
+    for contest,b in by_id.items():
+        g=scored.get(contest)
+        if not g or any(b[k]!=g[k] for k in ("home","away","date")):
+            raise ValueError("Paired box game identity mismatch")
     eligible = [r for r in verified_requests(ledger, ratings, games)
                 if r["contest"] in by_id and not all(by_id[r["contest"]][s].get("factors")
                                                     for s in ("homeBox","awayBox"))]

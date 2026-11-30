@@ -20,6 +20,28 @@ def prob(gap):
     return 1/(1+10**(-max(-2000.,min(2000.,gap))/400))
 
 
+def calibrate(p,t):
+    z=math.log(p/(1-p))/t
+    return 1/(1+math.exp(-z))
+
+
+def fit_temperature(rows):
+    if len(rows)<100 or len({r["date"] for r in rows})<7:
+        return 1.
+    return min((.8,1.,1.25,1.5),key=lambda t:sum((calibrate(r["candidate"],t)-r["y"])**2 for r in rows)/len(rows)+.0005*(t-1)**2)
+
+
+def factor_signal(b,opponent):
+    f,o=b.get("factors"),opponent.get("factors")
+    if not f or not o:
+        return None
+    try:
+        v=(f["fgm"]+.5*f["fg3m"])/f["fga"]-f["tov"]/b["poss"]+.2*f["orb"]/max(1,f["orb"]+o["drb"])+.1*f["fta"]/f["fga"]
+    except (KeyError,ZeroDivisionError,TypeError):
+        return None
+    return v if math.isfinite(v) and -.5<=v<=1.5 else None
+
+
 def metrics(rows, field):
     if not rows:
         return {"games":0,"brier":None,"logLoss":None,"accuracy":None,"ece":None}
@@ -43,6 +65,7 @@ def replay(games, boxes, config, priors=None):
     # Offense and defense (positive defense means points prevented), pace,
     # observed possessions and independent posterior variances.
     state=defaultdict(lambda:[0.,0.,70.,0.,324.,324.])
+    factors=defaultdict(lambda:[0.,0])
     grouped=defaultdict(list)
     seen=set()
     for g in games:
@@ -64,7 +87,11 @@ def replay(games, boxes, config, priors=None):
             uncertainty=1/(1+(hs[4]+hs[5]+as_[4]+as_[5])/1200)
             pace=(hs[2]+as_[2])/140
             gap=(hs[0]+hs[1]-as_[0]-as_[1])*pace*reliability*uncertainty
-            candidate=prob(rating[h]-rating[a]+venue+scale*gap)
+            fh,fa=factors[h],factors[a]
+            fact=0.
+            if min(fh[1],fa[1])>=3:
+                fact=max(-1.,min(1.,5*(fh[0]/(fh[1]+8)-fa[0]/(fa[1]+8))))
+            candidate=prob(rating[h]-rating[a]+venue+scale*(gap+fact))
             result.append({"id":g["id"],"date":day,"y":y,"elo":base,"candidate":candidate,
                            "priorBoxEligible":min(hs[3],as_[3])>=180})
             movement=k*(y-base)*min(1.6,.8+abs(g["homeScore"]-g["awayScore"])/30)
@@ -77,8 +104,9 @@ def replay(games, boxes, config, priors=None):
                     if not 30<=poss<=180 or not 25<=b["off"]<=250 or not 25<=b["def"]<=250:
                         raise ValueError("Invalid possession box")
                     # Remove opponent's prior defensive/offensive effect.
+                    other=box["awayBox"] if t==h else box["homeBox"]
                     obs[t].append((b["off"]-100+state[o][1],
-                                   100-b["def"]+state[o][0],poss))
+                                   100-b["def"]+state[o][0],poss,factor_signal(b,other)))
         for team,v in delta.items():
             rating[team]+=v
         for team,values in obs.items():
@@ -92,12 +120,17 @@ def replay(games, boxes, config, priors=None):
                 s[4+j]=max(1.,(1-gain)*var)
             s[2]=(s[2]*s[3]+sum(v[2]**2 for v in values))/(s[3]+weight)
             s[3]+=weight
+            for v in values:
+                if v[3] is not None:
+                    factors[team][0]+=v[3]-.5
+                    factors[team][1]+=1
     return result,dict(rating)
 
 
 def season_tune(seasons):
     """Expanding seasons: pick on earlier complete seasons only, score next."""
     trials={}
+    trial_rows={}
     reports=[]
     for year in sorted(seasons):
         games=seasons[year]
@@ -105,22 +138,28 @@ def season_tune(seasons):
             continue
         earlier=[y for y in trials if y<year]
         # Only Elo-related parameters can be identified from score-only data.
-        configs=[c for c in CONFIGS if c[2]==350 and c[3]==12 and c[4]==0]
+        configs=[c for c in CONFIGS if c[1]==40 and c[2]==350 and c[3]==12 and c[4]==0]
         selected=min(configs,key=lambda c:sum(trials[y][c] for y in earlier)/len(earlier)) if earlier else (18.,40.,350.,12.,0.,0.)
         priors={}
         if seasons.get(year-1):
             _,priors=replay(seasons[year-1],{},(18.,40.,350.,12.,0.,0.))
         results={}
+        season_rows={}
         for c in configs:
             rows,_=replay(games,{},c,priors)
             results[c]=metrics(rows,"candidate")["brier"]
+            season_rows[c]=rows
             if c==selected:
                 chosen=rows
         if earlier:
-            reports.append({"season":year,"trainingSeasons":earlier,"config":selected,
-                            "candidate":metrics(chosen,"candidate"),
+            temp=fit_temperature([row for prev in earlier for row in trial_rows[prev][selected]])
+            for row in chosen:
+                row["calibrated"]=calibrate(row["candidate"],temp)
+            reports.append({"season":year,"trainingSeasons":earlier,"config":selected,"temperature":temp,
+                            "candidate":metrics(chosen,"calibrated"),
                             "reference":metrics(replay(games,{},(18.,40.,350.,12.,0.,0.))[0],"candidate")})
         trials[year]=results
+        trial_rows[year]=season_rows
     return reports
 
 
@@ -131,7 +170,8 @@ def current_tune(games, boxes, priors):
     days=sorted({g["date"] for g in games})
     if len(days)<8:
         return {"blocks":[],"status":"insufficient-dates"}
-    allrows={c:replay(games,boxes,c,priors)[0] for c in CONFIGS}
+    configs=[c for c in CONFIGS if any(g.get("neutral") is False for g in games) or c[1]==40.]
+    allrows={c:replay(games,boxes,c,priors)[0] for c in configs}
     ref=(18.,40.,350.,12.,0.,0.)
     output=[]
     for i in range(7,len(days),7):
@@ -141,10 +181,12 @@ def current_tune(games, boxes, priors):
             prior=[r for r in rows if r["date"] in before]
             ranked.append((metrics(prior,"candidate")["brier"]+.0002*(c[4]>0),c))
         config=min(ranked)[1]
-        rows=[r for r in allrows[config] if r["date"] in test]
+        prior=[r for r in allrows[config] if r["date"] in before]
+        temp=fit_temperature(prior)
+        rows=[{**r,"calibrated":calibrate(r["candidate"],temp)} for r in allrows[config] if r["date"] in test]
         baseline=[r for r in allrows[ref] if r["date"] in test]
         output.append({"trainThrough":days[i-1],"testFrom":days[i],"testThrough":days[min(i+6,len(days)-1)],
-                       "selected":config,"candidate":metrics(rows,"candidate"),
+                       "selected":config,"temperature":temp,"candidate":metrics(rows,"calibrated"),
                        "reference":metrics(baseline,"candidate")})
     return {"blocks":output,"status":"retrospective-only"}
 
@@ -310,7 +352,7 @@ def main():
             "limitations":["Unknown current/historical neutral designation means no home bonus; do not infer venue.",
                            "Historical alias lineage and final scores are source-derived, not independently settled ESPN/NCAA pairs.",
                            "Retrospective boxes and priors were not necessarily available at original capture; never grade as live.",
-                           "Enriched raw factors are audited but not yet used by latent replay; production Elo unchanged."]}
+                           "Enriched Four Factors enter a bounded prior-game residual only with adequate paired samples; production Elo unchanged."]}
     a.out.parent.mkdir(parents=True,exist_ok=True)
     a.out.write_text(json.dumps(report,indent=2,allow_nan=False)+"\n")
     a.out.with_name("march-enriched-boxes.json").write_text(json.dumps(enriched,indent=2,allow_nan=False)+"\n")
