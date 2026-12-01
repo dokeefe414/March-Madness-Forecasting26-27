@@ -1,0 +1,44 @@
+name: Modern historical March model holdouts
+on:
+  pull_request:
+    paths:
+      - 'research/forecast/march_holdouts.py'
+      - 'research/tests/test_march_holdouts.py'
+      - '.github/workflows/march-holdouts.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  holdouts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run historical causality and identity tests
+        env:
+          PYTHONPATH: research
+        run: python -m unittest discover -s research/tests -p 'test_march_holdouts.py' -v
+      - name: Evaluate actual historical seasons
+        env:
+          PYTHONPATH: research
+        run: python -m forecast.march_holdouts --out research/outputs/holdouts/march-holdouts.json
+      - name: Assert research coverage and immutable archive
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("research/outputs/holdouts/march-holdouts.json").read_text())
+          assert r["status"]=="ready",r["sourceAudit"]
+          assert r["overall"]["commonGames"]>5000,r["overall"]["commonGames"]
+          assert r["automaticPromotion"] is False
+          PY
+          git diff --exit-code -- web/public/forecasts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: march-holdouts
+          path: research/outputs/holdouts/
+          if-no-files-found: warn
