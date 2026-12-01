@@ -1,3 +1,7 @@
+## Modern historical model holdouts — December 1, 2026
+
+2024 warmup and 2025–2026 matched-season tests compare native Four Factors, verified historical carryover and possession-score forecasts with fixed variants and strictly prior-date updates. Model Lab shows source coverage, common-cohort metrics, ablations and uncertainty without changing predictions. [Protocol](docs/march-modern-holdouts.md).
+
 ## March 2027 prospective model competition — November 30, 2026
 
 Separate frozen native Four Factors, efficiency-only, verified-prior Elo and possession-score candidates enter the existing pretipoff archive only for future captures. Daily paired competition, score uncertainty and identity coverage appear in Model Lab; production predictions and prior snapshots remain unchanged. [Research protocol](docs/march-prospective-competition.md).
