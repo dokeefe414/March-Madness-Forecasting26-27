@@ -95,6 +95,12 @@ jobs:
         env:
           PYTHONPATH: research
         run: python -m forecast.march_identity --ratings web/public/current/2027.json --out web/public/current/march-priors.json
+      - name: Publish modern matched-season historical holdouts (research only)
+        continue-on-error: true
+        timeout-minutes: 6
+        env:
+          PYTHONPATH: research
+        run: python -m forecast.march_holdouts --out web/public/research/march-holdouts.json
       - name: Publish source-matched Elo 3.0 team rankings
         env:
           PYTHONPATH: research
