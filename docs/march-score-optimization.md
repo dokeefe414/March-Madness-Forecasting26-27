@@ -28,3 +28,16 @@ selection separately from actual independent first-pick outcomes. No backfill.
 
 Run the isolated March score model optimization workflow or
 PYTHONPATH=research python -m forecast.march_optimize --out research/outputs/optimization/score-optimization.json.
+
+## Prospective collection diagnostics
+
+The Model Lab competition additionally reconciles every candidate's first-pick
+coverage with verified outcomes and separates upcoming, started, unverified
+and delayed (>48h) original captures from later-only events and non-first
+capture rows. These counts are computed from the archive, not inferred from
+scheduled scores. Manual review still requires 150 games and 20 dates plus
+Brier, confidence, calibration and log-loss gates; mixed optimized config
+fingerprints cannot pass review. The workflow checks the actual archive
+without mutating it. The selected config is not enabled until the verified
+report is explicitly pinned; an absent or rejected config is intentional
+abstention, not a replacement forecast.

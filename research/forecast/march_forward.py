@@ -6,6 +6,7 @@ from datetime import datetime,timedelta,timezone
 from pathlib import Path
 from .march_strength import metrics
 from .march_score_v2 import validate_receipt
+from .march_readiness import readiness
 OPTIMIZED_LABEL="Optimized possession score + carryover"
 
 VERSION="march-forward-shadow-v1"
@@ -193,6 +194,7 @@ def report(ledger,now=None):
             "reviewEligible":bool(len(paired)>=150 and days>=20 and gain is not None and gain>=.002 and interval and interval[0]>0
                and b["ece"]<=a["ece"]+.01 and b["logLoss"]<=a["logLoss"]),
             "autoPromoted":False})
+    collection=readiness(ledger,now,rows,comparisons,{**MODELS,"optimizedScore":OPTIMIZED_LABEL},validate_research,stamp)
     # A genuine common cohort, not a leaderboard mixing different games.
     common=[r for r in rows if all(MODELS[k] in r["p"] for k in ("efficiency","factors","score"))]
     common_labels=["Production",MODELS["efficiency"],MODELS["factors"],MODELS["score"]]
@@ -208,7 +210,7 @@ def report(ledger,now=None):
     optimized=[r for r in rows if OPTIMIZED_LABEL in r["p"] and MODELS["score"] in r["p"]]
     opt_metrics=_metrics(optimized,OPTIMIZED_LABEL);original_score_metrics=_metrics(optimized,MODELS["score"])
     return {"schemaVersion":1,"generatedAtUtc":now.isoformat(),"modelVersion":VERSION,"immutableFirstPicks":first,
-        "verifiedFinals":len(rows),"comparisons":comparisons,"commonCohort":{"games":len(common),"models":{k:_metrics(common,k) for k in common_labels}},
+        "verifiedFinals":len(rows),"comparisons":comparisons,"collectionReadiness":collection,"commonCohort":{"games":len(common),"models":{k:_metrics(common,k) for k in common_labels}},
         "fourFactorAblation":{"games":len(ablation),"efficiency":e,"factors":f,"brierGain":e["brier"]-f["brier"] if ablation else None},
         "scores":score_metrics(rows),"optimizedScoreComparison":{"pairedGames":len(optimized),"optimized":opt_metrics,"original":original_score_metrics,"brierGain":original_score_metrics["brier"]-opt_metrics["brier"] if optimized else None},"daily":per_date[-35:],"automaticPromotion":False,
         "policy":"Only original earliest pretipoff snapshot and exact independently verified settlement. Paired rows compare with the production probability on the same games. Common cohort is explicit. Date-block intervals descriptive; no auto promotion."}
@@ -229,5 +231,6 @@ def main():
     a.out.parent.mkdir(parents=True,exist_ok=True)
     a.out.write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
     print("March forward report:",result["verifiedFinals"],"verified first picks;",result["fourFactorAblation"]["games"],"factor ablations")
+    print("March collection readiness:",json.dumps(result["collectionReadiness"]))
 
 if __name__=="__main__":main()
