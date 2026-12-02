@@ -42,26 +42,27 @@ export default function TeamIntelligence(){
  async function share(){if(!team)return;const url=new URL(window.location.href);url.searchParams.set("view","teams");url.searchParams.set("team",team.teamId);
   try{await navigator.clipboard.writeText(url.toString());setCopied(true)}catch{setCopied(false)}}
  return <section className="content-section v12-team" aria-label="Current team intelligence center">
-   <div className="v12-head"><span className="section-kicker">2026–27 / {elo3?"ELO 3.0 RESEARCH POWER RANKINGS":"CURRENT POWER RANKINGS"}</span><h1>TEAM <em>INTELLIGENCE.</em></h1>
-     <p>Elo 3.0 power rankings from accepted 2027 scores, with source-verified efficiency where available. Previous-season priors are neutral until team IDs are independently verified. Historical game-change charts below still describe the original Elo.</p></div>
+   <div className="v12-head"><span className="section-kicker">2026–27 / {elo3?power!.label.toUpperCase()+" RESEARCH POWER RANKINGS":"CURRENT POWER RANKINGS"}</span><h1>TEAM <em>INTELLIGENCE.</em></h1>
+     <p>Power rankings from accepted 2027 scores, with source-verified efficiency where available. Responsive Elo uses verified previous-season IDs, schedule strength and unexpected scoring margins. The original Elo 3.0 fallback uses neutral priors. Historical game-change charts still describe original game-aware Elo.</p></div>
    {data&&error&&<p className="premium-empty" role="status">{error}</p>}
    {!data?<p className="premium-empty" role={error?"alert":"status"}>{error||"Loading sourced team data…"}</p>:
    <div className="v12-team-layout">
     <aside className="v12-team-list"><label>FIND A PROGRAM<input aria-label="Search teams" placeholder="Search school..." value={search} onChange={e=>setSearch(e.target.value)}/></label>
-     <div className="v12-team-scroll">{teams.filter(t=>t.name.toLowerCase().includes(search.toLowerCase())).map(t=><button key={t.teamId} className={selected===t.teamId?"selected":""} onClick={()=>pick(t.teamId)} aria-pressed={selected===t.teamId}><strong>{t.name}</strong><span>#{t.displayRank} · {t.wins}–{t.losses} · {t.displayRating.toFixed(0)} {elo3?"Elo 3.0":"Elo"}</span></button>)}</div>
+     <div className="v12-team-scroll">{teams.filter(t=>t.name.toLowerCase().includes(search.toLowerCase())).map(t=><button key={t.teamId} className={selected===t.teamId?"selected":""} onClick={()=>pick(t.teamId)} aria-pressed={selected===t.teamId}><strong>{t.name}</strong><span>#{t.displayRank} · {t.wins}–{t.losses} · {t.displayRating.toFixed(0)} {elo3?power!.label:"Elo"}</span></button>)}</div>
     </aside>
     {team&&<article className="v12-team-detail">
      <div className="v12-team-title"><div><span className="feature-kicker">{team.conferenceVerified?team.conference:"CONFERENCE NOT VERIFIED"}</span><h2>{team.name}</h2><p>As of {data.retrievedAtUtc?new Date(data.retrievedAtUtc).toLocaleString("en-US",{timeZone:"America/New_York"}):"latest verified capture"} ET</p></div><button onClick={share}>{copied?"LINK COPIED ✓":"COPY TEAM LINK ↗"}</button></div>
      <div className="v12-stats">{[
        ["RECORD",team.wins+"–"+team.losses],
-       [elo3?"ELO 3.0 POWER":"ORIGINAL ELO (FALLBACK)",team.displayRating.toFixed(0)],
+       [elo3?power!.label.toUpperCase()+" POWER":"ORIGINAL ELO (FALLBACK)",team.displayRating.toFixed(0)],
        ["ORIGINAL ELO FORM / TREND",(team.trend>=0?"+":"")+team.trend.toFixed(1)],
        ["AVG OPPONENT ORIGINAL ELO AT GAME",team.opponentAverageEloAtGame?.toFixed(0)||team.opponentAverageElo?.toFixed(0)||"—"],
        ["LAST GAME ORIGINAL ELO Δ",team.eloLastGameChange==null?"—":(team.eloLastGameChange>=0?"+":"")+team.eloLastGameChange.toFixed(1)]
      ].map(([k,v])=><div key={k}><small>{k}</small><strong>{v}</strong></div>)}</div>
-     {elo3Detail&&<div className="v12-card" aria-label="Elo 3.0 rating factor breakdown"><h3>WHY THIS TEAM IS RANKED HERE / ELO 3.0</h3>
+     {elo3Detail&&<div className="v12-card" aria-label="Rating factor breakdown"><h3>WHY THIS TEAM IS RANKED HERE / {power?.label.toUpperCase()}</h3>
        <p className="v12-subtle">The power rating combines reliability-adjusted current Elo, previous-opponent strength, recent form and verified box statistics. The original Elo trajectory below is separate.</p>
        <div className="v12-stats">{[
+         ["PRESEASON PRIOR",elo3Detail.prior.toFixed(1)],
          ["RELIABILITY-ADJUSTED ELO",elo3Detail.reliableElo.toFixed(1)],
          ["SCHEDULE ADJUSTMENT",(elo3Detail.sos>=0?"+":"")+elo3Detail.sos.toFixed(1)],
          ["RECENT FORM",(elo3Detail.form>=0?"+":"")+elo3Detail.form.toFixed(1)],
@@ -69,7 +70,7 @@ export default function TeamIntelligence(){
          ["VERIFIED FOUR FACTORS",(elo3Detail.fourFactors>=0?"+":"")+elo3Detail.fourFactors.toFixed(1)],
          ["GAME EVIDENCE",elo3Detail.games+" games / "+elo3Detail.boxGames+" paired boxes"]
        ].map(([k,v])=><div key={k}><small>{k}</small><strong>{v}</strong></div>)}</div>
-       <p className="v12-subtle">Confidence weight: {(100*elo3Detail.reliability).toFixed(1)}%. Neutral 1500 preseason prior pending verified 2026→2027 team identity. Missing box stats contribute zero rather than an invented value.</p>
+       <p className="v12-subtle">Confidence weight: {(100*elo3Detail.reliability).toFixed(1)}%. {power?.isResponsive?"Verified historical prior where available; otherwise neutral 1500.":"Neutral 1500 preseason prior in original Elo 3.0."} Missing box stats contribute zero rather than an invented value.</p>
      </div>}
      <div className="v12-card"><h3>ORIGINAL ELO GAME-BY-GAME HISTORY</h3>
        <p className="v12-subtle">Every accepted score changes both teams' ratings. Updates use the opponent's rating before that game, designated home advantage and a capped score-margin multiplier. The classic Elo control is {team.classicElo?.toFixed(1)??"unavailable"}; the displayed {power?.label} rating above is {team.displayRating.toFixed(1)}. Neither is an official NCAA ranking.</p>

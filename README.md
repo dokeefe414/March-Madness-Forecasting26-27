@@ -749,4 +749,4 @@ Historical 1985–2026 season JSON and tournament result JSON are bundled with t
 
 ### Responsive Elo ranking research
 
-The Model Lab includes a separately labeled responsive-rating challenger testing verified historical priors, opponent-adjusted efficiency and surprise margins. See [methodology](docs/march-responsive-elo.md). Existing power rankings and published probabilities are not replaced automatically.
+The Model Lab includes a separately labeled responsive-rating challenger testing verified historical priors, opponent-adjusted efficiency and surprise margins. See [methodology](docs/march-responsive-elo.md). Elo 3.1 Responsive is the display-only primary when the pinned historical gate and full current source validation pass, with original Elo 3.0 fallback. Published probabilities are never replaced automatically.

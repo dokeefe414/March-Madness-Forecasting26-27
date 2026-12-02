@@ -21,6 +21,7 @@ from .efficiency import BOX_URL
 GRID=tuple((k,m,cap,prior) for k in (24.,36.,48.) for m in (.2,.5)
            for cap in (48.,72.) for prior in (.55,)) # fixed verified-prior weight
 VERSION="elo3-responsive-v1"
+DISPLAY_CONFIG=(24.,.5,72.,.55)
 
 def cohort(records,boxes,year,history,configs):
     games,pairs=fixtures(records,year,boxes)
@@ -111,8 +112,8 @@ def current(ratings,games,boxes,priors,original,report):
     return {"schemaVersion":1,"modelVersion":VERSION,"season":2027,"retrievedAtUtc":core.stamp,
             "lastGameDate":ratings["lastGameDate"],"sourceGames":len(core.fixtures),
             "pairedBoxes":len(core.pairs),"verifiedPriors":len(initial),"teams":rows,
-            "historicalResearchEligible":report["researchEligible"],"selectedConfig":list(cfg),
-            "automaticPromotion":False,"policy":"Comparison-only; old Elo 3.0 rank and production probabilities remain unchanged. Current source home/away designations are not independent venue truth."}
+            "historicalResearchEligible":report["researchEligible"] is True and cfg==DISPLAY_CONFIG,"selectedConfig":list(cfg),
+            "automaticPromotion":False,"policy":"Historically checked display candidate only, pinned configuration; old Elo 3.0 remains available and production probabilities unchanged. Current source home/away designations are not independent venue truth."}
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)

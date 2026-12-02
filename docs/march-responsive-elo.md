@@ -22,6 +22,8 @@ must not be promoted merely because it ranks particular schools higher.
 Production predictions and immutable first-pick archives are unchanged.
 
 The dedicated workflow publishes the historical report and current team
-comparison. Model Lab shows these as a separate candidate, not a replacement
-of the primary ranking. A subsequent decision can adopt a validated
-candidate as the shared display ranking while leaving production alone.
+comparison. Model Lab retains the comparison. The validated configuration (24, .5, 72, .55) is pinned as Elo 3.1 Responsive for DISPLAY ONLY on Teams and 2027 Pulse. Both require matching source timestamps, full exact team coverage, contiguous descending ranks, finite components and the historical gate; otherwise both fall back to original Elo 3.0, then original game-aware Elo. No public prediction is rewritten or promoted.
+
+## Verified result
+
+Run 46927873605 passed five targeted tests and checked 5,750 matched 2026 games. Responsive Brier .200371 vs verified-prior .204935 (gain .004564, CI [.003236,.005910]) and neutral .214868 (gain .014497). Current test snapshot (NCAA-only, no ESPN supplement): Illinois #25 -> #1, Duke #55 -> #14, Pittsburgh #1 -> #16, Texas St. #3 -> #22. These are outcomes, not targets; future source refreshes may change them. Historical performance is not prospective evidence.
