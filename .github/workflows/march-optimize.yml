@@ -43,4 +43,4 @@ jobs:
         with:
           name: march-score-optimization
           path: research/outputs/optimization/
-        if-no-files-found: error
+          if-no-files-found: error
