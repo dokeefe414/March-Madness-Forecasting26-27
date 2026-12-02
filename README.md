@@ -750,3 +750,7 @@ Field Watch adds an explicitly **hypothetical neutral Elo upset-lens** for any t
 Historical 1985–2026 season JSON and tournament result JSON are bundled with the publicly deployed website. The Historical, Bracket, and Archive views now use a **cache-bypassing same-origin loader** with fallback for the former GitHub Pages subpath, schema validation, and actionable error details rather than silently failing when a browser retains an old project URL. Production-prefix Playwright checks now explicitly switch between 2024/2023 brackets and 2024/2022 recorded tournament results.
 
 **Use the canonical URL** [March Forecast 2026–27](https://dokeefe414.github.io/March-Madness-Forecasting26-27/?view=history) instead of the old `/March-Madness-Forecasting/` bookmark. The **2026 tournament archive has recorded games but lacks complete First Four entrant coverage**, so its complete historical bracket is intentionally unavailable; use Archive to view available 2026 results or select a complete year such as 2025 or 2024 for bracket simulations. See [browser testing](docs/browser-quality.md).
+
+### Responsive Elo ranking research
+
+The Model Lab includes a separately labeled responsive-rating challenger testing verified historical priors, opponent-adjusted efficiency and surprise margins. See [methodology](docs/march-responsive-elo.md). Elo 3.1 Responsive is the display-only primary when the pinned historical gate and full current source validation pass, with original Elo 3.0 fallback. Published probabilities are never replaced automatically.

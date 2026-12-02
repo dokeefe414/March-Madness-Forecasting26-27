@@ -1,0 +1,43 @@
+name: Responsive Elo historical and current ranking checks
+on:
+  push:
+    branches: ['feat/responsive-elo-research-*']
+  pull_request:
+    paths:
+      - 'research/forecast/march_responsive.py'
+      - 'research/forecast/elo_v3.py'
+      - 'research/tests/test_march_responsive.py'
+      - '.github/workflows/march-responsive.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  responsive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYTHONPATH: research
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify response and chronology
+        run: python -m unittest discover -s research/tests -p 'test_march_responsive.py' -v
+      - name: Select 2025 configuration and check 2026
+        run: python -m forecast.march_responsive --out research/outputs/responsive/report.json
+      - name: Fetch matching current sources
+        run: |
+          python -m forecast.live --out research/outputs/responsive/ratings.json --games-out research/outputs/responsive/games.json --box-out research/outputs/responsive/legacy.json --research-box-out research/outputs/responsive/boxes.json --skip-espn
+          python -m forecast.march_identity --ratings research/outputs/responsive/ratings.json --out research/outputs/responsive/priors.json
+          python -m forecast.elo_v3_current --games research/outputs/responsive/games.json --ratings research/outputs/responsive/ratings.json --boxes research/outputs/responsive/legacy.json --out research/outputs/responsive/original.json
+      - name: Compare every current team without changing production
+        run: |
+          python -m forecast.march_responsive --report research/outputs/responsive/report.json --out research/outputs/responsive/report.json --ratings research/outputs/responsive/ratings.json --games research/outputs/responsive/games.json --boxes research/outputs/responsive/boxes.json --priors research/outputs/responsive/priors.json --original research/outputs/responsive/original.json --current-out research/outputs/responsive/current.json
+          git diff --exit-code -- web/public/forecasts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: responsive-elo-evidence
+          path: research/outputs/responsive/
+          if-no-files-found: warn

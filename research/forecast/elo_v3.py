@@ -130,11 +130,15 @@ def _extended_box_residual(box, opponent):
                  - .10*(foul-.25), .3)
 
 
-def replay(games, priors=None, paired_boxes=None, stats_variant="fourFactors"):
+def replay(games, priors=None, paired_boxes=None, stats_variant="fourFactors", response=None):
     """Date-frozen prediction; explicit independent box-stat ablation policies."""
     if stats_variant not in ("scoreOnly", "efficiency", "fourFactors", "extended"):
         raise ValueError("Unknown Elo 3 historical box-stat experiment")
 
+    if response is not None:
+        response=tuple(response)
+        if len(response)!=3 or response[0] not in (24.,36.,48.) or response[1] not in (.2,.5) or response[2] not in (48.,72.):
+            raise ValueError("Unsupported responsive Elo configuration")
     games = sorted(games, key=lambda g: (g.day_num, min(g.winner, g.loser),
                     max(g.winner, g.loser), g.contest_id))
     if not games:
@@ -157,6 +161,7 @@ def replay(games, priors=None, paired_boxes=None, stats_variant="fourFactors"):
     opponent_sums = defaultdict(float)
     off, defence, poss = defaultdict(float), defaultdict(float), defaultdict(float)
     boxcount = defaultdict(int)
+    opponent_box_adjustment=defaultdict(float)
     factor_sum, factor_count = defaultdict(float), defaultdict(int)
     extended_sum, extended_count = defaultdict(float), defaultdict(int)
     home, history, rows, matched, eligible = 65., [], [], 0, 0
@@ -167,7 +172,7 @@ def replay(games, priors=None, paired_boxes=None, stats_variant="fourFactors"):
         initial_rating = initial.get(team, CENTER)
         reliability = .65 + .35 * n / (n + EARLY_GAMES)
         base = initial_rating + reliability * (ratings[team] - initial_rating)
-        sos = clamp(SOS_WEIGHT_V3 * opponent_sums[team] / (n + 8.), SOS_CAP_V3)
+        sos = clamp(SOS_WEIGHT_V3 * opponent_sums[team] / (n + 8.), SOS_CAP_V3) if response is None else clamp(.35 * opponent_sums[team] / (n + 8.), 48.)
         recent = clamp(form[team] * n / (n + 12.), FORM_CAP)
         efficiency = 0.
         factors = 0.
@@ -175,6 +180,11 @@ def replay(games, priors=None, paired_boxes=None, stats_variant="fourFactors"):
             # Possession-shrunk net efficiency against verified paired box data.
             efficiency = clamp(2. * (off[team] - defence[team]) /
                                (poss[team] + 500.) * 100., EFFICIENCY_CAP)
+            if response is not None:
+                # Smooth saturation preserves separation of elite efficiency.
+                # Opponent adjustments use only PRE-DATE opponent ratings.
+                net=100.*(off[team]-defence[team]+opponent_box_adjustment[team])/(poss[team]+500.)
+                efficiency=response[2]*math.tanh(2.5*net/response[2])
         if stats_variant in ("fourFactors", "extended") and factor_count[team] >= 3:
             factors = clamp(25. * factor_sum[team] /
                             (factor_count[team] + 8.), FACTOR_CAP)
@@ -228,7 +238,15 @@ def replay(games, priors=None, paired_boxes=None, stats_variant="fourFactors"):
             k = 24. * margin_multiplier(g.winner_score - g.loser_score) / (
                 1. + max(0., before_w - before_l) / 1800.)
             k *= .65 + .35 * min(counts[w], counts[l]) / (min(counts[w], counts[l]) + 6.)
-            frozen.append((g, gap, raw, k * (1 - raw), before_w, before_l))
+            delta=k*(1-raw)
+            if response is not None:
+                # Higher response to unexpectedly dominant wins, not merely
+                # to accumulating wins. A favored team can lose rating on a
+                # narrow win; the paired update remains zero-sum and bounded.
+                k=response[0]*margin_multiplier(g.winner_score-g.loser_score)/(1+max(0.,before_w-before_l)/1800.)
+                expected_margin=clamp(gap/12.,30.)
+                delta=clamp(k*(1-raw)+response[1]*clamp((g.winner_score-g.loser_score)-expected_margin,30.),65.)
+            frozen.append((g, gap, raw, delta, before_w, before_l))
             if boxcount[w] >= 3 and boxcount[l] >= 3:
                 eligible += 1
 
@@ -264,6 +282,9 @@ def replay(games, priors=None, paired_boxes=None, stats_variant="fourFactors"):
                     defence[team] += b["def"] * b["poss"] / 100.
                     poss[team] += b["poss"]
                     boxcount[team] += 1
+                    if response is not None:
+                        opponent_rating=before_l if team==w else before_w
+                        opponent_box_adjustment[team]+=clamp((opponent_rating-CENTER)/18.,15.)*b["poss"]/100.
                     opponent = box["loser" if side == "winner" else "winner"]
                     residual = _four_factor_residual(b, opponent)
                     if residual is not None:
