@@ -1,0 +1,46 @@
+name: March score model optimization
+on:
+  push:
+    branches: ['research/march-score-optimization-*']
+  pull_request:
+    paths:
+      - 'research/forecast/march_score_v2.py'
+      - 'research/forecast/march_optimize.py'
+      - 'research/tests/test_march_score_v2.py'
+      - 'research/tests/test_march_readiness.py'
+      - 'research/forecast/march_readiness.py'
+      - 'research/forecast/march_forward.py'
+      - '.github/workflows/march-optimize.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test score receipts and chronology
+        env:
+          PYTHONPATH: research
+        run: python -m unittest discover -s research/tests -p 'test_march_score_v2.py' -v
+      - name: Validate collection diagnostics against actual ledger
+        env:
+          PYTHONPATH: research
+        run: |
+          python -m unittest discover -s research/tests -p 'test_march_readiness.py' -v
+          python -m forecast.march_forward --ledger web/public/forecasts --out research/outputs/optimization/collection-report.json
+      - name: Select on 2025 and check locked candidate on 2026
+        env:
+          PYTHONPATH: research
+        run: python -m forecast.march_optimize --out research/outputs/optimization/score-optimization.json
+      - name: Verify archive untouched
+        run: git diff --exit-code -- web/public/forecasts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: march-score-optimization
+          path: research/outputs/optimization/
+          if-no-files-found: error

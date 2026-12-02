@@ -1,3 +1,7 @@
+## Possession score optimization — December 2, 2026
+
+A 108-configuration grid selects on 2025 only and checks one locked possession-score/carryover challenger on 2026. The Model Lab also separates eligible first picks, repeated/later-only captures, and independently verified versus outstanding results, including exact manual-review sample deficits. The optional future first-pick shadow uses a pinned config; the active model and existing archive are untouched. [Protocol](docs/march-score-optimization.md).
+
 ## Modern historical model holdouts — December 1, 2026
 
 2024 warmup and 2025–2026 matched-season tests compare native Four Factors, verified historical carryover and possession-score forecasts with fixed variants and strictly prior-date updates. Model Lab shows source coverage, common-cohort metrics, ablations and uncertainty without changing predictions. [Protocol](docs/march-modern-holdouts.md).

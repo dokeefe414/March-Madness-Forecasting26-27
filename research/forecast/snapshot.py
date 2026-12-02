@@ -715,6 +715,7 @@ def main() -> None:
                         help="Same-source 2027 paired boxes; activates immutable Elo3 pretipoff challenger")
     parser.add_argument("--march-boxes",type=Path,help="Optional separate native Four Factors artifact")
     parser.add_argument("--march-priors",type=Path,help="Optional season-verified prior artifact")
+    parser.add_argument("--march-optimization",type=Path,help="Pinned historical optimization report; optional research only")
     parser.add_argument("--games", type=Path, default=Path("web/public/current/2027-games.json"),
                         help="Exact accepted scored games from the same source retrieval as ratings")
     parser.add_argument("--online-model", type=Path, help="Current-source 2027 chronologically retrained model JSON")
@@ -740,7 +741,13 @@ def main() -> None:
         try:
             prior=json.loads(args.march_priors.read_text()) if args.march_priors and args.march_priors.exists() else None
             rows,_,_=read_first(args.out_dir,now)
-            march_shadow=MarchPregame(ratings,games_file,json.loads(args.march_boxes.read_text()),prior,rows,now)
+            boxes=json.loads(args.march_boxes.read_text())
+            try:
+                optimization=json.loads(args.march_optimization.read_text()) if args.march_optimization and args.march_optimization.exists() else None
+                march_shadow=MarchPregame(ratings,games_file,boxes,prior,rows,now,optimization)
+            except (OSError,ValueError,KeyError,TypeError) as exc:
+                print("Optional optimized score withheld:",type(exc).__name__)
+                march_shadow=MarchPregame(ratings,games_file,boxes,prior,rows,now)
         except (OSError,ValueError,KeyError,TypeError,ArithmeticError) as exc:
             print("Optional March pretipoff model unavailable:",type(exc).__name__)
     online_model = json.loads(args.online_model.read_text(encoding="utf-8")) if args.online_model else None
