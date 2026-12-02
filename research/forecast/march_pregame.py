@@ -8,6 +8,7 @@ from .elo_v3 import replay,probability
 from .elo_v2 import Elo2Engine
 from .core import matchup_probability
 from .march_forward import VERSION,stamp,learned_ensemble,validate_research
+from .march_score_v2 import TunedScore,make_receipt,valid_config
 
 def _normal(margin,sigma):
     return max(.001,min(.999,.5*(1+math.erf(margin/(math.sqrt(2)*sigma)))))
@@ -76,12 +77,13 @@ class ScoreDistribution:
 
 
 class MarchPregame:
-    def __init__(self,ratings,games,boxes,prior,rows,captured):
+    def __init__(self,ratings,games,boxes,prior,rows,captured,optimization=None):
         self.core=Elo3Pregame(ratings,games,boxes)
         self.stamp=self.core.stamp
         self.boxes={str(b["id"]):b for b in boxes["games"]}
         self.priors={};self.prior_at=None
         self.rows=rows;self.captured=captured
+        self.optimization=valid_config(optimization) if optimization is not None else None
         ids={t["name"]:str(t.get("espnSourceTeamId") or "") for t in ratings["teams"]}
         counts=Counter(ids.values())
         if (prior and prior.get("schemaVersion")==1 and prior.get("season")==2027 and
@@ -103,14 +105,17 @@ class MarchPregame:
         boxes={k:v for k,v in self.core.pairs.items() if k in ids}
         prior={i:self.priors[n] for i,n in self.core.names.items() if n in self.priors}
         scores=ScoreDistribution()
+        optimized=TunedScore(*self.optimization[:2]) if self.optimization else None
         grouped=defaultdict(list)
         for g in rows:grouped[g["date"]].append(g)
-        for d,batch in sorted(grouped.items()):scores.update_day(batch,self.boxes)
+        for d,batch in sorted(grouped.items()):
+            scores.update_day(batch,self.boxes)
+            if optimized:optimized.update_day(batch,self.boxes)
         reports={k:replay(games,paired_boxes=boxes,stats_variant=k) for k in ("efficiency","fourFactors")}
         if prior:reports["carryover"]=replay(games,priors=prior,paired_boxes=boxes,stats_variant="fourFactors")
         elo2=Elo2Engine(prior).fit(games,self.core.names)
         e2={self.core.names[i]:state.rating+elo2.schedule_adjustment(i) for i,state in elo2.states.items()}
-        model={"rows":rows,"reports":reports,"scores":scores,"elo2":e2,
+        model={"rows":rows,"reports":reports,"scores":scores,"optimized":optimized,"elo2":e2,
                "idsByName":{n:i for i,n in self.core.names.items()},"prior":prior,
                "pairs":len(boxes),"factorGames":sum(bool(b["winner"].get("factors") and b["loser"].get("factors")) for b in boxes.values())}
         self.cache[day]=model
@@ -142,6 +147,9 @@ class MarchPregame:
                 "sourceGames":len(m["rows"]),"pairedBoxGames":m["pairs"],"fourFactorGames":m["factorGames"],
                 "priorTeams":len(self.priors),"priorGeneratedAtUtc":self.prior_at,
                 "probabilities":predictions,"score":score,"ensemble":ensemble,"automaticPromotion":False}
+        if self.optimization and m["optimized"] is not None:
+            receipt=make_receipt(m["optimized"],self.optimization,home,away,neutral,predictions.get("carryover"),day,result["trainedThroughDate"],self.stamp)
+            if receipt:result["optimizedScore"]=receipt
         validate_research(result,{"scheduledEasternDate":day,"homeWinProbability":production},
                           {"ratingRetrievedAtUtc":self.stamp,"generatedAtUtc":self.captured.isoformat()})
         return result

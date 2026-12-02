@@ -5,6 +5,8 @@ from collections import defaultdict
 from datetime import datetime,timedelta,timezone
 from pathlib import Path
 from .march_strength import metrics
+from .march_score_v2 import validate_receipt
+OPTIMIZED_LABEL="Optimized possession score + carryover"
 
 VERSION="march-forward-shadow-v1"
 MODELS={"elo2":"Elo 2.0 verified-prior shadow","efficiency":"Elo 3.0 efficiency only",
@@ -71,6 +73,9 @@ def validate_research(item,pred,snap):
         if latest and stamp(latest)>=stamp(snap["generatedAtUtc"]):
             raise ValueError("Ensemble used future settlement")
 
+    if item.get("optimizedScore") is not None:
+        validate_receipt(item["optimizedScore"],item,pred,snap)
+
 
 def read_first(ledger,now=None):
     now=now or datetime.now(timezone.utc)
@@ -107,6 +112,8 @@ def read_first(ledger,now=None):
         if item:
             validate_research(item,pred,snap)
             probabilities.update({MODELS[k]:v for k,v in item["probabilities"].items()})
+            if item.get("optimizedScore") is not None:
+                probabilities[OPTIMIZED_LABEL]=item["optimizedScore"]["homeWinProbability"]
         for key in probabilities:coverage[key]+=1
         receipt=finals.get(snap["snapshotId"]+":"+eid)
         if not receipt:continue
@@ -174,7 +181,7 @@ def report(ledger,now=None):
     now=now or datetime.now(timezone.utc)
     rows,coverage,first=read_first(ledger,now)
     comparisons=[]
-    labels=[*LEGACY.values(),*MODELS.values()]
+    labels=[*LEGACY.values(),*MODELS.values(),OPTIMIZED_LABEL]
     for label in labels:
         paired=[r for r in rows if label in r["p"]]
         a,b=_metrics(paired,"Production"),_metrics(paired,label)
@@ -198,10 +205,12 @@ def report(ledger,now=None):
     # Include all eligible paired factor/efficiency rows, even without score projections.
     ablation=[r for r in rows if MODELS["factors"] in r["p"] and MODELS["efficiency"] in r["p"]]
     e,f=_metrics(ablation,MODELS["efficiency"]),_metrics(ablation,MODELS["factors"])
+    optimized=[r for r in rows if OPTIMIZED_LABEL in r["p"] and MODELS["score"] in r["p"]]
+    opt_metrics=_metrics(optimized,OPTIMIZED_LABEL);original_score_metrics=_metrics(optimized,MODELS["score"])
     return {"schemaVersion":1,"generatedAtUtc":now.isoformat(),"modelVersion":VERSION,"immutableFirstPicks":first,
         "verifiedFinals":len(rows),"comparisons":comparisons,"commonCohort":{"games":len(common),"models":{k:_metrics(common,k) for k in common_labels}},
         "fourFactorAblation":{"games":len(ablation),"efficiency":e,"factors":f,"brierGain":e["brier"]-f["brier"] if ablation else None},
-        "scores":score_metrics(rows),"daily":per_date[-35:],"automaticPromotion":False,
+        "scores":score_metrics(rows),"optimizedScoreComparison":{"pairedGames":len(optimized),"optimized":opt_metrics,"original":original_score_metrics,"brierGain":original_score_metrics["brier"]-opt_metrics["brier"] if optimized else None},"daily":per_date[-35:],"automaticPromotion":False,
         "policy":"Only original earliest pretipoff snapshot and exact independently verified settlement. Paired rows compare with the production probability on the same games. Common cohort is explicit. Date-block intervals descriptive; no auto promotion."}
 
 def main():
