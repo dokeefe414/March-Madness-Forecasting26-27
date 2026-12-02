@@ -41,3 +41,7 @@ fingerprints cannot pass review. The workflow checks the actual archive
 without mutating it. The selected config is not enabled until the verified
 report is explicitly pinned; an absent or rejected config is intentional
 abstention, not a replacement forecast.
+
+## Pinned result (December 2)
+
+[Run 46926603470](https://github.com/dokeefe414/March-Madness-Forecasting26-27/actions/runs/46926603470) passed five focused tests, the actual-ledger audit, and the historical evaluation. The compact report pins 175/.65/.85/.30, ID 56c57a06d2a8e7ed. On 5,129 matched 2026 games, Brier 0.197974 -> 0.196908 (gain .001066, date-block interval [.000170,.001945]), log loss .576137 -> .573073. ECE worsened .021464 -> .026197 and margin 90% interval coverage fell from 92.67% to 87.58%; total MAE increased. Research eligibility only, not production. Full artifact 15630173971 retains detailed source digests and calibration bins.

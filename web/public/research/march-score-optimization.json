@@ -1,0 +1,20 @@
+{
+"schemaVersion":1,"status":"ready","modelVersion":"march-score-optimized-v1","generatedAtUtc":"2026-12-02T16:33:59.120901+00:00","selectionSeason":2025,"checkSeason":2026,"gridSize":108,"selectedConfig":[175.0,0.65,0.85,0.3],"configId":"56c57a06d2a8e7ed","developmentGames":5050,
+"developmentTop10":[
+{"config":[175.0,0.65,0.85,0.3],"brier":0.195682,"logLoss":0.571112},
+{"config":[175.0,1.0,0.85,0.3],"brier":0.195852,"logLoss":0.571794},
+{"config":[175.0,0.65,0.85,0.45],"brier":0.196036,"logLoss":0.57296},
+{"config":[175.0,0.65,0.85,0.15],"brier":0.196068,"logLoss":0.57107},
+{"config":[175.0,0.65,1.0,0.15],"brier":0.196111,"logLoss":0.571957},
+{"config":[175.0,0.65,1.0,0.3],"brier":0.196144,"logLoss":0.573019},
+{"config":[175.0,1.0,0.85,0.15],"brier":0.196187,"logLoss":0.571601},
+{"config":[175.0,1.0,0.85,0.45],"brier":0.196226,"logLoss":0.573642},
+{"config":[350.0,0.65,0.85,0.15],"brier":0.196511,"logLoss":0.573102},
+{"config":[350.0,0.65,0.85,0.3],"brier":0.196535,"logLoss":0.574041}],
+"developmentDefault":{"config":[350.0,0.65,1.0,0.0],"games":5050,"brier":0.197799,"logLoss":0.576573,"accuracy":0.689703,"ece":0.029276},
+"validation":{"default":{"config":[350.0,0.65,1.0,0.0],"games":5129,"brier":0.197974,"logLoss":0.576137,"accuracy":0.681809,"ece":0.021464,"marginError":9.651663092220705,"totalError":14.255211542210956,"marginCovered":0.92669136283876,"totalCovered":0.9118736595827647},"selected":{"config":[175.0,0.65,0.85,0.3],"games":5129,"brier":0.196908,"logLoss":0.573073,"accuracy":0.683369,"ece":0.026197,"marginError":9.65026515890037,"totalError":14.371173718073699,"marginCovered":0.8758042503411971,"totalCovered":0.9134334178202379},"carryover":{"games":5129,"brier":0.205152,"logLoss":0.596317,"accuracy":0.669916,"ece":0.035633},"comparison":{"model":"p","baseline":"default","pairedGames":5129,"brierGain":0.001066,"dateBlockGain95":[0.00017,0.001945]},"prospectiveEligible":true},
+"prospectiveEligible":true,"automaticPromotion":false,
+"provenance":{"runId":46926603470,"artifactId":15630173971,"artifactReportSha256":"45b156f0d0b4134ffd51f837d5cd4899a485f48d07661bac4b594a142ad7ce8f","representation":"Pinned compact summary of verified CI artifact; full report in workflow artifact."},
+"sourceAudit":{"2024":{"identity":{"sourceGames":6243,"matchedGames":5611},"boxes":{"completePairs":5523,"sha256":"975a057e9719ac9884e0cf59a0ffb53bbc5f1e7122efb11a6b4baee539f422d8"}},"2025":{"identity":{"sourceGames":6293,"matchedGames":5674},"boxes":{"completePairs":5618,"sha256":"a3670051df9b27a07fed425bf47567c819f54eb5d7a50b714a074123415a8aaa"}},"2026":{"identity":{"sourceGames":6297,"matchedGames":5750},"boxes":{"completePairs":5681,"sha256":"9ff3962da7f0ae4e2c95461a94e04902f4ab3b0bbe49932b09384b972b7a92f0"}}},
+"policy":"2024 warmup; 2025-only grid selection; 2026 chronological development check previously explored in earlier research. Neutral venue assumption. 2027 untouched. Pinned for prospective shadow only. Margin interval coverage worsened; not evidence of live improvement."
+}
