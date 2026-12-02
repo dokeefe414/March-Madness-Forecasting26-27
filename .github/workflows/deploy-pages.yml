@@ -149,6 +149,12 @@ jobs:
         env:
           PYTHONPATH: research
         run: python -m forecast.accuracy_research --ledger web/public/forecasts --out web/public/current/accuracy-research.json
+      - name: Publish responsive Elo research comparison (not primary ranking)
+        continue-on-error: true
+        timeout-minutes: 6
+        env:
+          PYTHONPATH: research
+        run: python -m forecast.march_responsive --out web/public/research/march-responsive.json --ratings web/public/current/2027.json --games web/public/current/2027-games.json --boxes web/public/current/2027-native-box-games.json --priors web/public/current/march-priors.json --original web/public/current/elo-v3-teams.json --current-out web/public/current/elo-responsive-teams.json
       - name: Publish daily March prospective model competition
         continue-on-error: true
         env:

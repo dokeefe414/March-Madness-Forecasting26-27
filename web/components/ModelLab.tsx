@@ -11,6 +11,7 @@ import ForecastIntelligence from "./ForecastIntelligence";
 import ApPollComparison from "./ApPollComparison";
 import EloV2Comparison from "./EloV2Comparison";
 import EloV3Evidence from "./EloV3Evidence";
+import MarchResponsiveEvidence from "./MarchResponsiveEvidence";
 import EloV3BoxEvidence from "./EloV3BoxEvidence";
 import EloV3ProspectiveEvidence from "./EloV3ProspectiveEvidence";
 import MarchForwardEvidence from "./MarchForwardEvidence";
@@ -109,6 +110,7 @@ export default function ModelLab({onOpenGames,onOpenAccuracy}:{onOpenGames?:()=>
    <ForecastIntelligence/>
    <EloV2Comparison/>
    <EloV3Evidence/>
+   <MarchResponsiveEvidence/>
    <EloV3BoxEvidence/>
    <EloV3ProspectiveEvidence/>
    <MarchForwardEvidence/>
