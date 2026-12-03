@@ -1,12 +1,14 @@
 name: March prospective source and shadow checks
 on:
+  push:
+    branches: ['feat/responsive-elo-prospective-*']
   pull_request:
     paths:
       - 'research/forecast/march_*.py'
       - 'research/forecast/native_factors.py'
       - 'research/forecast/live.py'
       - 'research/forecast/snapshot.py'
-      - 'research/tests/test_march_prospective.py'
+      - 'research/tests/test_march*.py'
       - '.github/workflows/march-prospective-check.yml'
   workflow_dispatch:
 permissions:
