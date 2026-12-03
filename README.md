@@ -1,3 +1,7 @@
+## December 3 — responsive Elo prospective competition
+
+Elo 3.1 Responsive now has a pinned first-pick shadow forecast in addition to the display rankings. Matched independent finals compare it against the existing prediction engine and four research controls. Existing archived probabilities remain immutable; no automatic promotion. [Methodology](docs/march-responsive-elo.md).
+
 ## Possession score optimization — December 2, 2026
 
 A 108-configuration grid selects on 2025 only and checks one locked possession-score/carryover challenger on 2026. The Model Lab also separates eligible first picks, repeated/later-only captures, and independently verified versus outstanding results, including exact manual-review sample deficits. The optional future first-pick shadow uses a pinned config; the active model and existing archive are untouched. [Protocol](docs/march-score-optimization.md).
