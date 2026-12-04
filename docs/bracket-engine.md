@@ -83,3 +83,5 @@ crossover invariants and agreement with 20,000 simulated 2025 brackets. The
 2027 field is not yet official; the existing historical-only interface is
 preserved. No matchup efficiency inputs are fabricated for historical teams
 without pre-tournament possession data.
+
+The exact mass checks also exercise every complete 1985–2025 archived field (40 tournaments excluding 2020), and a browser regression checks crossover/temperature controls, zero-SD equality and invalidation of stale scenarios. The focused Exact bracket probability validation workflow executes bracket tests and typechecking.

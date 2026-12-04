@@ -164,3 +164,21 @@ test("exact probabilities agree with seeded Monte Carlo on a complete historical
    for(const key of ROUND_KEYS)assert.ok(Math.abs(t[key]-m[key])<.018, t.name+" "+key);
  }
 });
+
+
+test("exact solver conserves mass on all 40 complete real historical fields",()=>{
+ const index=JSON.parse(readFileSync("data/history-index.json","utf8"));
+ let count=0;
+ for(const entry of index.seasons){
+   const y=entry.season;
+   if(y>2025||y===2020||!entry.tournamentGames)continue;
+   const field=buildHistoricalField(JSON.parse(readFileSync("public/tournaments/"+y+".json","utf8")),
+      JSON.parse(readFileSync("public/seasons/"+y+".json","utf8")).teams);
+   const out=exactBracket(field);
+   assert.equal(out.rows.length,field.entrants.length);
+   assert.ok(Math.abs(out.rows.reduce((s,r)=>s+r.champion,0)-1)<1e-9, String(y));
+   assert.ok(Math.abs(out.rows.reduce((s,r)=>s+r.expectedWins,0)-(63+field.openingRoundGames))<1e-9,String(y));
+   count++;
+ }
+ assert.equal(count,40);
+});
