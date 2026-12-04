@@ -25,8 +25,9 @@ def readiness(ledger,now,rows,comparisons,labels,validate,parse_time):
             if item is not None:
                 validate(item,pred,snap)
                 available={labels[k]:None for k in item["probabilities"]}
-                if item.get("optimizedScore"):
-                    available[labels["optimizedScore"]]=item["optimizedScore"]["configId"]
+                for field in ("optimizedScore","responsiveElo"):
+                    if item.get(field):
+                        available[labels[field]]=item[field]["configId"]
             records[eid].append((created,snap["snapshotId"],start,pred["scheduledEasternDate"],available))
     settled={r["id"]:r for r in rows}
     results=[]

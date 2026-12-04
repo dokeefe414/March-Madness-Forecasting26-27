@@ -20,8 +20,7 @@ from .efficiency import BOX_URL
 
 GRID=tuple((k,m,cap,prior) for k in (24.,36.,48.) for m in (.2,.5)
            for cap in (48.,72.) for prior in (.55,)) # fixed verified-prior weight
-VERSION="elo3-responsive-v1"
-DISPLAY_CONFIG=(24.,.5,72.,.55)
+from .march_responsive_shadow import VERSION,DISPLAY_CONFIG
 
 def cohort(records,boxes,year,history,configs):
     games,pairs=fixtures(records,year,boxes)

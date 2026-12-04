@@ -1,12 +1,14 @@
 name: March prospective source and shadow checks
 on:
+  push:
+    branches: ['feat/responsive-elo-prospective-*']
   pull_request:
     paths:
       - 'research/forecast/march_*.py'
       - 'research/forecast/native_factors.py'
       - 'research/forecast/live.py'
       - 'research/forecast/snapshot.py'
-      - 'research/tests/test_march_prospective.py'
+      - 'research/tests/test_march*.py'
       - '.github/workflows/march-prospective-check.yml'
   workflow_dispatch:
 permissions:
@@ -49,12 +51,18 @@ jobs:
           rows,_,_=read_first(Path("web/public/forecasts"),now)
           model=MarchPregame(ratings,games,boxes,prior,rows,now)
           day=(date.fromisoformat(ratings["lastGameDate"])+timedelta(days=1)).isoformat()
-          teams=sorted(ratings["teams"],key=lambda t:-(t["wins"]+t["losses"]))
+          teams=sorted((t for t in ratings["teams"] if t["name"] in model.priors),key=lambda t:-(t["wins"]+t["losses"]))
+          assert len(teams)>=300
           sample=model.predict(teams[0]["name"],teams[1]["name"],day,False,.6)
           assert sample["fourFactorGames"]>0
           assert sample["trainedThroughDate"]<day and sample["automaticPromotion"] is False
           assert "efficiency" in sample["probabilities"] and "factors" in sample["probabilities"] and "score" in sample["probabilities"]
           assert sample["ensemble"]["weights"]["production"]>=.6
+          responsive=sample["responsiveElo"]
+          assert responsive["configId"]=="elo3-responsive-k24-m50-cap72-pr55"
+          assert responsive["trainedThroughDate"]<day and 0<responsive["homeWinProbability"]<1
+          assert responsive["sourceGames"]==sample["sourceGames"]
+          print("Responsive Elo smoke:",json.dumps(responsive))
           print("Real-source smoke (not prospective evidence):",json.dumps(sample))
           (folder/"shadow-smoke.json").write_text(json.dumps(sample,indent=2))
           PY
