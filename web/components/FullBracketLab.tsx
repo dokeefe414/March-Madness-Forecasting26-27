@@ -5,6 +5,7 @@ import type { RatingsDataset } from "../lib/models";
 import BracketScenario from "./BracketScenario";
 import BracketBuilder from "./BracketBuilder";
 import BracketDuel from "./BracketDuel";
+import BracketProbabilityLab from "./BracketProbabilityLab";
 import {fetchHistoricalJson} from "../lib/historicalAssets";
 import {
   buildHistoricalField, simulateFullBracket, firstRoundUpsetCandidates, SEED_ORDER, type BracketArchive,
@@ -170,6 +171,7 @@ export default function FullBracketLab({ data,onOpenArchive }: { data: RatingsDa
               {!upsetCandidates.length&&<p>No fully sourced opening matchups are available for this field.</p>}
             </div>
           </details>
+          <BracketProbabilityLab key={"exact-"+data.season} field={field}/>
           <BracketBuilder key={"builder-"+data.season} field={field}/>
           <BracketDuel key={"duel-"+data.season} field={field}/>
           {results&&<BracketScenario key={data.season} field={field} runs={runs} seed={seed} baseline={results}/>}
