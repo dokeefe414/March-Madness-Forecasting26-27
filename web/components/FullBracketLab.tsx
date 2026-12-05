@@ -5,6 +5,7 @@ import type { RatingsDataset } from "../lib/models";
 import BracketScenario from "./BracketScenario";
 import BracketBuilder from "./BracketBuilder";
 import BracketDuel from "./BracketDuel";
+import BracketProbabilityLab from "./BracketProbabilityLab";
 import {fetchHistoricalJson} from "../lib/historicalAssets";
 import {
   buildHistoricalField, simulateFullBracket, firstRoundUpsetCandidates, SEED_ORDER, type BracketArchive,
@@ -100,7 +101,7 @@ export default function FullBracketLab({ data,onOpenArchive }: { data: RatingsDa
             <div><small>MODEL</small><strong>ELO+</strong><span>Historical frozen ratings</span></div>
           </div>
           <div className="sim-controls">
-            <label>SIMULATION DEPTH<select value={runs} onChange={(e) => setRuns(Number(e.target.value))}>
+            <label>SIMULATION DEPTH<select aria-label="Simulation depth" value={runs} onChange={(e) => setRuns(Number(e.target.value))}>
               <option value={1000}>1,000 runs / quick</option>
               <option value={5000}>5,000 runs / balanced</option>
               <option value={20000}>20,000 runs / detailed</option>
@@ -170,6 +171,7 @@ export default function FullBracketLab({ data,onOpenArchive }: { data: RatingsDa
               {!upsetCandidates.length&&<p>No fully sourced opening matchups are available for this field.</p>}
             </div>
           </details>
+          <BracketProbabilityLab key={"exact-"+data.season} field={field}/>
           <BracketBuilder key={"builder-"+data.season} field={field}/>
           <BracketDuel key={"duel-"+data.season} field={field}/>
           {results&&<BracketScenario key={data.season} field={field} runs={runs} seed={seed} baseline={results}/>}

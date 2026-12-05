@@ -732,7 +732,7 @@ test("v2.0 simulated bracket shows expected wins, Monte Carlo interval and only 
  await expect(page.locator('main[data-hydrated="yes"]')).toBeVisible();
  const button=page.getByRole("button",{name:/SIMULATE FULL FIELD/i});
  await expect(button).toBeVisible({timeout:20000});
- await page.locator(".sim-controls select").selectOption("1000");
+ await page.getByRole("combobox",{name:"Simulation depth",exact:true}).selectOption("1000");
  await button.click();
  await expect(page.getByText("EXPECTED TOURNAMENT WINS")).toBeVisible();
  await expect(page.getByText("MC TITLE SAMPLING BAND (95%)")).toBeVisible();
@@ -1093,4 +1093,27 @@ test("Responsive Elo display is shared, pinned and gated without changing produc
  await page.goto("/?view=teams");await expect(page.locator(".v12-team-scroll button").first()).toContainText("Beta");await expect(page.locator(".v12-team-scroll button").first()).toContainText("1720");
  await page.goto("/?view=current");await expect(page.locator(".live-ranking-row").first()).toContainText("Beta");await expect(page.locator(".live-rating")).toContainText("1720");await expect(page.locator(".live-probability")).toContainText("36.0%");
  eligible=false;await page.reload();await expect(page.locator(".live-ranking-row").first()).toContainText("Alpha");await expect(page.getByText(/Responsive Elo is unavailable or not validated/)).toBeVisible();
+});
+
+
+test("exact bracket probabilities include play-in paths and invalidate stale strength scenarios",async({page})=>{
+ await page.goto("/?view=bracket");
+ const lab=page.getByRole("region",{name:"Exact tournament probabilities and strength uncertainty"});
+ await expect(lab).toBeVisible({timeout:20000});
+ await expect(lab.getByText("SAMPLING ERROR",{exact:true})).toBeVisible();
+ await expect(lab.getByText("None",{exact:true})).toBeVisible();
+ await expect(lab.locator("table").nth(0).locator("tbody tr")).toHaveCount(15);
+ await expect(lab.locator("table").nth(1).locator("tbody tr")).toHaveCount(10);
+ await lab.getByRole("combobox",{name:"Exact semifinal crossover"}).selectOption("WY-XZ");
+ await lab.getByRole("combobox",{name:"Bracket probability temperature"}).selectOption("1.2");
+ await lab.getByRole("combobox",{name:"Team strength uncertainty"}).selectOption("0");
+ await lab.getByRole("combobox",{name:"Strength scenario count",exact:true}).selectOption("64");
+ await lab.getByRole("button",{name:"RUN STRENGTH SCENARIOS"}).click();
+ await expect(lab.getByRole("columnheader",{name:"AVERAGE TITLE",exact:true})).toBeVisible();
+ const top=lab.locator("table").nth(2).locator("tbody tr").first().locator("td");
+ await expect(top.nth(1)).toHaveText(await top.nth(2).innerText());
+ await lab.getByRole("combobox",{name:"Team strength uncertainty"}).selectOption("50");
+ await expect(lab.getByRole("columnheader",{name:"AVERAGE TITLE",exact:true})).toHaveCount(0);
+ await lab.getByRole("button",{name:"RUN STRENGTH SCENARIOS"}).click();
+ await expect(lab.getByRole("columnheader",{name:"10–90% SENSITIVITY RANGE"})).toBeVisible();
 });

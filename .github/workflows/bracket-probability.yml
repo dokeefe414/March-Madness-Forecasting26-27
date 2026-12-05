@@ -1,0 +1,31 @@
+name: Exact bracket probability validation
+on:
+  push:
+    branches: ['feat/exact-bracket-uncertainty-*']
+  pull_request:
+    paths:
+      - 'web/lib/bracketProbability.ts'
+      - 'web/components/BracketProbabilityLab.tsx'
+      - 'web/components/FullBracketLab.tsx'
+      - 'web/scripts/test-bracket.mts'
+      - 'web/e2e/platform.spec.ts'
+      - '.github/workflows/bracket-probability.yml'
+permissions:
+  contents: read
+jobs:
+  bracket:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install --no-audit --no-fund
+      - run: npm run test:bracket
+      - run: npm run typecheck
+      - name: Ensure no prediction archive modifications
+        run: git diff --exit-code -- public/forecasts

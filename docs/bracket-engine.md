@@ -52,3 +52,36 @@ Test-generated mock fields of 64/65/68/76 entrants are **hermetic fixtures**, ne
 ## Statistical limits
 
 All outcomes are conditional on known, correctly seeded entrants, frozen pre-tournament Elo and a simple neutral-court formula. The model does not predict field selection, injuries, roster changes, matchup styles, possession metrics or actual Final Four crossover. The 2027 bracket will require an official team-and-seed importer before there can be a legitimate live 76-team simulation.
+
+
+## December 3: exact bracket probability and latent strength uncertainty
+
+The new exact solver in web/lib/bracketProbability.ts computes each node's winner
+distribution by combining the two child distributions. For each possible matchup,
+the product of the child masses is its meeting probability; multiply by the
+neutral win probability to accumulate its winner mass. It handles all four field
+sizes without choosing a play-in winner in advance. Every round conserves
+probability; expected total wins equal 63 plus Opening Round games. It also
+reports joint and conditional Round-of-64 upset probabilities, including
+unresolved opening slots. The three possible Final Four crossovers are explicit
+scenarios, not verified historical semifinal placements.
+
+The optional strength sensitivity experiment draws a single independent normal
+Elo shift per team per scenario, shared across all rounds. It averages exact
+conditional probabilities; game randomness is integrated analytically, while
+team-strength uncertainty is sampled. Standard deviation and probability
+temperature are user-controlled assumptions, not statistically learned values.
+The 10–90% title range is a sensitivity distribution of conditional probabilities,
+not a confidence or posterior credible interval. Zero SD reproduces the exact
+fixed-strength calculation. Both engines use only the supplied frozen bracket
+and ratings, never actual tournament winners. The existing Monte Carlo,
+builder, duel and archived predictions are unchanged.
+
+Tests cover exact round and Opening Round mass, expected wins, equal-strength
+closed form, asymmetric probability rejection, deterministic strength scenarios,
+crossover invariants and agreement with 20,000 simulated 2025 brackets. The
+2027 field is not yet official; the existing historical-only interface is
+preserved. No matchup efficiency inputs are fabricated for historical teams
+without pre-tournament possession data.
+
+The exact mass checks also exercise every complete 1985–2025 archived field (40 tournaments excluding 2020), and a browser regression checks crossover/temperature controls, zero-SD equality and invalidation of stale scenarios. The focused Exact bracket probability validation workflow executes bracket tests and typechecking.

@@ -1,3 +1,7 @@
+## December 3 — exact tournament paths and uncertainty
+
+The existing Bracket Lab now includes exact conditional advancement and play-in-aware upset probabilities, three explicit semifinal crossover scenarios, and reproducible persistent team-strength uncertainty experiments. All supported field formats conserve probability, including future 76-team inputs. No official 2027 entrants are guessed, and no live forecasts are changed. [Bracket methodology](docs/bracket-engine.md).
+
 ## December 3 — responsive Elo prospective competition
 
 Elo 3.1 Responsive now has a pinned first-pick shadow forecast in addition to the display rankings. Matched independent finals compare it against the existing prediction engine and four research controls. Existing archived probabilities remain immutable; no automatic promotion. [Methodology](docs/march-responsive-elo.md).

@@ -113,3 +113,72 @@ test("v2.0 title Monte Carlo intervals, field-wide wins and sourced seed-line up
    assert.deepEqual(upsets,firstRoundUpsetCandidates(field));
  }
 });
+
+
+import {exactBracket,eloMatchup,strengthScenarios,ROUND_KEYS} from "../lib/bracketProbability.ts";
+test("exact probability mass, expected wins, and play-in path accounting across all four formats",()=>{
+ for(const extra of [0,1,4,12]){
+   const field=makeField(extra);
+   const out=exactBracket(field);
+   for(const [i,key] of ROUND_KEYS.entries())assert.ok(Math.abs(out.rows.reduce((s,r)=>s+r[key],0)-32/2**i)<1e-9,key);
+   assert.ok(Math.abs(out.rows.reduce((s,r)=>s+r.expectedWins,0)-(63+extra))<1e-9);
+   assert.ok(Math.abs(out.rows.reduce((s,r)=>s+(r.openingRoundWin??0),0)-extra)<1e-9);
+   assert.equal(out.rows.filter(r=>r.openingRoundWin!==null).length,2*extra);
+   for(const r of out.rows)for(let i=1;i<ROUND_KEYS.length;i++)assert.ok(r[ROUND_KEYS[i]]<=r[ROUND_KEYS[i-1]]+1e-12);
+   assert.ok(Math.abs(out.upsets.reduce((s,u)=>s+u.jointUpsetProbability,0)-out.expectedSeedUpsets.round32)<1e-10);
+   const resolved=field.regions.flatMap(r=>r.slots.filter(s=>s.teams.length===2).flatMap(s=>s.teams));
+   for(const t of resolved)assert.ok(out.rows.find(r=>r.teamId===t.teamId)!.round32<=out.rows.find(r=>r.teamId===t.teamId)!.openingRoundWin!+1e-12);
+ }
+});
+test("equal-strength exact closed form and deterministic uncertainty",()=>{
+ const field=makeField(0);
+ const equal=exactBracket(field,()=>.5);
+ for(const r of equal.rows){assert.equal(r.champion,1/64);assert.equal(r.final4,1/16)}
+ const out=strengthScenarios(field,0,8,42);
+ for(const r of out.rows){assert.ok(Math.abs(r.fixedTitle-r.mixedTitle)<1e-12);assert.equal(r.titleP10,r.titleP90)}
+ const a=strengthScenarios(field,50,16,42),b=strengthScenarios(field,50,16,42);
+ assert.deepEqual(a,b);
+ assert.ok(Math.abs(a.rows.reduce((s,r)=>s+r.mixedTitle,0)-1)<1e-10);
+ assert.ok(a.rows.some(r=>r.titleP90>r.titleP10));
+ assert.ok(Math.abs(a.rows.reduce((s,r)=>s+r.meanExpectedWins,0)-63)<1e-9);
+});
+test("exact solver rejects invalid matchups and separates crossover assumptions",()=>{
+ const field=makeField(0);
+ assert.throws(()=>exactBracket(field,()=>.7),/asymmetric/);
+ assert.throws(()=>exactBracket(field,()=>NaN),/invalid/i);
+ assert.throws(()=>strengthScenarios(field,200,8),/Invalid/);
+ const base=exactBracket(field,eloMatchup(),"WX-YZ"),alt=exactBracket(field,eloMatchup(),"WY-XZ");
+ for(const r of base.rows)assert.equal(r.final4,alt.rows.find(x=>x.teamId===r.teamId)!.final4);
+ const target=field.entrants[0].teamId;
+ const improved=buildFieldFromSlots(field.season,field.regions.map(r=>({code:r.code,slots:r.slots.map(s=>({...s,teams:s.teams.map(t=>t.teamId===target?{...t,projectedRating:t.projectedRating+150}:t)}))})));
+ assert.ok(exactBracket(improved).rows.find(r=>r.teamId===target)!.champion>base.rows.find(r=>r.teamId===target)!.champion);
+});
+test("exact probabilities agree with seeded Monte Carlo on a complete historical field",()=>{
+ const archive=JSON.parse(readFileSync("public/tournaments/2025.json","utf8"));
+ const snapshot=JSON.parse(readFileSync("public/seasons/2025.json","utf8"));
+ const field=buildHistoricalField(archive,snapshot.teams);
+ const exact=exactBracket(field);
+ const mc=simulateFullBracket(field,20000,73);
+ for(const t of exact.rows){
+   const m=mc.find(x=>x.teamId===t.teamId)!;
+   for(const key of ROUND_KEYS)assert.ok(Math.abs(t[key]-m[key])<.018, t.name+" "+key);
+ }
+});
+
+
+test("exact solver conserves mass on all 40 complete real historical fields",()=>{
+ const index=JSON.parse(readFileSync("data/history-index.json","utf8"));
+ let count=0;
+ for(const entry of index.seasons){
+   const y=entry.season;
+   if(y>2025||y===2020||!entry.tournamentGames)continue;
+   const field=buildHistoricalField(JSON.parse(readFileSync("public/tournaments/"+y+".json","utf8")),
+      JSON.parse(readFileSync("public/seasons/"+y+".json","utf8")).teams);
+   const out=exactBracket(field);
+   assert.equal(out.rows.length,field.entrants.length);
+   assert.ok(Math.abs(out.rows.reduce((s,r)=>s+r.champion,0)-1)<1e-9, String(y));
+   assert.ok(Math.abs(out.rows.reduce((s,r)=>s+r.expectedWins,0)-(63+field.openingRoundGames))<1e-9,String(y));
+   count++;
+ }
+ assert.equal(count,40);
+});
