@@ -1,3 +1,7 @@
+## December 5 — probabilistic projected field
+
+Field Watch includes an optional source-matched 4,000-scenario model of conference AQ proxies, resume-weighted at-large selection, synthetic Opening Round/seed slots and unconditional championship frequencies. It preserves 32 + 44 entrants per scenario. Assumptions are explicitly uncalibrated and the 2027 field is unofficial. [Methodology](docs/selection-watchlist.md#december-5-probabilistic-field-and-title-scenarios).
+
 ## December 3 — exact tournament paths and uncertainty
 
 The existing Bracket Lab now includes exact conditional advancement and play-in-aware upset probabilities, three explicit semifinal crossover scenarios, and reproducible persistent team-strength uncertainty experiments. All supported field formats conserve probability, including future 76-team inputs. No official 2027 entrants are guessed, and no live forecasts are changed. [Bracket methodology](docs/bracket-engine.md).
