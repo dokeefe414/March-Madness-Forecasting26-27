@@ -173,6 +173,18 @@ jobs:
         env:
           PYTHONPATH: research
         run: python -m forecast.learned_field --ratings web/public/current/2027.json --games web/public/current/2027-games.json --power web/public/current/elo-responsive-teams.json --baseline web/public/current/field-scenarios.json --out web/public/current/learned-field.json
+      - name: Retrieve remaining source-verified regular-season schedule
+        continue-on-error: true
+        timeout-minutes: 4
+        env:
+          PYTHONPATH: research
+        run: python -m forecast.season_schedule --ratings web/public/current/2027.json --out web/public/current/remaining-schedule.json
+      - name: Publish remaining-season research scenarios
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          PYTHONPATH: research
+        run: python -m forecast.remaining_season --ratings web/public/current/2027.json --games web/public/current/2027-games.json --power web/public/current/elo-responsive-teams.json --schedule web/public/current/remaining-schedule.json --learned web/public/current/learned-field.json --out web/public/current/remaining-season.json
       - name: Publish daily March prospective model competition
         continue-on-error: true
         env:
