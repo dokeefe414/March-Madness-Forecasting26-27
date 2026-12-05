@@ -1,3 +1,7 @@
+## December 5 — historical selection and seed evidence
+
+Field Watch now includes a separate walk-forward selection benchmark at three seasonal horizons, comparing power-only and resume/conference features against historical 68-team fields. Prior-year fits only, with conditional seed error and calibration metrics. This does not claim AQ/at-large calibration or automatically replace 2027 scenarios. [Methodology](docs/selection-watchlist.md#historical-selection-and-seeding-walk-forward-benchmark).
+
 ## December 5 — probabilistic projected field
 
 Field Watch includes an optional source-matched 4,000-scenario model of conference AQ proxies, resume-weighted at-large selection, synthetic Opening Round/seed slots and unconditional championship frequencies. It preserves 32 + 44 entrants per scenario. Assumptions are explicitly uncalibrated and the 2027 field is unofficial. [Methodology](docs/selection-watchlist.md#december-5-probabilistic-field-and-title-scenarios).
