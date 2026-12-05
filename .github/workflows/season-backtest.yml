@@ -1,0 +1,35 @@
+name: Historical remaining season simulation calibration
+on:
+  push:
+    branches: ['feat/season-simulation-backtest-*']
+  pull_request:
+    paths:
+      - 'research/forecast/season_backtest.py'
+      - 'research/tests/test_season_backtest.py'
+      - 'web/components/SeasonBacktestEvidence.tsx'
+      - '.github/workflows/season-backtest.yml'
+permissions:
+  contents: read
+jobs:
+  calibration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYTHONPATH: research
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test score-free fixture reconstruction and simulation invariants
+        run: python -m unittest discover -s research/tests -p 'test_season_backtest.py' -v
+      - name: Select on development seasons and evaluate separate holdouts
+        run: |
+          python -m forecast.season_backtest --out research/outputs/season-backtest/report.json
+          git diff --exit-code -- web/public/forecasts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: historical-season-simulation-evidence
+          path: research/outputs/season-backtest/report.json
+          if-no-files-found: warn
