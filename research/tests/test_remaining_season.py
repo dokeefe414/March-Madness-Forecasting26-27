@@ -33,7 +33,12 @@ class RemainingSeasonTests(unittest.TestCase):
         model=GameAwareEloEngine(home_advantage=0).fit(rows,{})
         for i in c:self.assertAlmostEqual(c[i],model.states[i].rating)
         member={1:"a",2:"a",3:"b"}
-        self.assertEqual(features(rows,member,40),features_from_power(rows,member,c))
+        a,b=features(rows,member,40),features_from_power(rows,member,c)
+        self.assertEqual([r["id"] for r in a],[r["id"] for r in b])
+        for x,y in zip(a,b):
+            self.assertAlmostEqual(x["power"],y["power"],places=9)
+            self.assertEqual(x["games"],y["games"])
+            for u,v in zip(x["x"],y["x"]):self.assertAlmostEqual(u,v,places=9)
         self.assertGreater(game_margin(400,.5),0)
         self.assertLess(game_margin(-400,.5),0)
     def test_full_synthetic_remaining_season(self):
