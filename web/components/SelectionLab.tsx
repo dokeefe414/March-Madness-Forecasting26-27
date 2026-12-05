@@ -8,6 +8,7 @@ import FieldScenarioPanel from "./FieldScenarioPanel";
 import SelectionBacktestEvidence from "./SelectionBacktestEvidence";
 import LearnedFieldEvidence from "./LearnedFieldEvidence";
 import RemainingSeasonEvidence from "./RemainingSeasonEvidence";
+import SeasonBacktestEvidence from "./SeasonBacktestEvidence";
 
 type WatchTeam = {teamId:string; name:string; conference:string; projectedRating:number; wins:number;
  losses:number; games:number; category:string; powerRank:number|null; sampleBand:string;illustrativeSeedRange?:number[]|null;conferenceGroupId?:string};
@@ -85,6 +86,7 @@ export default function SelectionLab(){
       <FieldScenarioPanel data={data}/>
       <LearnedFieldEvidence data={data}/>
       <RemainingSeasonEvidence data={data}/>
+      <SeasonBacktestEvidence/>
       <SelectionBacktestEvidence/>
       {watch?.status!=="ready" ? <div className="selection-pending">
         <div><span className="feature-kicker">DATA COVERAGE GATE</span><h3>A responsible bracket starts with the right teams.</h3>

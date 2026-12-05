@@ -1,3 +1,7 @@
+## December 5 — remaining-season historical calibration
+
+A separate five-setting simulation benchmark tunes on 2017–2019 and checks 2021–2025, comparing remaining wins, whole-field inclusion, conditional seed error and descriptive title outcomes. Historical realized schedules are explicitly hindsight inputs. The 2027 model is not changed automatically. [Methodology](docs/season-simulation-backtest.md).
+
 ## December 5 — remaining-season projection
 
 A separate optional source-ID-verified ESPN schedule and evolving-strength scenario challenger simulates 1,000 paths from the known remaining regular season through hypothetical conference and national tournaments. Coverage gates, projected wins, league standings proxies and matched current-resume comparisons are visible in Field Watch. Incomplete schedules are withheld, not fabricated. [Methodology](docs/selection-watchlist.md#remaining-season-scenario-challenger).
