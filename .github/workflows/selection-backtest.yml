@@ -1,0 +1,35 @@
+name: Historical selection and seeding validation
+on:
+  push:
+    branches: ['feat/selection-walk-forward-*']
+  pull_request:
+    paths:
+      - 'research/forecast/selection_backtest.py'
+      - 'research/tests/test_selection_backtest.py'
+      - 'web/components/SelectionBacktestEvidence.tsx'
+      - '.github/workflows/selection-backtest.yml'
+permissions:
+  contents: read
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      PYTHONPATH: research
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify causal feature extraction and fitted models
+        run: python -m unittest discover -s research/tests -p 'test_selection_backtest.py' -v
+      - name: Evaluate pinned actual historical fields at three cutoffs
+        run: |
+          python -m forecast.selection_backtest --out research/outputs/selection/backtest.json
+          git diff --exit-code -- web/public/forecasts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: historical-selection-backtest
+          path: research/outputs/selection/backtest.json
+          if-no-files-found: warn

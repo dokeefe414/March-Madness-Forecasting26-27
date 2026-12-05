@@ -101,3 +101,39 @@ the optional report is withheld and the original watchlist still functions.
 Tests exercise exact field, category, Opening Round, Final Four and
 championship mass; group-level AQ conservation, deterministic replay, resume
 quality, missing group and stale source rejection, and actual-source smoke.
+
+
+## Historical selection and seeding walk-forward benchmark
+
+The selection backtest uses the existing pinned Kaggle compact scores and
+official-field seed labels together with a separately pinned historical
+conference-membership CSV (same Kaggle MTeams blob verified in both mirrors).
+Every season from 2011–2025, excluding canceled 2020, must have all 68
+seeded teams matched. No guessed names or automatic/at-large labels.
+Features use only games through the cutoff (day 35, 85, 132); day 132 is
+a Selection Sunday retrospective nowcast, not a December forecast.
+All teams in the corresponding season membership enter the candidate
+cohort, including teams with no games yet. Missing identity fails closed.
+
+For each of 2019 and 2021–2025, models are fitted on earlier seasons
+only, independently at each horizon. A regularized logistic model
+predicts whole-field inclusion from neutral margin-aware Elo alone or
+from Elo, shrunk win rate, opponent strength, quality wins/bad losses,
+wins above reference, conference strength, intra-conference position and
+sample size. Features are standardized on training rows only. A common
+intercept is adjusted so the sum of inclusion probabilities equals the
+known historical 68-slot field size; this uses no individual test labels.
+Ridge regression estimates seed number conditional on actual selection,
+trained exclusively on selected teams from earlier seasons. Reported
+seed MAE evaluates all actual entrants (including those missed by top-68),
+not just correctly selected teams. Top-68 field overlap, Brier, log loss,
+ECE, conditional seed MAE and within-one-seed rate are shown by horizon
+and held-out year. No tournament game outcomes enter the features.
+
+This is a historical whole-field benchmark, NOT a model of automatic vs
+at-large qualification or a proof that the 2027 76-team projection is
+calibrated. The transfer from neutral compact-score Elo to live responsive
+Elo, the new field size, eligibility changes and early-season uncertainty
+require independent validation before altering the live scenario model.
+No forecast or official seed is changed. The dedicated workflow checks
+actual data and records the source digests.
