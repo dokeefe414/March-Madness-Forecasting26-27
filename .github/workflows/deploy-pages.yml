@@ -155,6 +155,12 @@ jobs:
         env:
           PYTHONPATH: research
         run: python -m forecast.march_responsive --out web/public/research/march-responsive.json --ratings web/public/current/2027.json --games web/public/current/2027-games.json --boxes web/public/current/2027-native-box-games.json --priors web/public/current/march-priors.json --original web/public/current/elo-v3-teams.json --current-out web/public/current/elo-responsive-teams.json
+      - name: Publish unofficial projected field and title scenarios
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          PYTHONPATH: research
+        run: python -m forecast.field_scenarios --ratings web/public/current/2027.json --games web/public/current/2027-games.json --power web/public/current/elo-responsive-teams.json --out web/public/current/field-scenarios.json
       - name: Publish daily March prospective model competition
         continue-on-error: true
         env:

@@ -1,0 +1,44 @@
+"use client";
+import {useEffect,useMemo,useState} from "react";
+import type {RatingsDataset} from "../lib/models";
+const base=process.env.NEXT_PUBLIC_BASE_PATH||"";
+type Row={teamId:string;name:string;conference:string;conferenceGroupId:string;power:number;diGames:number;diWins:number;resumeWinsAboveReference:number;averageOpponentPower:number|null;fieldProbability:number;aqProbability:number;atLargeProbability:number;openingProbability:number;championProbability:number;championGivenSelection:number|null;championCount:number;final4Probability:number;selectionCount:number;fieldSamplingSE:number;seedP10:number|null;seedP50:number|null;seedP90:number|null};
+type Slot={region:string;seed:number;teams:{teamId:string;category:string}[]};
+type Report={schemaVersion:number;modelVersion:string;season:number;official:boolean;status:string;retrievedAtUtc:string;lastGameDate:string;sourceGames:number;candidateCount:number;conferenceCount:number;fieldSize:number;automaticCount:number;atLargeCount:number;openingGames:number;config:{runs:number;seed:number;strengthSD:number;resumeSD:number;temperature:number;resumeWeight:number};teams:Row[];illustrativeField:Slot[];limitations:string[]};
+const pct=(n:number|null)=>n===null?"—":(100*n).toFixed(n>0&&n<.01?2:1)+"%";
+const sortKeys=["fieldProbability","aqProbability","atLargeProbability","championProbability","final4Probability"] as const;
+type Sort=typeof sortKeys[number];
+export default function FieldScenarioPanel({data}:{data:RatingsDataset}){
+ const [report,setReport]=useState<Report|null>(null),[loaded,setLoaded]=useState(false),[search,setSearch]=useState(""),[sort,setSort]=useState<Sort>("fieldProbability"),[region,setRegion]=useState("W"),[group,setGroup]=useState("all"),[expanded,setExpanded]=useState(false);
+ useEffect(()=>{let active=true;setLoaded(false);setReport(null);
+ fetch(base+"/current/field-scenarios.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then((d:Report|null)=>{
+   if(!active||!d||d.schemaVersion!==1||d.modelVersion!=="field-scenarios-v1"||d.official!==false||d.status!=="ready"||
+     d.season!==2027||d.retrievedAtUtc!==data.retrievedAtUtc||d.lastGameDate!==data.lastGameDate||d.sourceGames!==data.regularSeasonGames||
+     d.fieldSize!==76||d.automaticCount!==32||d.atLargeCount!==44||d.openingGames!==12||d.conferenceCount!==32||
+     !Array.isArray(d.teams)||d.teams.length!==d.candidateCount||new Set(d.teams.map(t=>t.teamId)).size!==d.teams.length||
+     !Array.isArray(d.illustrativeField)||d.illustrativeField.length!==64||d.illustrativeField.flatMap(s=>s.teams).length!==76||
+     new Set(d.illustrativeField.flatMap(s=>s.teams.map(t=>t.teamId))).size!==76)return;
+   const src=new Map(data.teams.map(t=>[t.teamId,t]));
+   if(d.teams.some(t=>src.get(t.teamId)?.name!==t.name||src.get(t.teamId)?.divisionIConfirmed!==true||sortKeys.some(k=>!Number.isFinite(t[k])||t[k]<0||t[k]>1)))return;
+   if(Math.abs(d.teams.reduce((s,t)=>s+t.fieldProbability,0)-76)>1e-6||Math.abs(d.teams.reduce((s,t)=>s+t.championProbability,0)-1)>1e-6)return;
+   setReport(d);
+ }).catch(()=>{}).finally(()=>{if(active)setLoaded(true)});return()=>{active=false}},[data]);
+ const teams=useMemo(()=>report?.teams.filter(t=>t.name.toLowerCase().includes(search.toLowerCase())&&(group==="all"||t.conferenceGroupId===group)).sort((a,b)=>b[sort]-a[sort]||b.power-a.power||a.name.localeCompare(b.name))??[],[report,search,sort,group]);
+ const groupOptions=useMemo(()=>[...new Map(report?.teams.map(t=>[t.conferenceGroupId,t.conference+" ("+t.conferenceGroupId+")"])??[])].sort((a,b)=>a[1].localeCompare(b[1])),[report]);
+ const names=new Map(report?.teams.map(t=>[t.teamId,t.name]));
+ return <section className="ev2" aria-label="Projected field and championship scenarios">
+ <div className="ev2-head"><div className="ev2-eyebrow">2027 / UNOFFICIAL SCENARIO MODEL</div><div className="ev2-title-row"><div><h2>WHO MAKES <em>THE FIELD?</em></h2><p>Simulated conference tournaments, current resume strength and uncertain future team quality create alternative 76-team fields. Championship frequency includes the chance of being selected.</p></div><div className="ev2-stamp"><small>STATUS</small><strong>PROJECTION</strong><span>Not committee odds or official seeds</span></div></div></div>
+ {!loaded?<p className="ev2-empty">Checking source-aligned scenario report…</p>:!report?<p className="ev2-empty">Projection unavailable for this source snapshot. The power-only watchlist remains available; no guessed probabilities.</p>:<div className="ev2-content">
+ <div className="ev2-stat-strip"><div><small>FIELD SCENARIOS</small><strong>{report.config.runs.toLocaleString()}</strong><span>Seeded reproducible simulation</span></div><div><small>VERIFIED GROUPS</small><strong>{report.conferenceCount}</strong><span>{report.candidateCount} source-linked candidates</span></div><div><small>FIELD SLOTS</small><strong>32 + 44</strong><span>Automatic and at-large in each scenario</span></div><div><small>SOURCE GAMES</small><strong>{report.sourceGames.toLocaleString()}</strong><span>Through {report.lastGameDate}</span></div></div>
+ <h3>Selection and <em>title frequencies.</em></h3><p>Field = automatic + at-large. Title is unconditional; title if selected uses only scenarios in which that team enters. Seed range is the 10th–90th percentile conditional on selection. Zero simulated titles do not mean impossible.</p>
+ <div className="watch-filters"><label className="watch-search">FIND TEAM<input aria-label="Search projected field scenarios" value={search} onChange={e=>setSearch(e.target.value)}/></label><label className="watch-search">CONFERENCE<select aria-label="Projected conference group" value={group} onChange={e=>setGroup(e.target.value)}><option value="all">All groups</option>{groupOptions.map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label><label className="watch-search">SORT BY<select aria-label="Sort projected field scenarios" value={sort} onChange={e=>setSort(e.target.value as Sort)}>{([["fieldProbability","Field"],["aqProbability","Automatic"],["atLargeProbability","At-large"],["championProbability","Title"],["final4Probability","Final Four"]] as const).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></label></div>
+ <div className="ev2-table-scroll"><table className="ev2-table"><thead><tr><th>TEAM</th><th>POWER</th><th>D-I WINS / GAMES</th><th>RESUME ABOVE REFERENCE</th><th>FIELD</th><th>AUTO</th><th>AT-LARGE</th><th>OPENING</th><th>SEED P10–P90</th><th>FINAL FOUR</th><th>TITLE</th><th>TITLE IF IN</th></tr></thead><tbody>{teams.slice(0,expanded||search||group!=="all"?teams.length:25).map(t=><tr key={t.teamId}><td>{t.name}</td><td>{t.power.toFixed(1)}</td><td>{t.diWins} / {t.diGames}</td><td>{t.resumeWinsAboveReference.toFixed(2)}</td><td>{pct(t.fieldProbability)}</td><td>{pct(t.aqProbability)}</td><td>{pct(t.atLargeProbability)}</td><td>{pct(t.openingProbability)}</td><td>{t.seedP50===null?"—":t.seedP50+" ("+t.seedP10+"–"+t.seedP90+")"}</td><td>{pct(t.final4Probability)}</td><td title={t.championCount+" simulated titles"}>{pct(t.championProbability)}</td><td>{pct(t.championGivenSelection)}</td></tr>)}</tbody></table></div>
+ {!search&&group==="all"&&teams.length>25&&<button className="button-outline" onClick={()=>setExpanded(x=>!x)}>{expanded?"SHOW TOP 25":"SHOW ALL "+teams.length+" CANDIDATES"}</button>}
+ <h3>Illustrative <em>76-team bracket.</em></h3><p>One deterministic scenario uses the strongest conference team as its automatic proxy and ranks remaining teams by the resume score. Six Opening Round slots pair the 12 lowest at-large teams and six pair the 12 lowest automatic teams. Regions are a synthetic S-curve; this is not the committee bracket or the most likely joint field.</p>
+ <div className="region-switch" role="group" aria-label="Projected scenario region">{["W","X","Y","Z"].map(r=><button key={r} className={region===r?"active":""} aria-pressed={region===r} onClick={()=>setRegion(r)}>REGION {r}</button>)}</div>
+ <div className="ev2-table-scroll"><table className="ev2-table"><thead><tr><th>SEED SLOT</th><th>ILLUSTRATIVE ENTRANT(S)</th><th>PATH</th></tr></thead><tbody>{report.illustrativeField.filter(s=>s.region===region).map(s=><tr key={s.seed}><td>{s.seed}</td><td>{s.teams.map(t=>names.get(t.teamId)).join(" / ")}</td><td>{s.teams.length===2?"Opening Round · ":"Direct · "}{s.teams.map(t=>t.category).join(" / ")}</td></tr>)}</tbody></table></div>
+ <p>Assumed persistent team strength SD {report.config.strengthSD} Elo; resume noise SD {report.config.resumeSD} Elo; neutral probability temperature {report.config.temperature}. These parameters are not fitted on historical selection data. Sampling variability is separate from model error.</p>
+ <details><summary>Method and limitations</summary>{report.limitations.map(x=><p key={x}>{x}</p>)}</details>
+ </div>}
+ </section>
+}

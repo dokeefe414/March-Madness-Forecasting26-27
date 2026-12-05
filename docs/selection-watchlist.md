@@ -58,3 +58,46 @@ Tests explicitly verify the 32-ID/31-label case, gate absent groups, require D-I
 ## v0.8 explicitly hypothetical neutral matchup and upset lens
 
 Field Watch now lets a user compare a selected provisional power-list program against any other source-linked provisional field or bubble candidate. The lens shows two-sided *neutral-court Elo strength* probabilities and the chance the **lower-rated** side wins that hypothetical match. It never asserts a real tournament pairing, NCAA selection/seed odds, automatic-bid qualification, or a bracket path. Existing 32 source-conference coverage and individual D-I identity requirements remain required for displaying the 76-team power-only watchlist. Real fixtures and the reason for each regular-season prediction belong to [Game Center](game-center.md).
+
+
+## December 5: probabilistic field and title scenarios
+
+The original power-only watchlist remains available. A separate optional
+field-scenarios-v1 report requires an exact current source stamp, identical
+team IDs and game counts, the historically checked pinned responsive Elo
+configuration, 32 verified group IDs, and at least 76 D-I linked candidates.
+No official eligibility is inferred from membership.
+
+Each of 4,000 reproducible scenarios draws one persistent team power shock
+(Normal SD 55 Elo) and a separate resume score shock (SD 35 Elo). Each source
+conference is represented by a simplified all-member neutral knockout,
+power-seeded with byes. Winners take exactly 32 proxy automatic slots.
+Among remaining teams, 44 are selected by shocked power plus a resume
+adjustment. The latter is 160 times the observed D-I wins above the expected
+wins of a 60th-ranked responsive-power reference against those same current
+opponents, divided by D-I games plus eight. This is a descriptive as-of
+snapshot, not the NCAA's wins-above-bubble metric or a learned committee model.
+Non-D-I and unverified opponents are excluded from resume calculations.
+
+The lowest-scoring 12 AQs and 12 at-large teams are paired within their
+respective categories into six slots each, reflecting the NCAA 2027 Opening
+Round format (https://www.ncaa.org/championships/march-madness/selections-101/division-i-mens-basketball-championship/).
+The 64 combined seed slots are sorted by average score and placed in a
+synthetic serpentine four-region bracket. One neutral tournament is simulated
+per scenario, with W-X/Y-Z semifinal crossover. Title and Final Four counts
+are unconditional, integrating selection, persistent strength uncertainty
+and bracket/game randomness. Conditional title counts use selection as the
+denominator; seed percentiles are conditional on entry. The illustrative
+deterministic field is not the most likely joint field or an actual bracket.
+
+All frequencies are conditional on model assumptions and observed source
+coverage, not calibrated committee probabilities. No remaining schedule,
+official conference bracket, geographic/rematch constraints, eligibility
+certification or future injuries are inferred. Fixed noise parameters need
+historical calibration. A team with zero sampled titles is not impossible.
+Production picks and archives are untouched. If the source contract fails,
+the optional report is withheld and the original watchlist still functions.
+
+Tests exercise exact field, category, Opening Round, Final Four and
+championship mass; group-level AQ conservation, deterministic replay, resume
+quality, missing group and stale source rejection, and actual-source smoke.

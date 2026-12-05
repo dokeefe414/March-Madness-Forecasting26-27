@@ -1,0 +1,50 @@
+name: Projected field scenario validation
+on:
+  push:
+    branches: ['feat/projected-field-scenarios-*']
+  pull_request:
+    paths:
+      - 'research/forecast/field_scenarios.py'
+      - 'research/tests/test_field_scenarios.py'
+      - 'web/components/FieldScenarioPanel.tsx'
+      - '.github/workflows/field-scenarios.yml'
+permissions:
+  contents: read
+jobs:
+  scenarios:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      PYTHONPATH: research
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check scenario probability conservation and source gates
+        run: python -m unittest discover -s research/tests -p 'test_field_scenarios.py' -v
+      - name: Fetch real source games and responsive power
+        run: |
+          python -m forecast.live --out research/outputs/field/ratings.json --games-out research/outputs/field/games.json --box-out research/outputs/field/legacy.json --research-box-out research/outputs/field/boxes.json --skip-espn
+          python -m forecast.march_identity --ratings research/outputs/field/ratings.json --out research/outputs/field/priors.json
+          python -m forecast.elo_v3_current --games research/outputs/field/games.json --ratings research/outputs/field/ratings.json --boxes research/outputs/field/legacy.json --out research/outputs/field/original.json
+          python -m forecast.march_responsive --out research/outputs/field/responsive-report.json --ratings research/outputs/field/ratings.json --games research/outputs/field/games.json --boxes research/outputs/field/boxes.json --priors research/outputs/field/priors.json --original research/outputs/field/original.json --current-out research/outputs/field/power.json
+      - name: Run actual-source 4000 field and title scenarios
+        run: |
+          python -m forecast.field_scenarios --ratings research/outputs/field/ratings.json --games research/outputs/field/games.json --power research/outputs/field/power.json --out research/outputs/field/scenarios.json
+          python - <<'PY'
+          import json,math
+          from pathlib import Path
+          d=json.loads(Path("research/outputs/field/scenarios.json").read_text())
+          for k,n in (("fieldProbability",76),("aqProbability",32),("atLargeProbability",44),("openingProbability",24),("championProbability",1),("final4Probability",4)):
+              assert math.isclose(sum(t[k] for t in d["teams"]),n,abs_tol=1e-8)
+          assert d["official"] is False
+          print("Verified actual-source scenario mass:",d["candidateCount"],"candidates",d["conferenceCount"],"groups")
+          PY
+          git diff --exit-code -- web/public/forecasts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: field-scenario-source-evidence
+          path: research/outputs/field/
+          if-no-files-found: warn

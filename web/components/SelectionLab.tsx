@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { RatingsDataset, Team } from "../lib/models";
 import {matchupProbability} from "../lib/models";
 import RoadToMarch from "./RoadToMarch";
+import FieldScenarioPanel from "./FieldScenarioPanel";
 
 type WatchTeam = {teamId:string; name:string; conference:string; projectedRating:number; wins:number;
  losses:number; games:number; category:string; powerRank:number|null; sampleBand:string;illustrativeSeedRange?:number[]|null;conferenceGroupId?:string};
@@ -78,6 +79,7 @@ export default function SelectionLab(){
         <div><small>VERIFIED CONFERENCES</small><strong>{confCount} / 32</strong><span>Matched D-I candidates</span></div>
         <div><small>LINKED PROGRAMS</small><strong>{confMatched}</strong><span>Source-linked D-I membership</span></div>
       </div>
+      <FieldScenarioPanel data={data}/>
       {watch?.status!=="ready" ? <div className="selection-pending">
         <div><span className="feature-kicker">DATA COVERAGE GATE</span><h3>A responsible bracket starts with the right teams.</h3>
         <p>{watch?.reason || "Verified conference membership is still unavailable."}</p>
