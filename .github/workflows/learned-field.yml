@@ -1,0 +1,51 @@
+name: Learned field transfer validation
+on:
+  push:
+    branches: ['feat/learned-field-transfer-*']
+  pull_request:
+    paths:
+      - 'research/forecast/learned_field.py'
+      - 'research/tests/test_learned_field.py'
+      - 'web/components/LearnedFieldEvidence.tsx'
+      - '.github/workflows/learned-field.yml'
+permissions:
+  contents: read
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      PYTHONPATH: research
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify expansion, matching features and scenario invariants
+        run: python -m unittest discover -s research/tests -p 'test_learned_field.py' -v
+      - name: Fetch source games and historically checked responsive strength
+        run: |
+          python -m forecast.live --out research/outputs/transfer/ratings.json --games-out research/outputs/transfer/games.json --box-out research/outputs/transfer/legacy.json --research-box-out research/outputs/transfer/boxes.json --skip-espn
+          python -m forecast.march_identity --ratings research/outputs/transfer/ratings.json --out research/outputs/transfer/priors.json
+          python -m forecast.elo_v3_current --games research/outputs/transfer/games.json --ratings research/outputs/transfer/ratings.json --boxes research/outputs/transfer/legacy.json --out research/outputs/transfer/original.json
+          python -m forecast.march_responsive --out research/outputs/transfer/responsive-report.json --ratings research/outputs/transfer/ratings.json --games research/outputs/transfer/games.json --boxes research/outputs/transfer/boxes.json --priors research/outputs/transfer/priors.json --original research/outputs/transfer/original.json --current-out research/outputs/transfer/power.json
+      - name: Build matched original and learned field projections
+        run: |
+          python -m forecast.field_scenarios --ratings research/outputs/transfer/ratings.json --games research/outputs/transfer/games.json --power research/outputs/transfer/power.json --out research/outputs/transfer/baseline.json
+          python -m forecast.learned_field --ratings research/outputs/transfer/ratings.json --games research/outputs/transfer/games.json --power research/outputs/transfer/power.json --baseline research/outputs/transfer/baseline.json --out research/outputs/transfer/learned.json
+          python - <<'PY'
+          import json,math
+          from pathlib import Path
+          d=json.loads(Path("research/outputs/transfer/learned.json").read_text())
+          for k,n in (("wholeField68",68),("wholeField76",76),("scenarioField",76),("scenarioAQ",32),("scenarioAtLarge",44),("scenarioOpening",24),("scenarioTitle",1),("scenarioFinal4",4)):
+              assert math.isclose(sum(t[k] for t in d["teams"]),n,abs_tol=1e-7)
+          assert d["automaticPromotion"] is False and d["historical"]["researchGate"] is True
+          print("Validated learned field source mass:",d["candidateCount"],d["conferenceCount"],d["currentAudit"])
+          PY
+          git diff --exit-code -- web/public/forecasts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: learned-field-transfer-evidence
+          path: research/outputs/transfer/
+          if-no-files-found: warn
