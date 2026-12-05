@@ -3618,6 +3618,19 @@
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
+      "away": "Hawaii",
+      "awayEspnTeamId": "62",
+      "awayScore": 61,
+      "date": "2026-12-04",
+      "eventId": "401917557",
+      "firstObservedAtUtc": "2026-12-05T11:46:51.264358Z",
+      "home": "LMU (CA)",
+      "homeEspnTeamId": "2351",
+      "homeScore": 56,
+      "scheduledStartUtc": "2026-12-05T03:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
       "away": "San Francisco",
       "awayEspnTeamId": "2539",
       "awayScore": 73,
@@ -7518,6 +7531,19 @@
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
+      "away": "Sam Houston",
+      "awayEspnTeamId": "2534",
+      "awayScore": 71,
+      "date": "2026-12-04",
+      "eventId": "401921099",
+      "firstObservedAtUtc": "2026-12-05T11:46:51.264358Z",
+      "home": "Rice",
+      "homeEspnTeamId": "242",
+      "homeScore": 79,
+      "scheduledStartUtc": "2026-12-05T01:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
       "away": "Bellarmine",
       "awayEspnTeamId": "91",
       "awayScore": 59,
@@ -10599,6 +10625,19 @@
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
+      "away": "Bradley",
+      "awayEspnTeamId": "71",
+      "awayScore": 49,
+      "date": "2026-12-04",
+      "eventId": "401925832",
+      "firstObservedAtUtc": "2026-12-05T11:46:51.264358Z",
+      "home": "North Texas",
+      "homeEspnTeamId": "249",
+      "homeScore": 76,
+      "scheduledStartUtc": "2026-12-05T01:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
       "away": "UMES",
       "awayEspnTeamId": "2379",
       "awayScore": 47,
@@ -10726,6 +10765,19 @@
       "homeEspnTeamId": "264",
       "homeScore": 68,
       "scheduledStartUtc": "2026-11-30T00:30:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
+      "away": "Florida A&M",
+      "awayEspnTeamId": "50",
+      "awayScore": 59,
+      "date": "2026-12-04",
+      "eventId": "401925899",
+      "firstObservedAtUtc": "2026-12-05T11:46:51.264358Z",
+      "home": "Norfolk St.",
+      "homeEspnTeamId": "2450",
+      "homeScore": 70,
+      "scheduledStartUtc": "2026-12-05T01:30:00Z",
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
