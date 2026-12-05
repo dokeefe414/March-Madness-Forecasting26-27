@@ -175,7 +175,7 @@ jobs:
         run: python -m forecast.learned_field --ratings web/public/current/2027.json --games web/public/current/2027-games.json --power web/public/current/elo-responsive-teams.json --baseline web/public/current/field-scenarios.json --out web/public/current/learned-field.json
       - name: Retrieve remaining source-verified regular-season schedule
         continue-on-error: true
-        timeout-minutes: 4
+        timeout-minutes: 7
         env:
           PYTHONPATH: research
         run: python -m forecast.season_schedule --ratings web/public/current/2027.json --out web/public/current/remaining-schedule.json

@@ -215,3 +215,5 @@ results are claimed. Simulation assumptions (margin scale, home
 advantage, update K, strength drift, league seeding) still need
 historical end-to-end testing. Neither the production game predictor
 nor the existing current-resume projections or public archive changes.
+
+The initial ESPN range retrieval returned zero successful windows. A bounded single-day scoreboard fallback now retries failed/empty three-day windows, using the same identity checks and coverage gate. Retrieval counts distinguish successful date requests from actual usable fixtures; empty dates do not imply a complete schedule.

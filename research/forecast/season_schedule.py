@@ -18,7 +18,14 @@ VERSION="remaining-schedule-v1"
 LIMIT=500
 def retrieve(start,end):
     url=ESPN_BASE+"?"+urlencode({"groups":"50","limit":str(LIMIT),"dates":start.strftime("%Y%m%d")+"-"+end.strftime("%Y%m%d")})
-    with urlopen(Request(url,headers={"User-Agent":"MarchForecastResearch/0.7","Accept":"application/json"}),timeout=20) as response:
+    return _retrieve_url(url)
+
+def retrieve_single(day):
+    from .snapshot import fixture_source
+    return _retrieve_url(fixture_source(day))
+
+def _retrieve_url(url):
+    with urlopen(Request(url,headers={"User-Agent":"MarchForecastResearch/0.7","Accept":"application/json"}),timeout=15) as response:
         raw=response.read(8_000_001)
     if len(raw)>8_000_000:raise ValueError("Oversize scoreboard")
     board=json.loads(raw)
@@ -99,7 +106,7 @@ def normalize(ratings,blocks,first,last,now):
         "teamFixtureCounts":{t:counts[t] for t in candidates},"rejections":dict(reject),"sourceBlocks":proof,"source":ESPN_BASE,
         "policy":"Only explicitly scheduled regular-season, named, two-sided source-ID verified games after the current Eastern calendar date. Empty retrieved dates do not establish schedule completeness. Missing fixtures never invented. Postseason proxies simulated separately."}
 
-def build(ratings,now=None,fetch=retrieve):
+def build(ratings,now=None,fetch=retrieve,fallback=retrieve_single):
     now=now or datetime.now(timezone.utc)
     first=max(now.astimezone(LOCAL).date(),date.fromisoformat(ratings["lastGameDate"]))+timedelta(days=1)
     last=SELECTION_DAY-timedelta(days=1)
@@ -111,10 +118,25 @@ def build(ratings,now=None,fetch=retrieve):
         except (OSError,ValueError,KeyError,TimeoutError):return a,b,None,None
     with ThreadPoolExecutor(max_workers=4) as pool:
         blocks=list(pool.map(one,windows(first,last)))
-    return normalize(ratings,blocks,first,last,now)
+    # The provider may reject range syntax while accepting its documented
+    # single-date scoreboard requests. Retry only failed/empty windows.
+    retry=[a+timedelta(days=i) for a,b,board,_ in blocks
+           if board is None or not board["events"] for i in range((b-a).days+1)]
+    def daily(day):
+        try:
+            board,sha=fallback(day);return day,day,board,sha
+        except (OSError,ValueError,KeyError,TimeoutError):return day,day,None,None
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        recovered=list(pool.map(daily,retry))
+    final=[x for x in blocks if x[2] is not None and x[2]["events"]]+recovered
+    report=normalize(ratings,final,first,last,now)
+    report["retrievalAudit"]={"rangeWindows":len(blocks),"rangeUnavailable":sum(b[2] is None for b in blocks),
+        "rangeEmpty":sum(b[2] is not None and not b[2]["events"] for b in blocks),
+        "dailyRetries":len(retry),"dailyRetrieved":sum(b[2] is not None for b in recovered)}
+    return report
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("--ratings",type=Path,required=True);p.add_argument("--out",type=Path,required=True);a=p.parse_args()
     d=build(json.loads(a.ratings.read_text()));a.out.parent.mkdir(parents=True,exist_ok=True);a.out.write_text(json.dumps(d,indent=2,allow_nan=False)+"\n")
-    print("Remaining schedule:",json.dumps({k:d[k] for k in ("status","firstDate","lastDate","fixtureCount","candidateCount","linkedCandidates","fractionMeetingMinimum","dateCoverage","rejections")}))
+    print("Remaining schedule:",json.dumps({k:d[k] for k in ("status","firstDate","lastDate","fixtureCount","candidateCount","linkedCandidates","fractionMeetingMinimum","dateCoverage","rejections","retrievalAudit")}))
 if __name__=="__main__":main()

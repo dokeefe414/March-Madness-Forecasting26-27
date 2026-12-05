@@ -63,3 +63,20 @@ class RemainingSeasonTests(unittest.TestCase):
             self.assertLessEqual(t["expectedRemainingWins"],t["scheduledGames"])
         with self.assertRaises(ValueError):
             setup(r,g,p,{**schedule,"fixtures":rows+[rows[0]],"fixtureCount":len(rows)+1})
+
+    def test_range_failure_uses_bounded_single_dates(self):
+        from forecast.season_schedule import build
+        r,_,_=fixture()
+        for i,t in enumerate(r["teams"]):t["espnSourceTeamId"]=str(i+100)
+        r["lastGameDate"]="2027-03-10"
+        now=datetime(2027,3,10,20,tzinfo=timezone.utc)
+        calls=[]
+        def failed(a,b):raise OSError("range unsupported")
+        def daily(d):
+            calls.append(d)
+            return {"events":[]},"digest"
+        out=build(r,now,failed,daily)
+        self.assertEqual(len(calls),3)
+        self.assertEqual(out["retrievedDays"],3)
+        self.assertEqual(out["retrievalAudit"]["dailyRetrieved"],3)
+        self.assertEqual(out["status"],"insufficient-coverage")
