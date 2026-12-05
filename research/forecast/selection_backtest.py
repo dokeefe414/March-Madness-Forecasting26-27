@@ -50,6 +50,11 @@ def features(games,membership,cutoff):
         raise ValueError("Score identity missing from conference membership")
     model=GameAwareEloEngine(home_advantage=0).fit(games,{})
     power={i:model.states[i].rating if i in model.states else 1500. for i in membership}
+    return features_from_power(games,membership,power)
+
+def features_from_power(games,membership,power):
+    """Shared resume feature transform from a cutoff-frozen score-only state."""
+    if set(power)!=set(membership):raise ValueError("Incomplete power state")
     order=sorted(power,key=lambda i:(-power[i],i))
     reference=power[order[min(59,len(order)-1)]]
     strong=power[order[min(49,len(order)-1)]]

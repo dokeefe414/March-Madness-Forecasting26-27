@@ -172,3 +172,48 @@ whole-field scores and joint field/title frequencies and seed scenarios.
 The 76-team transfer, eligibility and bid allocation remain unvalidated.
 Production game predictions, historical reports and existing field
 scenario model are not replaced. No new navigation tab.
+
+
+## Remaining-season scenario challenger
+
+The optional ESPN schedule importer requests three-day windows (four
+parallel workers, bounded responses) after the current Eastern date and
+through March 13. Only explicit scheduled regular-season events with a
+known home/away pair, independently linked unique ESPN IDs, boolean
+neutral venue and a future UTC start are accepted. Conflicting event IDs
+and ambiguous same-day matchups are withheld. Tournament-note games are
+excluded because the conference tournament is modeled separately. A
+date retrieval rate of at least 95%, at least 80% of linked candidates
+with a horizon-dependent minimum number of games, and near-end horizon
+coverage are required. These are minimum signal checks, not completeness
+guarantees. Unlisted games, the current day and unknown opponents are
+never filled with fabricated fixtures.
+
+In each of 1,000 reproducible scenarios a persistent 55-Elo team shock
+initializes responsive strength. Logistic margin noise has the same
+winner-sign probability as neutral Elo with an assumed 55-point home
+adjustment. All games on the same date use frozen state; an approximate
+bounded zero-sum K=18 update evolves responsive power (not a full
+possession-aware Elo 3.1 replay). A separate neutral K=24 margin-aware
+compact score state uses the identical update and feature transform as
+the historical selection model. Future games and ratings are simulated
+only in memory; score pairs are synthetic margin carriers, not predicted
+box scores. Observed and simulated verified intra-league results seed
+simplified conference knockout brackets by win rate, then strength.
+The selection-day historical model is checked on earlier seasons and
+refitted on complete 2011–2025 labels; its learned whole-field logits
+are reused as an unvalidated at-large proxy. Historical seed residuals
+supply seed-order uncertainty. Exactly 32 automatic, 44 at-large,
+12 Opening Round games and one national champion are conserved.
+
+The UI reports remaining wins, projected D-I wins and league records,
+scenario seed ranges and selection/title frequency alongside the
+source-aligned current-resume challenger. The calendar coverage report
+remains visible even when the model is withheld. No official standings,
+complete future schedule, calibrated 76-team bids or real future
+results are claimed. Simulation assumptions (margin scale, home
+advantage, update K, strength drift, league seeding) still need
+historical end-to-end testing. Neither the production game predictor
+nor the existing current-resume projections or public archive changes.
+
+The initial ESPN range retrieval returned zero successful windows. A bounded single-day scoreboard fallback now retries failed/empty three-day windows, using the same identity checks and coverage gate. Retrieval counts distinguish successful date requests from actual usable fixtures; empty dates do not imply a complete schedule.

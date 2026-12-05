@@ -1,3 +1,7 @@
+## December 5 — remaining-season projection
+
+A separate optional source-ID-verified ESPN schedule and evolving-strength scenario challenger simulates 1,000 paths from the known remaining regular season through hypothetical conference and national tournaments. Coverage gates, projected wins, league standings proxies and matched current-resume comparisons are visible in Field Watch. Incomplete schedules are withheld, not fabricated. [Methodology](docs/selection-watchlist.md#remaining-season-scenario-challenger).
+
 ## December 5 — learned expanded-field challenger
 
 A separate exact-horizon selection transfer reconstructs historically matched compact-score features, tests earlier-year holdouts, and compares 68/76-slot logistic propensities plus 4,000 learned-field scenarios against the original projection. The transfer is uncalibrated for 2027 and never replaces production or the original field model automatically. [Methodology](docs/selection-watchlist.md#exact-horizon-learned-2027-field-challenger).

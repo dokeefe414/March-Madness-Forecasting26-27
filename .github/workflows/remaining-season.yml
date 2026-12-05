@@ -1,0 +1,50 @@
+name: Remaining season schedule and projection validation
+on:
+  push:
+    branches: ['feat/remaining-season-scenarios-*']
+  pull_request:
+    paths:
+      - 'research/forecast/season_schedule.py'
+      - 'research/forecast/remaining_season.py'
+      - 'research/forecast/selection_backtest.py'
+      - 'research/tests/test_remaining_season.py'
+      - 'web/components/RemainingSeasonEvidence.tsx'
+      - '.github/workflows/remaining-season.yml'
+permissions:
+  contents: read
+jobs:
+  scenarios:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      PYTHONPATH: research
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify fixtures, causal updates and scenario conservation
+        run: python -m unittest discover -s research/tests -p 'test_remaining_season.py' -v
+      - name: Retrieve aligned current sources
+        run: |
+          python -m forecast.live --out research/outputs/remaining/ratings.json --games-out research/outputs/remaining/games.json --box-out research/outputs/remaining/legacy.json --research-box-out research/outputs/remaining/boxes.json --skip-espn
+          python -m forecast.season_schedule --ratings research/outputs/remaining/ratings.json --out research/outputs/remaining/schedule.json
+          python -m forecast.march_identity --ratings research/outputs/remaining/ratings.json --out research/outputs/remaining/priors.json
+          python -m forecast.elo_v3_current --games research/outputs/remaining/games.json --ratings research/outputs/remaining/ratings.json --boxes research/outputs/remaining/legacy.json --out research/outputs/remaining/original.json
+          python -m forecast.march_responsive --out research/outputs/remaining/responsive.json --ratings research/outputs/remaining/ratings.json --games research/outputs/remaining/games.json --boxes research/outputs/remaining/boxes.json --priors research/outputs/remaining/priors.json --original research/outputs/remaining/original.json --current-out research/outputs/remaining/power.json
+      - name: Run real-data season scenarios only with adequate schedule coverage
+        run: |
+          python -m forecast.field_scenarios --ratings research/outputs/remaining/ratings.json --games research/outputs/remaining/games.json --power research/outputs/remaining/power.json --out research/outputs/remaining/baseline.json
+          python -m forecast.learned_field --ratings research/outputs/remaining/ratings.json --games research/outputs/remaining/games.json --power research/outputs/remaining/power.json --baseline research/outputs/remaining/baseline.json --out research/outputs/remaining/learned.json
+          if python -c 'import json,sys;sys.exit(json.load(open("research/outputs/remaining/schedule.json"))["status"]!="ready")'; then
+            python -m forecast.remaining_season --ratings research/outputs/remaining/ratings.json --games research/outputs/remaining/games.json --power research/outputs/remaining/power.json --schedule research/outputs/remaining/schedule.json --learned research/outputs/remaining/learned.json --out research/outputs/remaining/scenarios.json
+          else
+            echo "Remaining season projection withheld: source schedule coverage gate not met."
+          fi
+          git diff --exit-code -- web/public/forecasts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: remaining-season-source-evidence
+          path: research/outputs/remaining/
+          if-no-files-found: warn
