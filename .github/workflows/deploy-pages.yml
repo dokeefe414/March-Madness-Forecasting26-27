@@ -167,6 +167,12 @@ jobs:
         env:
           PYTHONPATH: research
         run: python -m forecast.field_scenarios --ratings web/public/current/2027.json --games web/public/current/2027-games.json --power web/public/current/elo-responsive-teams.json --out web/public/current/field-scenarios.json
+      - name: Publish exact-horizon learned field challenger
+        continue-on-error: true
+        timeout-minutes: 4
+        env:
+          PYTHONPATH: research
+        run: python -m forecast.learned_field --ratings web/public/current/2027.json --games web/public/current/2027-games.json --power web/public/current/elo-responsive-teams.json --baseline web/public/current/field-scenarios.json --out web/public/current/learned-field.json
       - name: Publish daily March prospective model competition
         continue-on-error: true
         env:

@@ -137,3 +137,38 @@ Elo, the new field size, eligibility changes and early-season uncertainty
 require independent validation before altering the live scenario model.
 No forecast or official seed is changed. The dedicated workflow checks
 actual data and records the source digests.
+
+
+## Exact-horizon learned 2027 field challenger
+
+The transfer module reconstructs the very same neutral margin-aware
+score-only features used in the historical selection benchmark, using
+current scores only between season-member teams with verified D-I and
+conference-group identity. Calendar day zero is March 14, 2027 minus
+132 days. The current date determines the exact training horizon, not
+one of the three coarse historical display horizons. It checks six
+prior-year-only historical folds at that exact cutoff, and withholds
+the report if Brier, log loss, four positive seasons and seed MAE gates
+are not met. The final transfer fit uses all 14 complete 2011–2025
+seasons except canceled 2020. The original source hashes are rechecked.
+
+Two distinct outputs are deliberately not conflated:
+* Logistic whole-field propensity: the same logits receive separate
+  intercept adjustments to sum to 68 and 76. This is an expansion
+  sensitivity experiment, not evidence of calibrated individual 2027 odds.
+* Joint field/title scenarios: 32 neutral conference knockout proxy
+  champions, 44 remaining teams by learned whole-field logit plus
+  unit-scale Gumbel noise. This reuse of whole-field logits is NOT an
+  estimated conditional at-large probability. Conditional historical
+  seed predictions are perturbed with historical out-of-fold residuals
+  and used to order the 64 synthetic slots. The prior engine's 12 Opening
+  Round slots and crossover assumptions remain; responsive Elo with
+  persistent 55-point SD is used only for simulated game outcomes.
+
+The same-source original field-scenarios-v1 report is required for
+comparison. Simulation draws are not paired; changes are descriptive,
+not a significance test. The Field Watch challenger reports both
+whole-field scores and joint field/title frequencies and seed scenarios.
+The 76-team transfer, eligibility and bid allocation remain unvalidated.
+Production game predictions, historical reports and existing field
+scenario model are not replaced. No new navigation tab.
