@@ -38,3 +38,10 @@ class SeasonBacktestTests(unittest.TestCase):
         self.assertEqual(out["seedEvaluated"],68)
         self.assertEqual(out["actualSelected"],68)
         self.assertTrue(0<=out["brier"]<=1)
+
+    def test_2021_played_game_count_exception_only(self):
+        from forecast.season_backtest import championship_label
+        truth={i:1 for i in range(1,69)}
+        games=[Game(2021,136,1,2,80,70) for _ in range(65)]+[Game(2021,154,3,4,85,70)]
+        self.assertEqual(championship_label(2021,games,truth),3)
+        with self.assertRaises(ValueError):championship_label(2022,games,truth)

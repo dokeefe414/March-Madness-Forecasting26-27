@@ -164,6 +164,19 @@ def aggregate(rows):
     if "remainingWinMAE" in rows[0]:keys+=("remainingWinMAE","remainingWinRMSE","win80Coverage","actualChampionTitleFrequency","championSmoothedLogLoss","actualChampionTitleRank")
     return {k:sum(r[k] for r in rows)/len(rows) for k in keys}
 
+def championship_label(year,games,truth):
+    # The pinned 2021 data has 66 played games (one unplayed game).
+    # Still require the full selection labels and a unique final.
+    expected=66 if year==2021 else 67
+    if len(games)!=expected or len(truth)!=68:
+        raise ValueError(f"Incomplete tournament label {year}: {len(games)} games")
+    if any(g.winner not in truth or g.loser not in truth for g in games):
+        raise ValueError("Tournament team missing from seed labels")
+    finals=[g for g in games if g.day_num==max(x.day_num for x in games)]
+    if len(finals)!=1 or finals[0].day_num<150:
+        raise ValueError("Ambiguous title game")
+    return finals[0].winner
+
 def build(folder,dev_runs=64,holdout_runs=128):
     verified_training_files(folder)
     raw=load_games(folder/"MRegularSeasonCompactResults.csv")
@@ -181,12 +194,7 @@ def build(folder,dev_runs=64,holdout_runs=128):
             training[label]={"selection":fit(train,INDICES),"seed":fit(train,INDICES,True)}
         return prepare(y,raw,member,truth,training)
     def champion(y):
-        gs=tournament[y]
-        if len(gs)!=67:raise ValueError("Incomplete tournament label")
-        last=max(g.day_num for g in gs)
-        finals=[g for g in gs if g.day_num==last]
-        if len(finals)!=1:raise ValueError("Ambiguous title game")
-        return finals[0].winner
+        return championship_label(y,tournament[y],truth[y])
     dev=[]
     for y in DEVELOP:
         ctx=context(y)

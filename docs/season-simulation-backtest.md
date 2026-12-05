@@ -45,3 +45,5 @@ schedules, historical 68-team fields and simplified conference brackets
 do not establish 2027 responsive-Elo calibration. The report is generated
 by a dedicated workflow rather than recomputed on every website refresh.
 Field Watch shows only a verified pinned publication report.
+
+The pinned 2021 tournament source has 66 played games, not 67, while the full 68 selection labels and a unique championship result are present. Only that year receives the played-game-count exception; no missing outcome is invented.
