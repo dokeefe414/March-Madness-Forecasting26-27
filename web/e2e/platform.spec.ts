@@ -732,7 +732,7 @@ test("v2.0 simulated bracket shows expected wins, Monte Carlo interval and only 
  await expect(page.locator('main[data-hydrated="yes"]')).toBeVisible();
  const button=page.getByRole("button",{name:/SIMULATE FULL FIELD/i});
  await expect(button).toBeVisible({timeout:20000});
- await page.getByLabel("SIMULATION DEPTH",{exact:true}).selectOption("1000");
+ await page.getByRole("combobox",{name:"Simulation depth",exact:true}).selectOption("1000");
  await button.click();
  await expect(page.getByText("EXPECTED TOURNAMENT WINS")).toBeVisible();
  await expect(page.getByText("MC TITLE SAMPLING BAND (95%)")).toBeVisible();
@@ -1107,7 +1107,7 @@ test("exact bracket probabilities include play-in paths and invalidate stale str
  await lab.getByRole("combobox",{name:"Exact semifinal crossover"}).selectOption("WY-XZ");
  await lab.getByRole("combobox",{name:"Bracket probability temperature"}).selectOption("1.2");
  await lab.getByRole("combobox",{name:"Team strength uncertainty"}).selectOption("0");
- await lab.getByLabel("SCENARIO COUNT",{exact:true}).selectOption("64");
+ await lab.getByRole("combobox",{name:"Strength scenario count",exact:true}).selectOption("64");
  await lab.getByRole("button",{name:"RUN STRENGTH SCENARIOS"}).click();
  await expect(lab.getByRole("columnheader",{name:"AVERAGE TITLE",exact:true})).toBeVisible();
  const top=lab.locator("table").nth(2).locator("tbody tr").first().locator("td");

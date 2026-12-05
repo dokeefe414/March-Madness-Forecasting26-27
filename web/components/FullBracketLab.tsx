@@ -101,7 +101,7 @@ export default function FullBracketLab({ data,onOpenArchive }: { data: RatingsDa
             <div><small>MODEL</small><strong>ELO+</strong><span>Historical frozen ratings</span></div>
           </div>
           <div className="sim-controls">
-            <label>SIMULATION DEPTH<select value={runs} onChange={(e) => setRuns(Number(e.target.value))}>
+            <label>SIMULATION DEPTH<select aria-label="Simulation depth" value={runs} onChange={(e) => setRuns(Number(e.target.value))}>
               <option value={1000}>1,000 runs / quick</option>
               <option value={5000}>5,000 runs / balanced</option>
               <option value={20000}>20,000 runs / detailed</option>
