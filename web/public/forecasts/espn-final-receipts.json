@@ -186,6 +186,19 @@
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
+      "away": "Vermont",
+      "awayEspnTeamId": "261",
+      "awayScore": 47,
+      "date": "2026-12-06",
+      "eventId": "401906776",
+      "firstObservedAtUtc": "2026-12-06T19:12:21.705826Z",
+      "home": "Florida",
+      "homeEspnTeamId": "57",
+      "homeScore": 87,
+      "scheduledStartUtc": "2026-12-06T17:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
       "away": "Georgia",
       "awayEspnTeamId": "61",
       "awayScore": 78,
@@ -9897,6 +9910,19 @@
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
+      "away": "UT Martin",
+      "awayEspnTeamId": "2630",
+      "awayScore": 57,
+      "date": "2026-12-06",
+      "eventId": "401921822",
+      "firstObservedAtUtc": "2026-12-06T19:12:21.705826Z",
+      "home": "South Carolina",
+      "homeEspnTeamId": "2579",
+      "homeScore": 64,
+      "scheduledStartUtc": "2026-12-06T17:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
       "away": "Prairie View",
       "awayEspnTeamId": "2504",
       "awayScore": 62,
@@ -10037,6 +10063,19 @@
       "homeEspnTeamId": "2483",
       "homeScore": 75,
       "scheduledStartUtc": "2026-12-05T21:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
+      "away": "Maryland",
+      "awayEspnTeamId": "120",
+      "awayScore": 66,
+      "date": "2026-12-06",
+      "eventId": "401921881",
+      "firstObservedAtUtc": "2026-12-06T19:12:21.705826Z",
+      "home": "Ohio St.",
+      "homeEspnTeamId": "194",
+      "homeScore": 65,
+      "scheduledStartUtc": "2026-12-06T17:00:00Z",
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
