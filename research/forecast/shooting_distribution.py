@@ -120,7 +120,7 @@ def season_rows(games,pairs,priors,masked=False):
             c=context[g.contest_id]
             p_context=correction(c["p"],c["x"],venue=="neutral")[-1] if masked else c["p"]
             row={"id":g.contest_id,"season":g.season,"day":day,"venue":venue,"y":int(margin>0),
-                 "margin":margin,"total":hs+as_,"baseMargin":base["margin"],"baseTotal":base["total"],
+                 "margin":margin,"total":hs+as_,"pace":pace,"baseMargin":base["margin"],"baseTotal":base["total"],
                  "baseMS":base["marginSigma"],"baseTS":base["totalSigma"],"shotMargin":sm,"shotTotal":st,
                  "adaptiveMV":vm,"adaptiveTV":vt,"stateSpace":c["p"],"context":p_context}
             out.append(row)

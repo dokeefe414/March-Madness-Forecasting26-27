@@ -1,3 +1,7 @@
+## December 7 — possession simulation research
+
+Synthetic basketball possession process, 384 draws per game, matched raw/recentered score distributions and context-blend ablations. No observed play-by-play or production promotion. [Methodology](docs/possession-simulator.md).
+
 ## December 7 — shooting distribution research
 
 Prior-date 2P/3P/FT rates, opponent allowed profiles and adaptive score residual variances; matched score and win ablations, proper CRPS and interval coverage. Historical research only, no active model changes. [Methodology](docs/shooting-distribution.md).

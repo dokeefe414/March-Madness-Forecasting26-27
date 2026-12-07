@@ -95,6 +95,14 @@ jobs:
         env:
           PYTHONPATH: research
         run: python -m forecast.march_identity --ratings web/public/current/2027.json --out web/public/current/march-priors.json
+      - name: Optional possession simulation historical research
+        continue-on-error: true
+        timeout-minutes: 15
+        env:
+          PYTHONPATH: research
+        run: |
+          python -m pip install -r research/requirements-possession.txt
+          python -m forecast.possession_simulator --out web/public/research/possession-simulation.json
       - name: Optional shooting distribution historical research
         continue-on-error: true
         timeout-minutes: 12
