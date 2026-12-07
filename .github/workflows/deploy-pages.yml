@@ -191,6 +191,12 @@ jobs:
         env:
           PYTHONPATH: research
         run: python -m forecast.calibration_audit --ledger web/public/forecasts --out web/public/current/calibration-audit.json
+      - name: Publish state-space manual promotion review
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          PYTHONPATH: research
+        run: python -m forecast.state_space_review --out web/public/current/state-space-review.json
       - name: Publish daily March prospective model competition
         continue-on-error: true
         env:

@@ -1,3 +1,7 @@
+## December 7 — state-space promotion review
+
+A locked listed-home-only Adaptive State-Space review compares the fixed control, confidence bands, chronological halves and leave-date/team sensitivity. New original captures from December 8 Eastern form a separate confirmation cohort; 150 games and 20 dates plus performance gates are required. No production switch. [Methodology](docs/state-space-promotion-review.md).
+
 ## December 7 — live probability calibration
 
 A conservative temperature/venue calibration shadow fits on prior settled original picks, checks separate known dates, and falls back to identity if evidence is weak. A read-only causal replay and confidence/venue audit are visible in Model Lab; frozen receipts are independently reproducible. Existing forecasts are immutable and no model is automatically promoted. [Methodology](docs/live-calibration.md).

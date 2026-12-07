@@ -1,5 +1,6 @@
 "use client";
 import {useEffect,useState} from "react";
+import StateSpaceReview from "./StateSpaceReview";
 import CalibrationEvidence from "./CalibrationEvidence";
 const base=process.env.NEXT_PUBLIC_BASE_PATH||"";
 type Metrics={games:number;brier:number|null;logLoss:number|null;accuracy:number|null;ece:number|null};
@@ -52,5 +53,6 @@ export default function MarchForwardEvidence(){
  <p className="ev2-footnote">Generated {data.generatedAtUtc}. Repeated snapshots cannot backfill earlier first picks. Daily counts are descriptive, not an unpaired performance comparison.</p>
  </div></>}
  <CalibrationEvidence/>
+ <StateSpaceReview/>
  </section>
 }
