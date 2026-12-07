@@ -1,3 +1,7 @@
+## December 7 — historical championship contenders
+
+Stage-matched past champion profiles, current D-I-only shortlist, independently tested rule and missed champions, searchable on 2027 Pulse and Field Watch. No actual elimination or title probability claims. [Methodology](docs/championship-contenders.md).
+
 ## December 7 — opponent-linked residual calibration
 
 The possession simulation selected zero ensemble weight. New research tests regularized, recency-weighted team bias on a prior-date opponent graph versus simple independent residual corrections and the frozen matchup ensemble. No active model or archive changes. [Methodology](docs/residual-graph.md).

@@ -187,6 +187,12 @@ jobs:
         env:
           PYTHONPATH: research
         run: python -m forecast.selection_backtest --out web/public/research/selection-backtest.json
+      - name: Optional historical championship contender profile
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          PYTHONPATH: research
+        run: python -m forecast.championship_contenders --ratings web/public/current/2027.json --games web/public/current/2027-games.json --out web/public/current/championship-contenders.json
       - name: Publish unofficial projected field and title scenarios
         continue-on-error: true
         timeout-minutes: 3
