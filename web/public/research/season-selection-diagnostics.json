@@ -1,0 +1,1965 @@
+{
+  "schemaVersion": 1,
+  "modelVersion": "season-selection-diagnostics-v1",
+  "status": "ready",
+  "generatedAtUtc": "2026-12-06T20:51:05.898453+00:00",
+  "startDay": 35,
+  "endDay": 115,
+  "historicalFieldSize": 68,
+  "runs": 128,
+  "developmentSeasons": [
+    2017,
+    2018,
+    2019
+  ],
+  "holdoutSeasons": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "development": [
+    {
+      "season": 2017,
+      "teams": 351,
+      "remainingGames": 3449,
+      "models": {
+        "early": {
+          "brier": 0.09519844431428441,
+          "logLoss": 0.31969004383490857,
+          "ece": 0.034216849928061455,
+          "topFieldHits": 43,
+          "seedMAE": 1.9303081885418347,
+          "seedWithinOne": 0.3382352941176471
+        },
+        "simulatedResume": {
+          "brier": 0.10338431706131704,
+          "logLoss": 0.34296261465888866,
+          "ece": 0.052784283980663434,
+          "topFieldHits": 44,
+          "seedMAE": 2.7957642976818913,
+          "seedWithinOne": 0.25
+        },
+        "meanLogit": {
+          "brier": 0.09845020109323431,
+          "logLoss": 0.32958320597377866,
+          "ece": 0.042965878085627685,
+          "topFieldHits": 44,
+          "seedMAE": 2.7957642976818913,
+          "seedWithinOne": 0.25
+        },
+        "bidProxy": {
+          "brier": 0.10911625267094018,
+          "logLoss": 0.366564578242292,
+          "ece": 0.06899928774928775,
+          "topFieldHits": 43,
+          "seedMAE": 2.7957642976818913,
+          "seedWithinOne": 0.25
+        },
+        "oracleActualResume": {
+          "brier": 0.0659099778100224,
+          "logLoss": 0.22107775284964862,
+          "ece": 0.028215897024820323,
+          "topFieldHits": 52,
+          "seedMAE": 1.049000997679931,
+          "seedWithinOne": 0.6029411764705882
+        }
+      },
+      "blends": {
+        "0.0": {
+          "brier": 0.09519844431428441,
+          "logLoss": 0.31969004383490857,
+          "ece": 0.034216849928061455,
+          "topFieldHits": 43,
+          "seedMAE": 1.9303081885418347,
+          "seedWithinOne": 0.3382352941176471
+        },
+        "0.25": {
+          "brier": 0.09621511835700333,
+          "logLoss": 0.32271737497645325,
+          "ece": 0.04783596466664019,
+          "topFieldHits": 44,
+          "seedMAE": 1.9406337404834952,
+          "seedWithinOne": 0.4117647058823529
+        },
+        "0.5": {
+          "brier": 0.09791832182908175,
+          "logLoss": 0.3277535328651178,
+          "ece": 0.05633494665157344,
+          "topFieldHits": 44,
+          "seedMAE": 2.0850892000560037,
+          "seedWithinOne": 0.3382352941176471
+        },
+        "0.75": {
+          "brier": 0.10030805473051964,
+          "logLoss": 0.33453036879332526,
+          "ece": 0.05930943103179799,
+          "topFieldHits": 45,
+          "seedMAE": 2.3897493234881995,
+          "seedWithinOne": 0.3382352941176471
+        },
+        "1.0": {
+          "brier": 0.10338431706131704,
+          "logLoss": 0.34296261465888866,
+          "ece": 0.052784283980663434,
+          "topFieldHits": 44,
+          "seedMAE": 2.7957642976818913,
+          "seedWithinOne": 0.25
+        }
+      },
+      "buckets": [
+        {
+          "lower": 0,
+          "upper": 0.1,
+          "teams": 188,
+          "actualSelected": 10,
+          "models": {
+            "early": {
+              "meanProbability": 0.04390586976239532,
+              "brier": 0.049755040140973796
+            },
+            "simulatedResume": {
+              "meanProbability": 0.07210549465180476,
+              "brier": 0.05016174410997541
+            },
+            "meanLogit": {
+              "meanProbability": 0.05274809441532895,
+              "brier": 0.04953908259402298
+            },
+            "bidProxy": {
+              "meanProbability": 0.09919381648936171,
+              "brier": 0.0533223253615359
+            },
+            "oracleActualResume": {
+              "meanProbability": 0.04796335599270816,
+              "brier": 0.045615405108984944
+            }
+          }
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.3,
+          "teams": 86,
+          "actualSelected": 12,
+          "models": {
+            "early": {
+              "meanProbability": 0.1926354272297993,
+              "brier": 0.1102198896294942
+            },
+            "simulatedResume": {
+              "meanProbability": 0.2126508096087813,
+              "brier": 0.12377795890640998
+            },
+            "meanLogit": {
+              "meanProbability": 0.19611840968307004,
+              "brier": 0.12197976144570565
+            },
+            "bidProxy": {
+              "meanProbability": 0.20085392441860464,
+              "brier": 0.11996176076489826
+            },
+            "oracleActualResume": {
+              "meanProbability": 0.19144811731843744,
+              "brier": 0.08340129145469195
+            }
+          }
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.7,
+          "teams": 56,
+          "actualSelected": 27,
+          "models": {
+            "early": {
+              "meanProbability": 0.47170400269492496,
+              "brier": 0.2247468320170313
+            },
+            "simulatedResume": {
+              "meanProbability": 0.4028501022989782,
+              "brier": 0.2338599001966987
+            },
+            "meanLogit": {
+              "meanProbability": 0.4470056074322488,
+              "brier": 0.2240977322449776
+            },
+            "bidProxy": {
+              "meanProbability": 0.34640066964285715,
+              "brier": 0.2570986066545759
+            },
+            "oracleActualResume": {
+              "meanProbability": 0.4408467981410328,
+              "brier": 0.1272688003500961
+            }
+          }
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.9,
+          "teams": 18,
+          "actualSelected": 16,
+          "models": {
+            "early": {
+              "meanProbability": 0.7777127975306153,
+              "brier": 0.1098173753968044
+            },
+            "simulatedResume": {
+              "meanProbability": 0.6286946126951414,
+              "brier": 0.1635245512249346
+            },
+            "meanLogit": {
+              "meanProbability": 0.7519437598245968,
+              "brier": 0.12009914878477417
+            },
+            "bidProxy": {
+              "meanProbability": 0.5828993055555556,
+              "brier": 0.1854281955295139
+            },
+            "oracleActualResume": {
+              "meanProbability": 0.8337351896948493,
+              "brier": 0.013374605039738065
+            }
+          }
+        },
+        {
+          "lower": 0.9,
+          "upper": 1,
+          "teams": 3,
+          "actualSelected": 3,
+          "models": {
+            "early": {
+              "meanProbability": 0.9215984121466914,
+              "brier": 0.006420183192674843
+            },
+            "simulatedResume": {
+              "meanProbability": 0.7600295406167308,
+              "brier": 0.05766219894389771
+            },
+            "meanLogit": {
+              "meanProbability": 0.8832911080418199,
+              "brier": 0.013718629291184205
+            },
+            "bidProxy": {
+              "meanProbability": 0.7291666666666666,
+              "brier": 0.07442220052083333
+            },
+            "oracleActualResume": {
+              "meanProbability": 0.9412322911933773,
+              "brier": 0.0061330918015067805
+            }
+          }
+        }
+      ],
+      "trainedThrough": 2016
+    },
+    {
+      "season": 2018,
+      "teams": 351,
+      "remainingGames": 3474,
+      "models": {
+        "early": {
+          "brier": 0.10643358005517937,
+          "logLoss": 0.3469091140016195,
+          "ece": 0.059123564756392834,
+          "topFieldHits": 41,
+          "seedMAE": 2.060184217577838,
+          "seedWithinOne": 0.3235294117647059
+        },
+        "simulatedResume": {
+          "brier": 0.10552622319730803,
+          "logLoss": 0.3497600538962559,
+          "ece": 0.05415842562492531,
+          "topFieldHits": 43,
+          "seedMAE": 2.6949480179675063,
+          "seedWithinOne": 0.38235294117647056
+        },
+        "meanLogit": {
+          "brier": 0.10097687649599019,
+          "logLoss": 0.3370119317068477,
+          "ece": 0.04095565690378804,
+          "topFieldHits": 42,
+          "seedMAE": 2.6949480179675063,
+          "seedWithinOne": 0.38235294117647056
+        },
+        "bidProxy": {
+          "brier": 0.1100173471999644,
+          "logLoss": 0.3627120343590019,
+          "ece": 0.05680199430199431,
+          "topFieldHits": 41,
+          "seedMAE": 2.6949480179675063,
+          "seedWithinOne": 0.38235294117647056
+        },
+        "oracleActualResume": {
+          "brier": 0.07765651852126522,
+          "logLoss": 0.25877983710087793,
+          "ece": 0.03373290148933376,
+          "topFieldHits": 48,
+          "seedMAE": 1.4417933950918502,
+          "seedWithinOne": 0.4117647058823529
+        }
+      },
+      "blends": {
+        "0.0": {
+          "brier": 0.10643358005517937,
+          "logLoss": 0.3469091140016195,
+          "ece": 0.059123564756392834,
+          "topFieldHits": 41,
+          "seedMAE": 2.060184217577838,
+          "seedWithinOne": 0.3235294117647059
+        },
+        "0.25": {
+          "brier": 0.1049874049004222,
+          "logLoss": 0.3444974771644562,
+          "ece": 0.034718529750521095,
+          "topFieldHits": 42,
+          "seedMAE": 2.0698228417707,
+          "seedWithinOne": 0.3382352941176471
+        },
+        "0.5": {
+          "brier": 0.10435412037252459,
+          "logLoss": 0.3443839062026974,
+          "ece": 0.04299123452512788,
+          "topFieldHits": 43,
+          "seedMAE": 2.1741339923963827,
+          "seedWithinOne": 0.3382352941176471
+        },
+        "0.75": {
+          "brier": 0.10453372647148652,
+          "logLoss": 0.34617583220468817,
+          "ece": 0.045589151152514176,
+          "topFieldHits": 43,
+          "seedMAE": 2.3597517173437046,
+          "seedWithinOne": 0.4264705882352941
+        },
+        "1.0": {
+          "brier": 0.10552622319730803,
+          "logLoss": 0.3497600538962559,
+          "ece": 0.05415842562492531,
+          "topFieldHits": 43,
+          "seedMAE": 2.6949480179675063,
+          "seedWithinOne": 0.38235294117647056
+        }
+      },
+      "buckets": [
+        {
+          "lower": 0,
+          "upper": 0.1,
+          "teams": 184,
+          "actualSelected": 9,
+          "models": {
+            "early": {
+              "meanProbability": 0.04140075908691641,
+              "brier": 0.045537227936280476
+            },
+            "simulatedResume": {
+              "meanProbability": 0.06815641053673578,
+              "brier": 0.046442564955899664
+            },
+            "meanLogit": {
+              "meanProbability": 0.04851116991514585,
+              "brier": 0.04539893762045244
+            },
+            "bidProxy": {
+              "meanProbability": 0.09447180706521739,
+              "brier": 0.048207490340523095
+            },
+            "oracleActualResume": {
+              "meanProbability": 0.043105234673980954,
+              "brier": 0.041851472544486984
+            }
+          }
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.3,
+          "teams": 77,
+          "actualSelected": 11,
+          "models": {
+            "early": {
+              "meanProbability": 0.18787850611756746,
+              "brier": 0.13063947663729208
+            },
+            "simulatedResume": {
+              "meanProbability": 0.20535552700827722,
+              "brier": 0.13545078485386938
+            },
+            "meanLogit": {
+              "meanProbability": 0.18839137252197352,
+              "brier": 0.13544144803758779
+            },
+            "bidProxy": {
+              "meanProbability": 0.1966314935064935,
+              "brier": 0.13358614042207792
+            },
+            "oracleActualResume": {
+              "meanProbability": 0.17690101750305867,
+              "brier": 0.10274232072817184
+            }
+          }
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.7,
+          "teams": 73,
+          "actualSelected": 32,
+          "models": {
+            "early": {
+              "meanProbability": 0.43728091566701255,
+              "brier": 0.24292508898277607
+            },
+            "simulatedResume": {
+              "meanProbability": 0.3933406817022415,
+              "brier": 0.21849053084696277
+            },
+            "meanLogit": {
+              "meanProbability": 0.43432129472166975,
+              "brier": 0.2131308524640275
+            },
+            "bidProxy": {
+              "meanProbability": 0.3477097602739726,
+              "brier": 0.2289846759952911
+            },
+            "oracleActualResume": {
+              "meanProbability": 0.43453602872969904,
+              "brier": 0.14561213263683237
+            }
+          }
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.9,
+          "teams": 13,
+          "actualSelected": 12,
+          "models": {
+            "early": {
+              "meanProbability": 0.7911409172868845,
+              "brier": 0.08953882188152493
+            },
+            "simulatedResume": {
+              "meanProbability": 0.6140711690943382,
+              "brier": 0.14031828804421492
+            },
+            "meanLogit": {
+              "meanProbability": 0.7265489688668878,
+              "brier": 0.07730536212566022
+            },
+            "bidProxy": {
+              "meanProbability": 0.5582932692307693,
+              "brier": 0.18457500751201922
+            },
+            "oracleActualResume": {
+              "meanProbability": 0.8815348729609102,
+              "brier": 0.05882580184710481
+            }
+          }
+        },
+        {
+          "lower": 0.9,
+          "upper": 1,
+          "teams": 4,
+          "actualSelected": 4,
+          "models": {
+            "early": {
+              "meanProbability": 0.9273191471333198,
+              "brier": 0.005640194454596621
+            },
+            "simulatedResume": {
+              "meanProbability": 0.7375124797783128,
+              "brier": 0.07265386505464189
+            },
+            "meanLogit": {
+              "meanProbability": 0.8543044853674455,
+              "brier": 0.024241422881864087
+            },
+            "bidProxy": {
+              "meanProbability": 0.708984375,
+              "brier": 0.0861053466796875
+            },
+            "oracleActualResume": {
+              "meanProbability": 0.8165437566230329,
+              "brier": 0.06279681255203307
+            }
+          }
+        }
+      ],
+      "trainedThrough": 2017
+    },
+    {
+      "season": 2019,
+      "teams": 353,
+      "remainingGames": 3305,
+      "models": {
+        "early": {
+          "brier": 0.09224547200146932,
+          "logLoss": 0.31543361784081764,
+          "ece": 0.02762408580755259,
+          "topFieldHits": 44,
+          "seedMAE": 2.1120377960549965,
+          "seedWithinOne": 0.3088235294117647
+        },
+        "simulatedResume": {
+          "brier": 0.10209371979077606,
+          "logLoss": 0.3392253281695553,
+          "ece": 0.05899475456460625,
+          "topFieldHits": 43,
+          "seedMAE": 2.7480645412987665,
+          "seedWithinOne": 0.27941176470588236
+        },
+        "meanLogit": {
+          "brier": 0.09711816348476787,
+          "logLoss": 0.32529327081390824,
+          "ece": 0.04660024613996984,
+          "topFieldHits": 43,
+          "seedMAE": 2.7480645412987665,
+          "seedWithinOne": 0.27941176470588236
+        },
+        "bidProxy": {
+          "brier": 0.10347205316041076,
+          "logLoss": 0.34185304723166604,
+          "ece": 0.07206090651558074,
+          "topFieldHits": 44,
+          "seedMAE": 2.7480645412987665,
+          "seedWithinOne": 0.27941176470588236
+        },
+        "oracleActualResume": {
+          "brier": 0.06896106813927494,
+          "logLoss": 0.23054462615181842,
+          "ece": 0.043779583811956374,
+          "topFieldHits": 52,
+          "seedMAE": 1.2115214644399934,
+          "seedWithinOne": 0.47058823529411764
+        }
+      },
+      "blends": {
+        "0.0": {
+          "brier": 0.09224547200146932,
+          "logLoss": 0.31543361784081764,
+          "ece": 0.02762408580755259,
+          "topFieldHits": 44,
+          "seedMAE": 2.1120377960549965,
+          "seedWithinOne": 0.3088235294117647
+        },
+        "0.25": {
+          "brier": 0.09362051973377596,
+          "logLoss": 0.3180912765893131,
+          "ece": 0.03721763481191733,
+          "topFieldHits": 45,
+          "seedMAE": 2.04073365765268,
+          "seedWithinOne": 0.3382352941176471
+        },
+        "0.5": {
+          "brier": 0.09572024360942928,
+          "logLoss": 0.32326838373708544,
+          "ece": 0.04764856982275937,
+          "topFieldHits": 44,
+          "seedMAE": 2.1061942672027705,
+          "seedWithinOne": 0.3235294117647059
+        },
+        "0.75": {
+          "brier": 0.09854464362842931,
+          "logLoss": 0.33036473203212163,
+          "ece": 0.06346250010651905,
+          "topFieldHits": 44,
+          "seedMAE": 2.3615821114150712,
+          "seedWithinOne": 0.3088235294117647
+        },
+        "1.0": {
+          "brier": 0.10209371979077606,
+          "logLoss": 0.3392253281695553,
+          "ece": 0.05899475456460625,
+          "topFieldHits": 43,
+          "seedMAE": 2.7480645412987665,
+          "seedWithinOne": 0.27941176470588236
+        }
+      },
+      "buckets": [
+        {
+          "lower": 0,
+          "upper": 0.1,
+          "teams": 193,
+          "actualSelected": 7,
+          "models": {
+            "early": {
+              "meanProbability": 0.03665992802693527,
+              "brier": 0.03581688240713011
+            },
+            "simulatedResume": {
+              "meanProbability": 0.06305025973654826,
+              "brier": 0.03697232929897215
+            },
+            "meanLogit": {
+              "meanProbability": 0.04560539505006586,
+              "brier": 0.035557068776298634
+            },
+            "bidProxy": {
+              "meanProbability": 0.09156411917098446,
+              "brier": 0.03802015867875648
+            },
+            "oracleActualResume": {
+              "meanProbability": 0.043216080252991826,
+              "brier": 0.034921930319446945
+            }
+          }
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.3,
+          "teams": 78,
+          "actualSelected": 13,
+          "models": {
+            "early": {
+              "meanProbability": 0.19916752827120793,
+              "brier": 0.13816959754501615
+            },
+            "simulatedResume": {
+              "meanProbability": 0.22437753628839316,
+              "brier": 0.15087744018293003
+            },
+            "meanLogit": {
+              "meanProbability": 0.20957649182915866,
+              "brier": 0.15065074358892977
+            },
+            "bidProxy": {
+              "meanProbability": 0.2104366987179487,
+              "brier": 0.13598085061097756
+            },
+            "oracleActualResume": {
+              "meanProbability": 0.2017191979548221,
+              "brier": 0.10699502411939317
+            }
+          }
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.7,
+          "teams": 64,
+          "actualSelected": 30,
+          "models": {
+            "early": {
+              "meanProbability": 0.4755387012300875,
+              "brier": 0.22292098088303067
+            },
+            "simulatedResume": {
+              "meanProbability": 0.4132221072582573,
+              "brier": 0.23299392991090645
+            },
+            "meanLogit": {
+              "meanProbability": 0.4529279841784962,
+              "brier": 0.2273823867963264
+            },
+            "bidProxy": {
+              "meanProbability": 0.3602294921875,
+              "brier": 0.2422189712524414
+            },
+            "oracleActualResume": {
+              "meanProbability": 0.4501574974646973,
+              "brier": 0.12586323201624108
+            }
+          }
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.9,
+          "teams": 14,
+          "actualSelected": 14,
+          "models": {
+            "early": {
+              "meanProbability": 0.80225903464156,
+              "brier": 0.04176002180344381
+            },
+            "simulatedResume": {
+              "meanProbability": 0.623962479294132,
+              "brier": 0.14560611771055712
+            },
+            "meanLogit": {
+              "meanProbability": 0.7344164129674188,
+              "brier": 0.07645031098428659
+            },
+            "bidProxy": {
+              "meanProbability": 0.5574776785714286,
+              "brier": 0.20349557059151785
+            },
+            "oracleActualResume": {
+              "meanProbability": 0.803374022658451,
+              "brier": 0.08526243817300545
+            }
+          }
+        },
+        {
+          "lower": 0.9,
+          "upper": 1,
+          "teams": 4,
+          "actualSelected": 4,
+          "models": {
+            "early": {
+              "meanProbability": 0.9308658304849604,
+              "brier": 0.005295405417280909
+            },
+            "simulatedResume": {
+              "meanProbability": 0.7870406164263027,
+              "brier": 0.04622150873199251
+            },
+            "meanLogit": {
+              "meanProbability": 0.8954929059238252,
+              "brier": 0.011665581903999417
+            },
+            "bidProxy": {
+              "meanProbability": 0.763671875,
+              "brier": 0.0575714111328125
+            },
+            "oracleActualResume": {
+              "meanProbability": 0.9669707289343797,
+              "brier": 0.002197909184154955
+            }
+          }
+        }
+      ],
+      "trainedThrough": 2018
+    }
+  ],
+  "developmentBlends": {
+    "0.0": {
+      "brier": 0.09795916545697769,
+      "logLoss": 0.32734425855911525,
+      "ece": 0.040321500164002294,
+      "topFieldHits": 42.666666666666664,
+      "seedMAE": 2.034176734058223,
+      "seedWithinOne": 0.3235294117647059
+    },
+    "0.25": {
+      "brier": 0.09827434766373383,
+      "logLoss": 0.3284353762434075,
+      "ece": 0.03992404307635954,
+      "topFieldHits": 43.666666666666664,
+      "seedMAE": 2.0170634133022918,
+      "seedWithinOne": 0.36274509803921573
+    },
+    "0.5": {
+      "brier": 0.0993308952703452,
+      "logLoss": 0.3318019409349669,
+      "ece": 0.0489915836664869,
+      "topFieldHits": 43.666666666666664,
+      "seedMAE": 2.1218058198850525,
+      "seedWithinOne": 0.3333333333333333
+    },
+    "0.75": {
+      "brier": 0.10112880827681182,
+      "logLoss": 0.33702364434337834,
+      "ece": 0.056120360763610405,
+      "topFieldHits": 44,
+      "seedMAE": 2.3703610507489916,
+      "seedWithinOne": 0.35784313725490197
+    },
+    "1.0": {
+      "brier": 0.10366808668313371,
+      "logLoss": 0.3439826655748999,
+      "ece": 0.05531248805673167,
+      "topFieldHits": 43.333333333333336,
+      "seedMAE": 2.7462589523160545,
+      "seedWithinOne": 0.30392156862745096
+    }
+  },
+  "selectedWeight": 0,
+  "holdouts": [
+    {
+      "season": 2021,
+      "teams": 347,
+      "remainingGames": 2781,
+      "models": {
+        "early": {
+          "brier": 0.12563768197645456,
+          "logLoss": 0.40848699700972674,
+          "ece": 0.04953928496930395,
+          "topFieldHits": 37,
+          "seedMAE": 3.142179294616867,
+          "seedWithinOne": 0.22058823529411764
+        },
+        "simulatedResume": {
+          "brier": 0.12918277428008718,
+          "logLoss": 0.4148023487314511,
+          "ece": 0.08457452080852064,
+          "topFieldHits": 38,
+          "seedMAE": 4.094708688500578,
+          "seedWithinOne": 0.14705882352941177
+        },
+        "meanLogit": {
+          "brier": 0.12458859158117237,
+          "logLoss": 0.40567778772355917,
+          "ece": 0.054486631738151374,
+          "topFieldHits": 38,
+          "seedMAE": 4.094708688500578,
+          "seedWithinOne": 0.14705882352941177
+        },
+        "bidProxy": {
+          "brier": 0.13239387270353026,
+          "logLoss": 0.4265031230327629,
+          "ece": 0.08195244956772334,
+          "topFieldHits": 40,
+          "seedMAE": 4.094708688500578,
+          "seedWithinOne": 0.14705882352941177
+        },
+        "oracleActualResume": {
+          "brier": 0.09126403456604189,
+          "logLoss": 0.29174317200888905,
+          "ece": 0.022984484068032305,
+          "topFieldHits": 45,
+          "seedMAE": 2.3546075831863855,
+          "seedWithinOne": 0.25
+        }
+      },
+      "blends": {
+        "0.0": {
+          "brier": 0.12563768197645456,
+          "logLoss": 0.40848699700972674,
+          "ece": 0.04953928496930395,
+          "topFieldHits": 37,
+          "seedMAE": 3.142179294616867,
+          "seedWithinOne": 0.22058823529411764
+        },
+        "0.25": {
+          "brier": 0.12522180978031477,
+          "logLoss": 0.4061816535922378,
+          "ece": 0.05610759076918755,
+          "topFieldHits": 38,
+          "seedMAE": 3.279823246267508,
+          "seedWithinOne": 0.22058823529411764
+        },
+        "0.5": {
+          "brier": 0.12567403443220695,
+          "logLoss": 0.4067555940428811,
+          "ece": 0.06392415086773509,
+          "topFieldHits": 38,
+          "seedMAE": 3.4770111045763263,
+          "seedWithinOne": 0.23529411764705882
+        },
+        "0.75": {
+          "brier": 0.12699435593213107,
+          "logLoss": 0.40966876900618615,
+          "ece": 0.06964790133495881,
+          "topFieldHits": 38,
+          "seedMAE": 3.765461014831387,
+          "seedWithinOne": 0.25
+        },
+        "1.0": {
+          "brier": 0.12918277428008718,
+          "logLoss": 0.4148023487314511,
+          "ece": 0.08457452080852064,
+          "topFieldHits": 38,
+          "seedMAE": 4.094708688500578,
+          "seedWithinOne": 0.14705882352941177
+        }
+      },
+      "buckets": [
+        {
+          "lower": 0,
+          "upper": 0.1,
+          "teams": 126,
+          "actualSelected": 11,
+          "models": {
+            "early": {
+              "meanProbability": 0.0680464092216366,
+              "brier": 0.07903031657788843
+            },
+            "simulatedResume": {
+              "meanProbability": 0.10401996742861085,
+              "brier": 0.07840527717456335
+            },
+            "meanLogit": {
+              "meanProbability": 0.08300655196744375,
+              "brier": 0.07827650417944682
+            },
+            "bidProxy": {
+              "meanProbability": 0.11799355158730158,
+              "brier": 0.08337838309151786
+            },
+            "oracleActualResume": {
+              "meanProbability": 0.08502256516461294,
+              "brier": 0.03983241963475314
+            }
+          }
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.3,
+          "teams": 141,
+          "actualSelected": 17,
+          "models": {
+            "early": {
+              "meanProbability": 0.16647577765368296,
+              "brier": 0.11038309415559815
+            },
+            "simulatedResume": {
+              "meanProbability": 0.18503606691979416,
+              "brier": 0.10800089888977125
+            },
+            "meanLogit": {
+              "meanProbability": 0.17270991266574903,
+              "brier": 0.10656427673222058
+            },
+            "bidProxy": {
+              "meanProbability": 0.1856715425531915,
+              "brier": 0.10923691336990249
+            },
+            "oracleActualResume": {
+              "meanProbability": 0.15524518397022588,
+              "brier": 0.10111216796345505
+            }
+          }
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.7,
+          "teams": 72,
+          "actualSelected": 33,
+          "models": {
+            "early": {
+              "meanProbability": 0.417631205890588,
+              "brier": 0.23490618914644207
+            },
+            "simulatedResume": {
+              "meanProbability": 0.34372286971017146,
+              "brier": 0.2428734673781154
+            },
+            "meanLogit": {
+              "meanProbability": 0.3916030938320663,
+              "brier": 0.23041430877032784
+            },
+            "bidProxy": {
+              "meanProbability": 0.3209635416666667,
+              "brier": 0.24581400553385416
+            },
+            "oracleActualResume": {
+              "meanProbability": 0.4150214965965993,
+              "brier": 0.14955425375317336
+            }
+          }
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.9,
+          "teams": 8,
+          "actualSelected": 7,
+          "models": {
+            "early": {
+              "meanProbability": 0.7354526205977704,
+              "brier": 0.14514923281657702
+            },
+            "simulatedResume": {
+              "meanProbability": 0.5069190061464651,
+              "brier": 0.279042669564152
+            },
+            "meanLogit": {
+              "meanProbability": 0.6242067512903391,
+              "brier": 0.21925106266872643
+            },
+            "bidProxy": {
+              "meanProbability": 0.48046875,
+              "brier": 0.291748046875
+            },
+            "oracleActualResume": {
+              "meanProbability": 0.689504761812722,
+              "brier": 0.20312664592024948
+            }
+          }
+        }
+      ],
+      "trainedThrough": 2019
+    },
+    {
+      "season": 2022,
+      "teams": 358,
+      "remainingGames": 3305,
+      "models": {
+        "early": {
+          "brier": 0.10739485178165162,
+          "logLoss": 0.3553802053327742,
+          "ece": 0.04657575258239461,
+          "topFieldHits": 40,
+          "seedMAE": 2.1241815050225217,
+          "seedWithinOne": 0.3382352941176471
+        },
+        "simulatedResume": {
+          "brier": 0.11032240051462759,
+          "logLoss": 0.3627872558636165,
+          "ece": 0.050670894619759356,
+          "topFieldHits": 38,
+          "seedMAE": 2.8116905634266494,
+          "seedWithinOne": 0.23529411764705882
+        },
+        "meanLogit": {
+          "brier": 0.10709052306285158,
+          "logLoss": 0.3562798864271408,
+          "ece": 0.04664569909940731,
+          "topFieldHits": 39,
+          "seedMAE": 2.8116905634266494,
+          "seedWithinOne": 0.23529411764705882
+        },
+        "bidProxy": {
+          "brier": 0.11372963676239525,
+          "logLoss": 0.37288270124768635,
+          "ece": 0.05189420391061453,
+          "topFieldHits": 40,
+          "seedMAE": 2.8116905634266494,
+          "seedWithinOne": 0.23529411764705882
+        },
+        "oracleActualResume": {
+          "brier": 0.07760463285273919,
+          "logLoss": 0.25010570335863447,
+          "ece": 0.024135335514389938,
+          "topFieldHits": 49,
+          "seedMAE": 1.614287085635876,
+          "seedWithinOne": 0.3382352941176471
+        }
+      },
+      "blends": {
+        "0.0": {
+          "brier": 0.10739485178165162,
+          "logLoss": 0.3553802053327742,
+          "ece": 0.04657575258239461,
+          "topFieldHits": 40,
+          "seedMAE": 2.1241815050225217,
+          "seedWithinOne": 0.3382352941176471
+        },
+        "0.25": {
+          "brier": 0.10703795643120739,
+          "logLoss": 0.35422746543117206,
+          "ece": 0.03673114313363964,
+          "topFieldHits": 39,
+          "seedMAE": 2.1249974938750817,
+          "seedWithinOne": 0.3382352941176471
+        },
+        "0.5": {
+          "brier": 0.10740691610322198,
+          "logLoss": 0.35540664654819826,
+          "ece": 0.03342140888373789,
+          "topFieldHits": 40,
+          "seedMAE": 2.236981781976003,
+          "seedWithinOne": 0.38235294117647056
+        },
+        "0.75": {
+          "brier": 0.10850173079769537,
+          "logLoss": 0.3583326817342019,
+          "ece": 0.053527984334839726,
+          "topFieldHits": 40,
+          "seedMAE": 2.4653664926769236,
+          "seedWithinOne": 0.3382352941176471
+        },
+        "1.0": {
+          "brier": 0.11032240051462759,
+          "logLoss": 0.3627872558636165,
+          "ece": 0.050670894619759356,
+          "topFieldHits": 38,
+          "seedMAE": 2.8116905634266494,
+          "seedWithinOne": 0.23529411764705882
+        }
+      },
+      "buckets": [
+        {
+          "lower": 0,
+          "upper": 0.1,
+          "teams": 175,
+          "actualSelected": 11,
+          "models": {
+            "early": {
+              "meanProbability": 0.03841050758038503,
+              "brier": 0.05774746741047097
+            },
+            "simulatedResume": {
+              "meanProbability": 0.05800174827766003,
+              "brier": 0.05805302036919491
+            },
+            "meanLogit": {
+              "meanProbability": 0.041419094086267066,
+              "brier": 0.05839573491855519
+            },
+            "bidProxy": {
+              "meanProbability": 0.08522321428571429,
+              "brier": 0.05817836216517857
+            },
+            "oracleActualResume": {
+              "meanProbability": 0.04605518626196385,
+              "brier": 0.052961968551244284
+            }
+          }
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.3,
+          "teams": 101,
+          "actualSelected": 14,
+          "models": {
+            "early": {
+              "meanProbability": 0.17626358008089651,
+              "brier": 0.1205759336438029
+            },
+            "simulatedResume": {
+              "meanProbability": 0.2114364984066464,
+              "brier": 0.12081167134891276
+            },
+            "meanLogit": {
+              "meanProbability": 0.1964232611313681,
+              "brier": 0.11891019787526692
+            },
+            "bidProxy": {
+              "meanProbability": 0.19925742574257427,
+              "brier": 0.1206187635365099
+            },
+            "oracleActualResume": {
+              "meanProbability": 0.1851855001649349,
+              "brier": 0.08965550386533382
+            }
+          }
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.7,
+          "teams": 68,
+          "actualSelected": 30,
+          "models": {
+            "early": {
+              "meanProbability": 0.4706252001023406,
+              "brier": 0.22364002789099596
+            },
+            "simulatedResume": {
+              "meanProbability": 0.4072323978163476,
+              "brier": 0.22001013485508594
+            },
+            "meanLogit": {
+              "meanProbability": 0.4495564097561735,
+              "brier": 0.21591260001717535
+            },
+            "bidProxy": {
+              "meanProbability": 0.36971507352941174,
+              "brier": 0.22956399356617646
+            },
+            "oracleActualResume": {
+              "meanProbability": 0.43447742211620627,
+              "brier": 0.1317706333739782
+            }
+          }
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.9,
+          "teams": 13,
+          "actualSelected": 12,
+          "models": {
+            "early": {
+              "meanProbability": 0.8115999291105426,
+              "brier": 0.07306233009865924
+            },
+            "simulatedResume": {
+              "meanProbability": 0.6250933163922183,
+              "brier": 0.15914460124926139
+            },
+            "meanLogit": {
+              "meanProbability": 0.7341969304504381,
+              "brier": 0.10665922531980489
+            },
+            "bidProxy": {
+              "meanProbability": 0.5522836538461539,
+              "brier": 0.20092303936298078
+            },
+            "oracleActualResume": {
+              "meanProbability": 0.8261148398900677,
+              "brier": 0.038174077913921065
+            }
+          }
+        },
+        {
+          "lower": 0.9,
+          "upper": 1,
+          "teams": 1,
+          "actualSelected": 1,
+          "models": {
+            "early": {
+              "meanProbability": 0.9222268998658627,
+              "brier": 0.006048655104474547
+            },
+            "simulatedResume": {
+              "meanProbability": 0.6765915477277378,
+              "brier": 0.10459302700114012
+            },
+            "meanLogit": {
+              "meanProbability": 0.7985132013595988,
+              "brier": 0.04059693002635758
+            },
+            "bidProxy": {
+              "meanProbability": 0.640625,
+              "brier": 0.129150390625
+            },
+            "oracleActualResume": {
+              "meanProbability": 0.9526492650250006,
+              "brier": 0.002242092102672633
+            }
+          }
+        }
+      ],
+      "trainedThrough": 2021
+    },
+    {
+      "season": 2023,
+      "teams": 363,
+      "remainingGames": 3540,
+      "models": {
+        "early": {
+          "brier": 0.10368838715303969,
+          "logLoss": 0.3416578535082856,
+          "ece": 0.0306444473475299,
+          "topFieldHits": 42,
+          "seedMAE": 2.361612540169223,
+          "seedWithinOne": 0.27941176470588236
+        },
+        "simulatedResume": {
+          "brier": 0.10793984433091504,
+          "logLoss": 0.35485946564510495,
+          "ece": 0.03842221426977291,
+          "topFieldHits": 40,
+          "seedMAE": 2.849830795138379,
+          "seedWithinOne": 0.39705882352941174
+        },
+        "meanLogit": {
+          "brier": 0.10470082644978546,
+          "logLoss": 0.3453849315786269,
+          "ece": 0.039939303980527224,
+          "topFieldHits": 40,
+          "seedMAE": 2.849830795138379,
+          "seedWithinOne": 0.39705882352941174
+        },
+        "bidProxy": {
+          "brier": 0.11151577027376033,
+          "logLoss": 0.3610137654356146,
+          "ece": 0.045928030303030304,
+          "topFieldHits": 37,
+          "seedMAE": 2.849830795138379,
+          "seedWithinOne": 0.39705882352941174
+        },
+        "oracleActualResume": {
+          "brier": 0.071868010649722,
+          "logLoss": 0.2421400663291768,
+          "ece": 0.02575717668272819,
+          "topFieldHits": 50,
+          "seedMAE": 1.6968120520218917,
+          "seedWithinOne": 0.3382352941176471
+        }
+      },
+      "blends": {
+        "0.0": {
+          "brier": 0.10368838715303969,
+          "logLoss": 0.3416578535082856,
+          "ece": 0.0306444473475299,
+          "topFieldHits": 42,
+          "seedMAE": 2.361612540169223,
+          "seedWithinOne": 0.27941176470588236
+        },
+        "0.25": {
+          "brier": 0.10393350967094167,
+          "logLoss": 0.34272384651341076,
+          "ece": 0.027565822384490884,
+          "topFieldHits": 41,
+          "seedMAE": 2.4016101592824146,
+          "seedWithinOne": 0.25
+        },
+        "0.5": {
+          "brier": 0.10472379337322156,
+          "logLoss": 0.3453994740755231,
+          "ece": 0.04054980991141028,
+          "topFieldHits": 40,
+          "seedMAE": 2.4772544239964533,
+          "seedWithinOne": 0.29411764705882354
+        },
+        "0.75": {
+          "brier": 0.10605923825987934,
+          "logLoss": 0.3494560403652139,
+          "ece": 0.03460808934170064,
+          "topFieldHits": 41,
+          "seedMAE": 2.606718108273477,
+          "seedWithinOne": 0.38235294117647056
+        },
+        "1.0": {
+          "brier": 0.10793984433091504,
+          "logLoss": 0.35485946564510495,
+          "ece": 0.03842221426977291,
+          "topFieldHits": 40,
+          "seedMAE": 2.849830795138379,
+          "seedWithinOne": 0.39705882352941174
+        }
+      },
+      "buckets": [
+        {
+          "lower": 0,
+          "upper": 0.1,
+          "teams": 184,
+          "actualSelected": 8,
+          "models": {
+            "early": {
+              "meanProbability": 0.040786515775295865,
+              "brier": 0.04106658672385198
+            },
+            "simulatedResume": {
+              "meanProbability": 0.062133123504834804,
+              "brier": 0.04247648131429117
+            },
+            "meanLogit": {
+              "meanProbability": 0.0442612301733969,
+              "brier": 0.04152494254868421
+            },
+            "bidProxy": {
+              "meanProbability": 0.08767832880434782,
+              "brier": 0.04163294253141984
+            },
+            "oracleActualResume": {
+              "meanProbability": 0.04231411608422288,
+              "brier": 0.035468396641401535
+            }
+          }
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.3,
+          "teams": 96,
+          "actualSelected": 14,
+          "models": {
+            "early": {
+              "meanProbability": 0.18059956200256996,
+              "brier": 0.12581030259605316
+            },
+            "simulatedResume": {
+              "meanProbability": 0.1985822281663603,
+              "brier": 0.12934429056554878
+            },
+            "meanLogit": {
+              "meanProbability": 0.17990824464530708,
+              "brier": 0.12890040339127679
+            },
+            "bidProxy": {
+              "meanProbability": 0.19571940104166666,
+              "brier": 0.13059043884277344
+            },
+            "oracleActualResume": {
+              "meanProbability": 0.1834163798810059,
+              "brier": 0.10062140907970955
+            }
+          }
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.7,
+          "teams": 74,
+          "actualSelected": 37,
+          "models": {
+            "early": {
+              "meanProbability": 0.48574166199464197,
+              "brier": 0.23801535689846123
+            },
+            "simulatedResume": {
+              "meanProbability": 0.42810346852313014,
+              "brier": 0.24025213699741446
+            },
+            "meanLogit": {
+              "meanProbability": 0.48220016745677796,
+              "brier": 0.2357610272680713
+            },
+            "bidProxy": {
+              "meanProbability": 0.37225506756756754,
+              "brier": 0.25504942198057434
+            },
+            "oracleActualResume": {
+              "meanProbability": 0.4907457268606164,
+              "brier": 0.11733531107016214
+            }
+          }
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.9,
+          "teams": 8,
+          "actualSelected": 8,
+          "models": {
+            "early": {
+              "meanProbability": 0.7880679716701644,
+              "brier": 0.047912195811814114
+            },
+            "simulatedResume": {
+              "meanProbability": 0.6361908116122896,
+              "brier": 0.13753156515442908
+            },
+            "meanLogit": {
+              "meanProbability": 0.7572710476854481,
+              "brier": 0.06508066566294154
+            },
+            "bidProxy": {
+              "meanProbability": 0.6015625,
+              "brier": 0.166290283203125
+            },
+            "oracleActualResume": {
+              "meanProbability": 0.6805842567955849,
+              "brier": 0.14947914149492506
+            }
+          }
+        },
+        {
+          "lower": 0.9,
+          "upper": 1,
+          "teams": 1,
+          "actualSelected": 1,
+          "models": {
+            "early": {
+              "meanProbability": 0.9082963841340275,
+              "brier": 0.00840955316289385
+            },
+            "simulatedResume": {
+              "meanProbability": 0.7344282075298706,
+              "brier": 0.07052837695579749
+            },
+            "meanLogit": {
+              "meanProbability": 0.8437613888603464,
+              "brier": 0.024410503610847907
+            },
+            "bidProxy": {
+              "meanProbability": 0.71875,
+              "brier": 0.0791015625
+            },
+            "oracleActualResume": {
+              "meanProbability": 0.84637232987614,
+              "brier": 0.023601461027685556
+            }
+          }
+        }
+      ],
+      "trainedThrough": 2022
+    },
+    {
+      "season": 2024,
+      "teams": 362,
+      "remainingGames": 3362,
+      "models": {
+        "early": {
+          "brier": 0.1011582288677305,
+          "logLoss": 0.3345478282552795,
+          "ece": 0.02796692921724991,
+          "topFieldHits": 41,
+          "seedMAE": 2.1493535173411864,
+          "seedWithinOne": 0.27941176470588236
+        },
+        "simulatedResume": {
+          "brier": 0.10783223111777958,
+          "logLoss": 0.35202591636125774,
+          "ece": 0.04739553605837827,
+          "topFieldHits": 43,
+          "seedMAE": 2.6728471033408407,
+          "seedWithinOne": 0.39705882352941174
+        },
+        "meanLogit": {
+          "brier": 0.10475839831789098,
+          "logLoss": 0.3444296445555573,
+          "ece": 0.03937036861617959,
+          "topFieldHits": 43,
+          "seedMAE": 2.6728471033408407,
+          "seedWithinOne": 0.39705882352941174
+        },
+        "bidProxy": {
+          "brier": 0.1105741216332873,
+          "logLoss": 0.3606258561746881,
+          "ece": 0.07108943370165746,
+          "topFieldHits": 43,
+          "seedMAE": 2.6728471033408407,
+          "seedWithinOne": 0.39705882352941174
+        },
+        "oracleActualResume": {
+          "brier": 0.07547385052427924,
+          "logLoss": 0.2598292108998206,
+          "ece": 0.03448525733864585,
+          "topFieldHits": 48,
+          "seedMAE": 1.5370109894561814,
+          "seedWithinOne": 0.45588235294117646
+        }
+      },
+      "blends": {
+        "0.0": {
+          "brier": 0.1011582288677305,
+          "logLoss": 0.3345478282552795,
+          "ece": 0.02796692921724991,
+          "topFieldHits": 41,
+          "seedMAE": 2.1493535173411864,
+          "seedWithinOne": 0.27941176470588236
+        },
+        "0.25": {
+          "brier": 0.10190362953897632,
+          "logLoss": 0.3364047313422944,
+          "ece": 0.04043792811733786,
+          "topFieldHits": 41,
+          "seedMAE": 2.1327963450175638,
+          "seedWithinOne": 0.3088235294117647
+        },
+        "0.5": {
+          "brier": 0.1032644301377331,
+          "logLoss": 0.34004309967837454,
+          "ece": 0.030256349083825473,
+          "topFieldHits": 41,
+          "seedMAE": 2.207803889419515,
+          "seedWithinOne": 0.36764705882352944
+        },
+        "0.75": {
+          "brier": 0.10524063066400086,
+          "logLoss": 0.3452648433017975,
+          "ece": 0.04254228969869348,
+          "topFieldHits": 42,
+          "seedMAE": 2.383597635219431,
+          "seedWithinOne": 0.38235294117647056
+        },
+        "1.0": {
+          "brier": 0.10783223111777958,
+          "logLoss": 0.35202591636125774,
+          "ece": 0.04739553605837827,
+          "topFieldHits": 43,
+          "seedMAE": 2.6728471033408407,
+          "seedWithinOne": 0.39705882352941174
+        }
+      },
+      "buckets": [
+        {
+          "lower": 0,
+          "upper": 0.1,
+          "teams": 197,
+          "actualSelected": 9,
+          "models": {
+            "early": {
+              "meanProbability": 0.03844366441252052,
+              "brier": 0.04375312725260305
+            },
+            "simulatedResume": {
+              "meanProbability": 0.06402396100471365,
+              "brier": 0.04430168627435655
+            },
+            "meanLogit": {
+              "meanProbability": 0.047127671636885596,
+              "brier": 0.04364707683941635
+            },
+            "bidProxy": {
+              "meanProbability": 0.09573286802030456,
+              "brier": 0.046558360763007615
+            },
+            "oracleActualResume": {
+              "meanProbability": 0.05271705733732997,
+              "brier": 0.045426106386252975
+            }
+          }
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.3,
+          "teams": 83,
+          "actualSelected": 15,
+          "models": {
+            "early": {
+              "meanProbability": 0.1922916533333183,
+              "brier": 0.14253530587009242
+            },
+            "simulatedResume": {
+              "meanProbability": 0.2103145584915358,
+              "brier": 0.14877480515841332
+            },
+            "meanLogit": {
+              "meanProbability": 0.1965578047313187,
+              "brier": 0.14636480375172195
+            },
+            "bidProxy": {
+              "meanProbability": 0.19399472891566266,
+              "brier": 0.13914177216679216
+            },
+            "oracleActualResume": {
+              "meanProbability": 0.19271683079369323,
+              "brier": 0.11385359883592294
+            }
+          }
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.7,
+          "teams": 64,
+          "actualSelected": 29,
+          "models": {
+            "early": {
+              "meanProbability": 0.4723363592963086,
+              "brier": 0.21564909898956647
+            },
+            "simulatedResume": {
+              "meanProbability": 0.40921493165762124,
+              "brier": 0.22697011379563053
+            },
+            "meanLogit": {
+              "meanProbability": 0.4494526686029834,
+              "brier": 0.22117307401866942
+            },
+            "bidProxy": {
+              "meanProbability": 0.345947265625,
+              "brier": 0.23845481872558594
+            },
+            "oracleActualResume": {
+              "meanProbability": 0.4278235510555958,
+              "brier": 0.12153438381210566
+            }
+          }
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.9,
+          "teams": 15,
+          "actualSelected": 12,
+          "models": {
+            "early": {
+              "meanProbability": 0.7648299809848922,
+              "brier": 0.15662027120096764
+            },
+            "simulatedResume": {
+              "meanProbability": 0.6308957597163047,
+              "brier": 0.21704669488933334
+            },
+            "meanLogit": {
+              "meanProbability": 0.7357415287150413,
+              "brier": 0.19767769640057992
+            },
+            "bidProxy": {
+              "meanProbability": 0.5807291666666666,
+              "brier": 0.25424397786458336
+            },
+            "oracleActualResume": {
+              "meanProbability": 0.777917349313153,
+              "brier": 0.06982345905489903
+            }
+          }
+        },
+        {
+          "lower": 0.9,
+          "upper": 1,
+          "teams": 3,
+          "actualSelected": 3,
+          "models": {
+            "early": {
+              "meanProbability": 0.9214713914436367,
+              "brier": 0.006211996930400018
+            },
+            "simulatedResume": {
+              "meanProbability": 0.7593264351472057,
+              "brier": 0.059246311393103435
+            },
+            "meanLogit": {
+              "meanProbability": 0.8668190578391783,
+              "brier": 0.018515053038351277
+            },
+            "bidProxy": {
+              "meanProbability": 0.7291666666666666,
+              "brier": 0.07743326822916667
+            },
+            "oracleActualResume": {
+              "meanProbability": 0.856591747138013,
+              "brier": 0.03239659283913176
+            }
+          }
+        }
+      ],
+      "trainedThrough": 2023
+    },
+    {
+      "season": 2025,
+      "teams": 364,
+      "remainingGames": 3401,
+      "models": {
+        "early": {
+          "brier": 0.10293614717396515,
+          "logLoss": 0.3332279492935025,
+          "ece": 0.027952723151964568,
+          "topFieldHits": 39,
+          "seedMAE": 1.9724811468161705,
+          "seedWithinOne": 0.36764705882352944
+        },
+        "simulatedResume": {
+          "brier": 0.10745230276055419,
+          "logLoss": 0.3485786704987768,
+          "ece": 0.03469885652026704,
+          "topFieldHits": 39,
+          "seedMAE": 2.397888460691777,
+          "seedWithinOne": 0.3382352941176471
+        },
+        "meanLogit": {
+          "brier": 0.10542198273662667,
+          "logLoss": 0.3418792170846074,
+          "ece": 0.03340909457384882,
+          "topFieldHits": 39,
+          "seedMAE": 2.397888460691777,
+          "seedWithinOne": 0.3382352941176471
+        },
+        "bidProxy": {
+          "brier": 0.11034887963598901,
+          "logLoss": 0.35990218279265385,
+          "ece": 0.05322802197802197,
+          "topFieldHits": 39,
+          "seedMAE": 2.397888460691777,
+          "seedWithinOne": 0.3382352941176471
+        },
+        "oracleActualResume": {
+          "brier": 0.06703472031242354,
+          "logLoss": 0.23039880558907283,
+          "ece": 0.03979688830070791,
+          "topFieldHits": 50,
+          "seedMAE": 1.4523329726309893,
+          "seedWithinOne": 0.45588235294117646
+        }
+      },
+      "blends": {
+        "0.0": {
+          "brier": 0.10293614717396515,
+          "logLoss": 0.3332279492935025,
+          "ece": 0.027952723151964568,
+          "topFieldHits": 39,
+          "seedMAE": 1.9724811468161705,
+          "seedWithinOne": 0.36764705882352944
+        },
+        "0.25": {
+          "brier": 0.10295977864460738,
+          "logLoss": 0.33378854119057366,
+          "ece": 0.02294033382973661,
+          "topFieldHits": 39,
+          "seedMAE": 1.8696620465346578,
+          "seedWithinOne": 0.36764705882352944
+        },
+        "0.5": {
+          "brier": 0.10372034839925297,
+          "logLoss": 0.33672705527965907,
+          "ece": 0.04546511478500676,
+          "topFieldHits": 39,
+          "seedMAE": 1.9121146479193503,
+          "seedWithinOne": 0.4117647058823529
+        },
+        "0.75": {
+          "brier": 0.10521785643790192,
+          "logLoss": 0.34165843579912086,
+          "ece": 0.03461407797985404,
+          "topFieldHits": 39,
+          "seedMAE": 2.118145182206376,
+          "seedWithinOne": 0.4264705882352941
+        },
+        "1.0": {
+          "brier": 0.10745230276055419,
+          "logLoss": 0.3485786704987768,
+          "ece": 0.03469885652026704,
+          "topFieldHits": 39,
+          "seedMAE": 2.397888460691777,
+          "seedWithinOne": 0.3382352941176471
+        }
+      },
+      "buckets": [
+        {
+          "lower": 0,
+          "upper": 0.1,
+          "teams": 192,
+          "actualSelected": 8,
+          "models": {
+            "early": {
+              "meanProbability": 0.035435377957469254,
+              "brier": 0.03921264251189945
+            },
+            "simulatedResume": {
+              "meanProbability": 0.05687679254251274,
+              "brier": 0.040696830048097925
+            },
+            "meanLogit": {
+              "meanProbability": 0.04031214354047683,
+              "brier": 0.0399899334217779
+            },
+            "bidProxy": {
+              "meanProbability": 0.09159342447916667,
+              "brier": 0.04252274831136068
+            },
+            "oracleActualResume": {
+              "meanProbability": 0.040847447355239895,
+              "brier": 0.036057401094596195
+            }
+          }
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.3,
+          "teams": 96,
+          "actualSelected": 19,
+          "models": {
+            "early": {
+              "meanProbability": 0.17989196590681847,
+              "brier": 0.15026803552475726
+            },
+            "simulatedResume": {
+              "meanProbability": 0.20495893422551992,
+              "brier": 0.15040756635550237
+            },
+            "meanLogit": {
+              "meanProbability": 0.18625754239135958,
+              "brier": 0.14848396010866957
+            },
+            "bidProxy": {
+              "meanProbability": 0.19319661458333334,
+              "brier": 0.15191777547200522
+            },
+            "oracleActualResume": {
+              "meanProbability": 0.19984638955710102,
+              "brier": 0.10072380780358349
+            }
+          }
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.7,
+          "teams": 54,
+          "actualSelected": 22,
+          "models": {
+            "early": {
+              "meanProbability": 0.48512150021451617,
+              "brier": 0.23745568881062848
+            },
+            "simulatedResume": {
+              "meanProbability": 0.4398826166385612,
+              "brier": 0.24143426433074666
+            },
+            "meanLogit": {
+              "meanProbability": 0.48852634695810193,
+              "brier": 0.2501815434261879
+            },
+            "bidProxy": {
+              "meanProbability": 0.36429398148148145,
+              "brier": 0.23665816695601852
+            },
+            "oracleActualResume": {
+              "meanProbability": 0.4504705554226484,
+              "brier": 0.13346812990411375
+            }
+          }
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.9,
+          "teams": 19,
+          "actualSelected": 16,
+          "models": {
+            "early": {
+              "meanProbability": 0.7866163470060828,
+              "brier": 0.14079764815588594
+            },
+            "simulatedResume": {
+              "meanProbability": 0.6080340795890088,
+              "brier": 0.18644775619815906
+            },
+            "meanLogit": {
+              "meanProbability": 0.713835863325091,
+              "brier": 0.14837198113125635
+            },
+            "bidProxy": {
+              "meanProbability": 0.5423519736842105,
+              "brier": 0.22168289987664475
+            },
+            "oracleActualResume": {
+              "meanProbability": 0.7409557698873271,
+              "brier": 0.02835043913891915
+            }
+          }
+        },
+        {
+          "lower": 0.9,
+          "upper": 1,
+          "teams": 3,
+          "actualSelected": 3,
+          "models": {
+            "early": {
+              "meanProbability": 0.928169033470629,
+              "brier": 0.005478762642050696
+            },
+            "simulatedResume": {
+              "meanProbability": 0.69909644517139,
+              "brier": 0.09325427461778428
+            },
+            "meanLogit": {
+              "meanProbability": 0.8120134105812346,
+              "brier": 0.03740111407015203
+            },
+            "bidProxy": {
+              "meanProbability": 0.6302083333333334,
+              "brier": 0.142333984375
+            },
+            "oracleActualResume": {
+              "meanProbability": 0.85615569654334,
+              "brier": 0.020731425318024986
+            }
+          }
+        }
+      ],
+      "trainedThrough": 2024
+    }
+  ],
+  "holdoutSummary": {
+    "early": {
+      "brier": 0.10816305939056829,
+      "logLoss": 0.35466016667991374,
+      "ece": 0.03653582745368859,
+      "topFieldHits": 39.8,
+      "seedMAE": 2.349961600793194,
+      "seedWithinOne": 0.29705882352941176
+    },
+    "simulatedResume": {
+      "brier": 0.1125459106007927,
+      "logLoss": 0.3666107314200414,
+      "ece": 0.05115240445533964,
+      "topFieldHits": 39.6,
+      "seedMAE": 2.965393122219645,
+      "seedWithinOne": 0.3029411764705882
+    },
+    "meanLogit": {
+      "brier": 0.10931206442966541,
+      "logLoss": 0.35873029347389834,
+      "ece": 0.04277021960162286,
+      "topFieldHits": 39.8,
+      "seedMAE": 2.965393122219645,
+      "seedWithinOne": 0.3029411764705882
+    },
+    "bidProxy": {
+      "brier": 0.11571245620179242,
+      "logLoss": 0.3761855257366812,
+      "ece": 0.06081842789220952,
+      "topFieldHits": 39.8,
+      "seedMAE": 2.965393122219645,
+      "seedWithinOne": 0.3029411764705882
+    },
+    "oracleActualResume": {
+      "brier": 0.07664904978104117,
+      "logLoss": 0.2548433916371188,
+      "ece": 0.02943182838090084,
+      "topFieldHits": 48.4,
+      "seedMAE": 1.7310101365862647,
+      "seedWithinOne": 0.36764705882352944
+    }
+  },
+  "selectedBlend": {
+    "brier": 0.10816305939056829,
+    "logLoss": 0.35466016667991374,
+    "ece": 0.03653582745368859,
+    "topFieldHits": 39.8,
+    "seedMAE": 2.349961600793194,
+    "seedWithinOne": 0.29705882352941176
+  },
+  "positiveSeasons": 0,
+  "exploratoryGate": false,
+  "automaticPromotion": false,
+  "source": {
+    "compactCommit": "f8c521735ec41580711ce2d3e27dfd40f24e9e29",
+    "regularSha": "8cb968344260ded5ec9624afd2aea3d404313820",
+    "seedSha": "9dc0e89369a7e1d6805d361bb04d35e88ab803f9",
+    "conferenceSha": "a1f99b117ddb55cab98cabf4ebb6b6d8dbb608c6"
+  },
+  "policy": "Exploratory decomposition on already inspected 2017–2019 and 2021–2025 cohorts; not a fresh blind holdout. Realized schedules are hindsight, cutoff day 115. Frozen compact strength, not live responsive Elo. Simulated resume uses average constrained whole-field probabilities; mean-logit uses average score before normalization; bid proxy adds conference winners and noisy at-large allocation. Oracle actual resume uses future actual scores ONLY as an explanatory upper-information comparison, never as forecast or blend input. Blend chosen on development Brier; zero weight keeps early model. No 2027 transfer, no production change.",
+  "publication": {
+    "sourceCommit": "dde5f367a9e572213c92b3d0e5ded9780d6c001e",
+    "workflowRun": 47700070199,
+    "job": 146241859452,
+    "artifactId": 16008656890,
+    "artifactDigest": "sha256:011206bd38ec9576680917d333b0ebf0018d0d86867863242ac0843343063b2b",
+    "method": "Exact logged report from successful workflow; original artifact digest retained."
+  }
+}

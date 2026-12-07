@@ -1,5 +1,6 @@
 "use client";
 import {useEffect,useState} from "react";
+import SeasonSelectionDiagnostics from "./SeasonSelectionDiagnostics";
 const base=process.env.NEXT_PUBLIC_BASE_PATH||"";
 type Stat={brier:number;logLoss:number;ece:number;topFieldHits:number;seedMAE:number;seedWithinOne:number;remainingWinMAE?:number;remainingWinRMSE?:number;win80Coverage?:number;actualChampionTitleFrequency?:number;championSmoothedLogLoss?:number;actualChampionTitleRank?:number};
 type Report={schemaVersion:number;modelVersion:string;status:string;automaticPromotion:boolean;researchGate:boolean;startDay:number;endDay:number;historicalFieldSize:number;configs:{name:string;k:number;strengthSD:number;temperature:number}[];developmentSeasons:number[];holdoutSeasons:number[];developmentRuns:number;holdoutRuns:number;developmentSummary:Record<string,Stat>;holdoutSummary:Record<string,Stat>;earlyResume:Stat;selected:string;holdouts:{season:number;trainedThrough:number;earlyResume:Stat;models:Record<string,Stat>}[];policy:string};
@@ -24,5 +25,6 @@ export default function SeasonBacktestEvidence(){
  {!report.researchGate&&<p><strong>No promotion:</strong> the historical transfer gate was not met. Treat the remaining-season engine as an exploratory scenario tool; the original selection challenger remains unchanged.</p>}
  <p>Seed error is measured on all actual entrants using average conditional seed estimates, not only successfully selected teams. Title frequencies are descriptive, never tuning targets. Neither a passing gate nor historical accuracy validates the expanded 2027 field.</p>
  <p className="ev2-footnote">{report.policy}</p></div>}
+ <SeasonSelectionDiagnostics/>
  </section>
 }
