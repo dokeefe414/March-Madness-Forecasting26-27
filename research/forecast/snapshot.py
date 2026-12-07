@@ -317,7 +317,7 @@ def forecast_scheduled(scoreboards: list[dict], ratings: dict,
             march_result=None
             if march_shadow is not None:
                 try:
-                    march_result=march_shadow.predict(home["name"],away["name"],future_eastern_day,neutral,round(p,7))
+                    march_result=march_shadow.predict(home["name"],away["name"],future_eastern_day,neutral,round(p,7),verified_venue=type(competitions[0].get("neutralSite")) is bool)
                 except (ValueError,KeyError,TypeError,ArithmeticError) as exc:
                     # Research failure never withholds a valid production pick.
                     print("Optional March shadow withheld:",event_id,type(exc).__name__)
@@ -715,6 +715,8 @@ def main() -> None:
                         help="Same-source 2027 paired boxes; activates immutable Elo3 pretipoff challenger")
     parser.add_argument("--march-boxes",type=Path,help="Optional separate native Four Factors artifact")
     parser.add_argument("--march-priors",type=Path,help="Optional season-verified prior artifact")
+    parser.add_argument("--state-space-v2-report",type=Path,help="Pinned State-Space 2.0 historical report")
+    parser.add_argument("--team-home-report",type=Path,help="Pinned team-home historical report")
     parser.add_argument("--march-optimization",type=Path,help="Pinned historical optimization report; optional research only")
     parser.add_argument("--games", type=Path, default=Path("web/public/current/2027-games.json"),
                         help="Exact accepted scored games from the same source retrieval as ratings")
@@ -742,12 +744,16 @@ def main() -> None:
             prior=json.loads(args.march_priors.read_text()) if args.march_priors and args.march_priors.exists() else None
             rows,_,_=read_first(args.out_dir,now)
             boxes=json.loads(args.march_boxes.read_text())
+            def optional_report(path):
+                try:return json.loads(path.read_text()) if path and path.exists() else None
+                except (OSError,ValueError):return None
+            ss2=optional_report(args.state_space_v2_report);home_report=optional_report(args.team_home_report)
             try:
                 optimization=json.loads(args.march_optimization.read_text()) if args.march_optimization and args.march_optimization.exists() else None
-                march_shadow=MarchPregame(ratings,games_file,boxes,prior,rows,now,optimization)
+                march_shadow=MarchPregame(ratings,games_file,boxes,prior,rows,now,optimization,ss2,home_report)
             except (OSError,ValueError,KeyError,TypeError) as exc:
                 print("Optional optimized score withheld:",type(exc).__name__)
-                march_shadow=MarchPregame(ratings,games_file,boxes,prior,rows,now)
+                march_shadow=MarchPregame(ratings,games_file,boxes,prior,rows,now,state_space_report=ss2,home_court_report=home_report)
         except (OSError,ValueError,KeyError,TypeError,ArithmeticError) as exc:
             print("Optional March pretipoff model unavailable:",type(exc).__name__)
     online_model = json.loads(args.online_model.read_text(encoding="utf-8")) if args.online_model else None

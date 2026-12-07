@@ -65,7 +65,7 @@ def features(x,y,day,venue):
         (min(x.road,4)-min(y.road,4))/4,
         float(x.last is not None and rest(x,day)==0)-float(y.last is not None and rest(y,day)==0)]
 
-def season_rows(games,pairs,priors,masked=False):
+def season_rows(games,pairs,priors,masked=False,return_state=False):
     model=Filter(CONFIG,priors)
     teams=defaultdict(Team);days=defaultdict(list);rows=[]
     for g in games:days[g.day_num].append(g)
@@ -109,7 +109,7 @@ def season_rows(games,pairs,priors,masked=False):
                     t.allowed=[a+b for a,b in zip(t.allowed,allowed)]
                     t.boxes+=1
         model.update_day(observations)
-    return rows
+    return (rows,model,teams) if return_state else rows
 
 def fit(rows,indices):
     # Fixed ridge penalty, fixed iterations; offset is pinned State-Space logit.

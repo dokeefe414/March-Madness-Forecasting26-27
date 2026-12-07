@@ -11,6 +11,8 @@ from .march_forward import VERSION,stamp,learned_ensemble,validate_research
 from .march_score_v2 import TunedScore,make_receipt,valid_config
 from .march_responsive_shadow import DISPLAY_CONFIG,make_receipt as responsive_receipt
 from .live_calibration import choose as choose_calibration,receipt as calibration_receipt
+from .state_space_v2_shadow import fit as fit_ss2,make_receipt as ss2_receipt
+from .matchup_context_shadow import build as fit_context,receipt as context_receipt
 
 def _normal(margin,sigma):
     return max(.001,min(.999,.5*(1+math.erf(margin/(math.sqrt(2)*sigma)))))
@@ -79,7 +81,7 @@ class ScoreDistribution:
 
 
 class MarchPregame:
-    def __init__(self,ratings,games,boxes,prior,rows,captured,optimization=None):
+    def __init__(self,ratings,games,boxes,prior,rows,captured,optimization=None,state_space_report=None,home_court_report=None):
         self.core=Elo3Pregame(ratings,games,boxes)
         self.stamp=self.core.stamp
         self.boxes={str(b["id"]):b for b in boxes["games"]}
@@ -96,7 +98,9 @@ class MarchPregame:
                 if ident and counts[ident]==1 and ident==entry["espnTeamId"] and type(rating) in (int,float) and 1412<=rating<=1588:
                     self.priors[name]=rating
             self.prior_at=prior["generatedAtUtc"] if self.priors else None
-        self.cache={};self.calibration_cache={}
+        self.cache={};self.calibration_cache={};self.ss2_cache={}
+        self.ss2_report=state_space_report;self.home_court_report=home_court_report
+        self.context_cache={}
 
     def asof(self,day):
         if day in self.cache:return self.cache[day]
@@ -124,7 +128,7 @@ class MarchPregame:
         self.cache[day]=model
         return model
 
-    def predict(self,home,away,day,neutral,production):
+    def predict(self,home,away,day,neutral,production,verified_venue=False):
         m=self.asof(day)
         hi,ai=m["idsByName"][home],m["idsByName"][away]
         predictions={}
@@ -159,6 +163,23 @@ class MarchPregame:
         if day not in self.calibration_cache:self.calibration_cache[day]=choose_calibration(self.rows,day,self.captured)
         calibrated=calibration_receipt(self.calibration_cache[day],production,neutral,day,self.stamp)
         if calibrated:result["liveCalibration"]=calibrated
+        if verified_venue:
+            try:
+                if day not in self.ss2_cache:
+                    self.ss2_cache[day]=fit_ss2(self.core.records,self.priors,self.rows,day,self.captured,self.ss2_report,self.home_court_report)
+                for field,fitted in self.ss2_cache[day].items():
+                    rec=ss2_receipt(fitted,home,away,neutral,day,self.stamp,self.prior_at)
+                    if rec:result[field]=rec
+            except (ValueError,KeyError,TypeError,ArithmeticError) as exc:
+                print("Optional State-Space 2.0 withheld:",type(exc).__name__)
+        if verified_venue:
+            try:
+                if day not in self.context_cache:
+                    self.context_cache[day]=fit_context(self.core.records,self.boxes,self.priors,day)
+                context=context_receipt(self.context_cache[day],home,away,neutral,day,self.stamp,self.prior_at)
+                if context:result["matchupContext"]=context
+            except (ValueError,KeyError,TypeError,ArithmeticError) as exc:
+                print("Optional matchup context withheld:",type(exc).__name__)
         validate_research(result,{"scheduledEasternDate":day,"homeWinProbability":production,"neutralSite":neutral},
                           {"ratingRetrievedAtUtc":self.stamp,"generatedAtUtc":self.captured.isoformat()})
         return result

@@ -41,3 +41,9 @@ Run `PYTHONPATH=research python -m forecast.matchup_context --out web/public/res
 The dedicated workflow runs unit tests and generates the evidence artifact.
 Pages has an optional research-only build step; missing reports are explicitly
 withheld in Model Lab. Existing archived picks and active model are untouched.
+
+## Verified result and prospective transfer
+
+Run [47869729352](https://github.com/dokeefe414/March-Madness-Forecasting26-27/actions/runs/47869729352), artifact 16081532878, passed both historical gates across 26,050 games. Known venue: control .190008, ensemble .185600; masked venue: .188632 to .184980. The matchup-only ablation supplied most of the gain. The separate prospective candidate pins the masked coefficients and 2019 weights from that exact artifact. It deliberately masks ALL training venues, including known ones, to match that historical regime. Target neutral designation must be explicitly available. At least 300 matched prior teams, both matchup priors and three native boxes per team are required. Live native box and verified ESPN prior construction differ from historical estimated boxes and stable Kaggle priors; prospective evidence is necessary. A matched masked State-Space control is archived alongside the candidate, not confused with the verified-venue model. Receipts freeze 17 features, latent skill, probabilities, source counts and pinned configuration; arithmetic is checked by the existing archive validator. No past captures are backfilled; no production changes.
+
+Pace enters the historical feature profiles but the shared possession estimate makes its direct additive and interaction coefficients effectively zero. No claim of independent pace or travel-distance benefit is made.

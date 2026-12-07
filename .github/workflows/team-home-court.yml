@@ -1,0 +1,37 @@
+name: Team-specific home court and prospective State-Space validation
+on:
+  push:
+    branches: ['feat/team-home-court-shadow-*']
+  pull_request:
+    paths:
+      - 'research/forecast/team_home*.py'
+      - 'research/forecast/state_space_v2*.py'
+      - 'research/forecast/march_pregame.py'
+      - 'research/forecast/march_forward.py'
+      - 'research/tests/test_team_home_court.py'
+      - '.github/workflows/team-home-court.yml'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONPATH: research
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          python -m unittest discover -s research/tests -p 'test_team_home_court.py' -v
+          python -m unittest discover -s research/tests -p 'test_state_space_v2.py' -v
+          python -m unittest discover -s research/tests -p 'test_march*.py' -v
+      - run: |
+          python -m forecast.team_home_backtest --out research/outputs/home-court/report.json
+          git diff --exit-code -- web/public/forecasts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: team-home-court-evidence
+          path: research/outputs/home-court/report.json
+          if-no-files-found: error
