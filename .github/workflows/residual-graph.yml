@@ -1,0 +1,32 @@
+name: Opponent-linked residual graph historical research
+on:
+  workflow_dispatch:
+  push:
+    branches: ['feat/opponent-residual-graph-*']
+  pull_request:
+    paths:
+      - 'research/forecast/residual_graph.py'
+      - 'research/tests/test_residual_graph.py'
+      - '.github/workflows/residual-graph.yml'
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      PYTHONPATH: research
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s research/tests -p 'test_residual_graph.py' -v
+      - run: |
+          python -m forecast.residual_graph --out research/outputs/residual-graph.json
+          git diff --exit-code -- web/public/forecasts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: residual-graph-evidence
+          path: research/outputs/residual-graph.json
+          if-no-files-found: error
