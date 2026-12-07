@@ -1,3 +1,7 @@
+## December 7 — opponent-linked residual calibration
+
+The possession simulation selected zero ensemble weight. New research tests regularized, recency-weighted team bias on a prior-date opponent graph versus simple independent residual corrections and the frozen matchup ensemble. No active model or archive changes. [Methodology](docs/residual-graph.md).
+
 ## December 7 — possession simulation research
 
 Synthetic basketball possession process, 384 draws per game, matched raw/recentered score distributions and context-blend ablations. No observed play-by-play or production promotion. [Methodology](docs/possession-simulator.md).
