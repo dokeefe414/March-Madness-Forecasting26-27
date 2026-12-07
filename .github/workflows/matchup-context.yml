@@ -5,8 +5,8 @@ on:
     branches: ['feat/matchup-context-*']
   pull_request:
     paths:
-      - 'research/forecast/matchup_context.py'
-      - 'research/tests/test_matchup_context.py'
+      - 'research/forecast/matchup_context*.py'
+      - 'research/tests/test_matchup_context*.py'
       - '.github/workflows/matchup-context.yml'
 permissions:
   contents: read
@@ -24,6 +24,18 @@ jobs:
       - run: python -m unittest discover -s research/tests -p 'test_matchup_context*.py' -v
       - run: |
           python -m forecast.matchup_context --out research/outputs/matchup-context.json
+          python - <<'PY'
+          import json,math
+          from pathlib import Path
+          from forecast.matchup_context_shadow import COEFFICIENTS,WEIGHTS
+          report=json.loads(Path("research/outputs/matchup-context.json").read_text())
+          assert report["historicalGate"] and report["automaticPromotion"] is False
+          masked=report["regimes"]["masked"]
+          assert len(COEFFICIENTS)==len(masked["coefficients"]["combined"])==17
+          assert all(math.isclose(x,y,rel_tol=1e-11,abs_tol=1e-12) for x,y in zip(COEFFICIENTS,masked["coefficients"]["combined"]))
+          assert WEIGHTS==masked["weights"]
+          print("Pinned prospective coefficients and weights exactly reproduce the development fit within numerical tolerance.")
+          PY
           git diff --exit-code -- web/public/forecasts
       - uses: actions/upload-artifact@v4
         with:
