@@ -25,7 +25,7 @@ def readiness(ledger,now,rows,comparisons,labels,validate,parse_time):
             if item is not None:
                 validate(item,pred,snap)
                 available={labels[k]:None for k in item["probabilities"]}
-                for field in ("optimizedScore","responsiveElo","liveCalibration","stateSpaceV2","teamHomeCourt"):
+                for field in ("optimizedScore","responsiveElo","liveCalibration","stateSpaceV2","teamHomeCourt","matchupContext"):
                     if item.get(field):
                         available[labels[field]]=item[field]["configId"]
             records[eid].append((created,snap["snapshotId"],start,pred["scheduledEasternDate"],available))

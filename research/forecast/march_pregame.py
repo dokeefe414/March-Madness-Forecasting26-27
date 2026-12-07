@@ -12,6 +12,7 @@ from .march_score_v2 import TunedScore,make_receipt,valid_config
 from .march_responsive_shadow import DISPLAY_CONFIG,make_receipt as responsive_receipt
 from .live_calibration import choose as choose_calibration,receipt as calibration_receipt
 from .state_space_v2_shadow import fit as fit_ss2,make_receipt as ss2_receipt
+from .matchup_context_shadow import build as fit_context,receipt as context_receipt
 
 def _normal(margin,sigma):
     return max(.001,min(.999,.5*(1+math.erf(margin/(math.sqrt(2)*sigma)))))
@@ -99,6 +100,7 @@ class MarchPregame:
             self.prior_at=prior["generatedAtUtc"] if self.priors else None
         self.cache={};self.calibration_cache={};self.ss2_cache={}
         self.ss2_report=state_space_report;self.home_court_report=home_court_report
+        self.context_cache={}
 
     def asof(self,day):
         if day in self.cache:return self.cache[day]
@@ -170,6 +172,14 @@ class MarchPregame:
                     if rec:result[field]=rec
             except (ValueError,KeyError,TypeError,ArithmeticError) as exc:
                 print("Optional State-Space 2.0 withheld:",type(exc).__name__)
+        if verified_venue:
+            try:
+                if day not in self.context_cache:
+                    self.context_cache[day]=fit_context(self.core.records,self.boxes,self.priors,day)
+                context=context_receipt(self.context_cache[day],home,away,neutral,day,self.stamp,self.prior_at)
+                if context:result["matchupContext"]=context
+            except (ValueError,KeyError,TypeError,ArithmeticError) as exc:
+                print("Optional matchup context withheld:",type(exc).__name__)
         validate_research(result,{"scheduledEasternDate":day,"homeWinProbability":production,"neutralSite":neutral},
                           {"ratingRetrievedAtUtc":self.stamp,"generatedAtUtc":self.captured.isoformat()})
         return result

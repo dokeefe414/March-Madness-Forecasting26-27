@@ -17,6 +17,7 @@ import EloV3ProspectiveEvidence from "./EloV3ProspectiveEvidence";
 import MarchForwardEvidence from "./MarchForwardEvidence";
 import MarchHoldoutEvidence from "./MarchHoldoutEvidence";
 import MarchOptimizationEvidence from "./MarchOptimizationEvidence";
+import MatchupContextEvidence from "./MatchupContextEvidence";
 
 const base=process.env.NEXT_PUBLIC_BASE_PATH||"";
 type Paired={pairedGames:number;pairedDates:number;baselineEloBrier:number|null;
@@ -117,6 +118,7 @@ export default function ModelLab({onOpenGames,onOpenAccuracy}:{onOpenGames?:()=>
    <MarchForwardEvidence/>
    <MarchHoldoutEvidence/>
    <MarchOptimizationEvidence/>
+   <MatchupContextEvidence/>
    <ApPollComparison/>
    {!loaded?<p className="premium-empty" role="status">Reading source-linked experiment and archive reports…</p>:<>
    <div className="ml-metrics">

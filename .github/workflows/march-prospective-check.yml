@@ -5,6 +5,7 @@ on:
   pull_request:
     paths:
       - 'research/forecast/march_*.py'
+      - 'research/forecast/matchup_context*.py'
       - 'research/forecast/native_factors.py'
       - 'research/forecast/live.py'
       - 'research/forecast/snapshot.py'
@@ -62,6 +63,16 @@ jobs:
           assert responsive["configId"]=="elo3-responsive-k24-m50-cap72-pr55"
           assert responsive["trainedThroughDate"]<day and 0<responsive["homeWinProbability"]<1
           assert responsive["sourceGames"]==sample["sourceGames"]
+          # Same-source current scores, native counts and verified priors;
+          # hypothetical fixtures are diagnostics, NEVER archived first picks.
+          context=model.predict(teams[0]["name"],teams[1]["name"],day,False,.6,verified_venue=True)["matchupContext"]
+          assert context["trainedThroughDate"]<day and context["sourceGames"]==sample["sourceGames"]
+          assert context["homeBoxes"]>=3 and context["awayBoxes"]>=3
+          assert 0<context["homeWinProbability"]<1 and 0<context["controlProbability"]<1
+          assert "matchupContext" not in sample
+          assert model.predict(teams[0]["name"],teams[1]["name"],day,True,.6,verified_venue=True)["matchupContext"]["neutralSite"] is True
+          print("Matchup real-source smoke (NOT original picks):",json.dumps(context))
+          (folder/"matchup-context-smoke.json").write_text(json.dumps(context,indent=2))
           print("Responsive Elo smoke:",json.dumps(responsive))
           print("Real-source smoke (not prospective evidence):",json.dumps(sample))
           (folder/"shadow-smoke.json").write_text(json.dumps(sample,indent=2))

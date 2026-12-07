@@ -10,6 +10,7 @@ from .march_readiness import readiness
 from .march_responsive_shadow import LABEL as RESPONSIVE_LABEL,validate_receipt as validate_responsive
 from .live_calibration import LABEL as CALIBRATION_LABEL,validate as validate_calibration
 from .state_space_v2_shadow import LABEL as SS2_LABEL,HOME_LABEL,validate as validate_ss2
+from .matchup_context_shadow import LABEL as CONTEXT_LABEL,CONTROL_LABEL as CONTEXT_CONTROL,validate as validate_context
 OPTIMIZED_LABEL="Optimized possession score + carryover"
 
 VERSION="march-forward-shadow-v1"
@@ -83,6 +84,8 @@ def validate_research(item,pred,snap):
         validate_responsive(item["responsiveElo"],item,pred,snap)
     if item.get("liveCalibration") is not None:
         validate_calibration(item["liveCalibration"],pred,snap)
+    if item.get("matchupContext") is not None:
+        validate_context(item["matchupContext"],pred,snap,item)
     for field,team in (("stateSpaceV2",False),("teamHomeCourt",True)):
         if item.get(field) is not None:validate_ss2(item[field],pred,snap,item,team)
 
@@ -128,6 +131,9 @@ def read_first(ledger,now=None):
                 probabilities[RESPONSIVE_LABEL]=item["responsiveElo"]["homeWinProbability"]
             if item.get("liveCalibration") is not None:
                 probabilities[CALIBRATION_LABEL]=item["liveCalibration"]["homeWinProbability"]
+            if item.get("matchupContext") is not None:
+                probabilities[CONTEXT_LABEL]=item["matchupContext"]["homeWinProbability"]
+                probabilities[CONTEXT_CONTROL]=item["matchupContext"]["controlProbability"]
             for field,label in (("stateSpaceV2",SS2_LABEL),("teamHomeCourt",HOME_LABEL)):
                 if item.get(field) is not None:probabilities[label]=item[field]["homeWinProbability"]
         for key in probabilities:coverage[key]+=1
@@ -193,11 +199,34 @@ def score_metrics(rows):
         errors.append((me,te,abs(s["home"]-r["h"]),abs(s["away"]-r["a"]),int(me<=1.645*s["marginSigma"]),int(te<=1.645*s["totalSigma"])))
     return {"games":len(scored),**{k:sum(e[i] for e in errors)/len(errors) for i,k in enumerate(("marginMAE","totalMAE","homeMAE","awayMAE","margin90Coverage","total90Coverage"))}}
 
+def context_comparison(rows):
+    """Incremental value beyond the EXACT frozen masked control, not just production."""
+    cohort=[r for r in rows if CONTEXT_LABEL in r["p"] and CONTEXT_CONTROL in r["p"]]
+    def summarize(sample):
+        a,b=_metrics(sample,CONTEXT_CONTROL),_metrics(sample,CONTEXT_LABEL)
+        return {"pairedGames":len(sample),"pairedDates":len({r["date"] for r in sample}),
+            "control":a,"candidate":b,"brierGain":a["brier"]-b["brier"] if sample else None,
+            "dateBlock95":ci(sample,CONTEXT_LABEL,CONTEXT_CONTROL)}
+    result=summarize(cohort)
+    gain=result["brierGain"];interval=result["dateBlock95"]
+    a,b=result["control"],result["candidate"]
+    gates={"games":len(cohort)>=150,"dates":result["pairedDates"]>=20,
+        "incrementalBrier":gain is not None and gain>=.001,
+        "incrementalConfidence":bool(interval and interval[0]>0),
+        "incrementalLogLoss":bool(cohort and b["logLoss"]<=a["logLoss"]),
+        "incrementalCalibration":bool(cohort and b["ece"]<=a["ece"]+.005)}
+    result["gates"]=gates;result["incrementalReviewEligible"]=all(gates.values())
+    result["segments"]={k:summarize([r for r in cohort if fn(r)]) for k,fn in (
+        ("listedHome",lambda r:not r["neutral"]),("neutral",lambda r:r["neutral"]),
+        ("closeControl",lambda r:max(r["p"][CONTEXT_CONTROL],1-r["p"][CONTEXT_CONTROL])<.65),
+        ("favoriteControl",lambda r:max(r["p"][CONTEXT_CONTROL],1-r["p"][CONTEXT_CONTROL])>=.65))}
+    return result
+
 def report(ledger,now=None):
     now=now or datetime.now(timezone.utc)
     rows,coverage,first=read_first(ledger,now)
     comparisons=[]
-    labels=[*LEGACY.values(),*MODELS.values(),OPTIMIZED_LABEL,RESPONSIVE_LABEL,CALIBRATION_LABEL,SS2_LABEL,HOME_LABEL]
+    labels=[*LEGACY.values(),*MODELS.values(),OPTIMIZED_LABEL,RESPONSIVE_LABEL,CALIBRATION_LABEL,SS2_LABEL,HOME_LABEL,CONTEXT_LABEL,CONTEXT_CONTROL]
     for label in labels:
         paired=[r for r in rows if label in r["p"]]
         a,b=_metrics(paired,"Production"),_metrics(paired,label)
@@ -209,7 +238,7 @@ def report(ledger,now=None):
             "reviewEligible":bool(len(paired)>=150 and days>=20 and gain is not None and gain>=.002 and interval and interval[0]>0
                and b["ece"]<=a["ece"]+.01 and b["logLoss"]<=a["logLoss"]),
             "autoPromoted":False})
-    collection=readiness(ledger,now,rows,comparisons,{**MODELS,"optimizedScore":OPTIMIZED_LABEL,"responsiveElo":RESPONSIVE_LABEL,"liveCalibration":CALIBRATION_LABEL,"stateSpaceV2":SS2_LABEL,"teamHomeCourt":HOME_LABEL},validate_research,stamp)
+    collection=readiness(ledger,now,rows,comparisons,{**MODELS,"optimizedScore":OPTIMIZED_LABEL,"responsiveElo":RESPONSIVE_LABEL,"liveCalibration":CALIBRATION_LABEL,"stateSpaceV2":SS2_LABEL,"teamHomeCourt":HOME_LABEL,"matchupContext":CONTEXT_LABEL},validate_research,stamp)
     # A genuine common cohort, not a leaderboard mixing different games.
     common=[r for r in rows if all(MODELS[k] in r["p"] for k in ("efficiency","factors","score"))]
     common_labels=["Production",MODELS["efficiency"],MODELS["factors"],MODELS["score"]]
@@ -230,7 +259,19 @@ def report(ledger,now=None):
         matched=[r for r in rows if RESPONSIVE_LABEL in r["p"] and baseline in r["p"]]
         a,b=_metrics(matched,baseline),_metrics(matched,RESPONSIVE_LABEL)
         responsive_comparisons.append({"baseline":baseline,"pairedGames":len(matched),"pairedDates":len({r["date"] for r in matched}),"baselineMetrics":a,"candidateMetrics":b,"brierGain":a["brier"]-b["brier"] if matched else None,"dateBlockGain95":ci(matched,RESPONSIVE_LABEL,baseline),"winnerDisagreements":sum((r["p"][baseline]>.5)!=(r["p"][RESPONSIVE_LABEL]>.5) for r in matched)})
-    return {"schemaVersion":1,"generatedAtUtc":now.isoformat(),"modelVersion":VERSION,"immutableFirstPicks":first,
+    context=context_comparison(rows)
+    # Generic readiness against production is necessary, not sufficient.
+    # A separate gate proves that the added matchup features themselves earn the improvement.
+    for c in comparisons:
+        if c["model"]==CONTEXT_LABEL:c["reviewEligible"]=c["reviewEligible"] and context["incrementalReviewEligible"]
+        if c["model"]==CONTEXT_CONTROL:c["reviewEligible"]=False  # diagnostic control, not a candidate
+    for c in collection["models"]:
+        if c["model"]==CONTEXT_LABEL:
+            c["gates"]["incrementalControl"]=context["incrementalReviewEligible"]
+            if not context["incrementalReviewEligible"]:
+                c["manualReviewEligible"]=False
+                if c["status"]=="manual-review-eligible":c["status"]="incremental-control-gate-not-met"
+    return {"matchupContextComparison":context,"schemaVersion":1,"generatedAtUtc":now.isoformat(),"modelVersion":VERSION,"immutableFirstPicks":first,
         "verifiedFinals":len(rows),"comparisons":comparisons,"collectionReadiness":collection,"responsiveComparisons":responsive_comparisons,"commonCohort":{"games":len(common),"models":{k:_metrics(common,k) for k in common_labels}},
         "fourFactorAblation":{"games":len(ablation),"efficiency":e,"factors":f,"brierGain":e["brier"]-f["brier"] if ablation else None},
         "scores":score_metrics(rows),"optimizedScoreComparison":{"pairedGames":len(optimized),"optimized":opt_metrics,"original":original_score_metrics,"brierGain":original_score_metrics["brier"]-opt_metrics["brier"] if optimized else None},"daily":per_date[-35:],"automaticPromotion":False,

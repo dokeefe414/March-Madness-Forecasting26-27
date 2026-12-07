@@ -1,3 +1,7 @@
+## December 7 — validated matchup context and prospective shadow
+
+26,050 matched historical games: known-venue Brier .190008 → .185600, masked .188632 → .184980; both ensemble gates passed. Pinned masked-regime coefficients enter optional new first-pick receipts alongside their matched State-Space control. An additional matched-control incremental gate guards manual promotion; CI reproduces the pinned fit and exercises the real-source shadow. No production switch or retroactive forecasts. [Methodology](docs/matchup-context.md).
+
 **Team home-court result:** small historical home-target Brier gains (0.000224 known, 0.000112 masked) did not pass the promotion gate. Fixed 75-Elo State-Space 2.0 prospective challenger only; no team-specific promotion.
 
 ## December 7 — prospective State-Space 2.0 and team-specific home court
