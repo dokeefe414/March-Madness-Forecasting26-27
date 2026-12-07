@@ -1,0 +1,41 @@
+name: Live probability calibration validation
+on:
+  push:
+    branches: ['feat/live-probability-calibration-*']
+  pull_request:
+    paths:
+      - 'research/forecast/live_calibration.py'
+      - 'research/forecast/calibration_audit.py'
+      - 'research/forecast/march_forward.py'
+      - 'research/forecast/march_pregame.py'
+      - 'research/forecast/march_readiness.py'
+      - 'research/tests/test_live_calibration.py'
+      - 'web/components/CalibrationEvidence.tsx'
+      - '.github/workflows/live-calibration.yml'
+permissions:
+  contents: read
+jobs:
+  calibration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONPATH: research
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify chronological calibration and existing research receipts
+        run: |
+          python -m unittest discover -s research/tests -p 'test_live_calibration.py' -v
+          python -m unittest discover -s research/tests -p 'test_march*.py' -v
+      - name: Replay actual immutable first picks without changing ledger
+        run: |
+          python -m forecast.calibration_audit --ledger web/public/forecasts --out research/outputs/calibration/report.json
+          git diff --exit-code -- web/public/forecasts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-calibration-evidence
+          path: research/outputs/calibration/report.json
+          if-no-files-found: warn

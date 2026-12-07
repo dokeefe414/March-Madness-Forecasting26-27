@@ -1,5 +1,6 @@
 "use client";
 import {useEffect,useState} from "react";
+import CalibrationEvidence from "./CalibrationEvidence";
 const base=process.env.NEXT_PUBLIC_BASE_PATH||"";
 type Metrics={games:number;brier:number|null;logLoss:number|null;accuracy:number|null;ece:number|null};
 type Compare={model:string;firstPicks:number;pairedGames:number;pairedDates:number;production:Metrics;candidate:Metrics;brierGain:number|null;dateBlockGain95:number[]|null;winnerDisagreements:number;reviewEligible:boolean};
@@ -50,5 +51,6 @@ export default function MarchForwardEvidence(){
  <div className="ev2-table-scroll"><table className="ev2-table"><thead><tr><th>DATE</th><th>ALL PRODUCTION FINALS</th><th>CANDIDATE FINALS</th><th>CANDIDATE BRIER</th><th>ACCURACY</th><th>LOG LOSS</th></tr></thead><tbody>{[...data.daily].reverse().map(d=><tr key={d.date}><td>{d.date}</td><td>{d.production.games}</td><td>{d.models[focus]?.games??0}</td><td>{num(d.models[focus]?.brier)}</td><td>{pct(d.models[focus]?.accuracy)}</td><td>{num(d.models[focus]?.logLoss)}</td></tr>)}</tbody></table></div>
  <p className="ev2-footnote">Generated {data.generatedAtUtc}. Repeated snapshots cannot backfill earlier first picks. Daily counts are descriptive, not an unpaired performance comparison.</p>
  </div></>}
+ <CalibrationEvidence/>
  </section>
 }
