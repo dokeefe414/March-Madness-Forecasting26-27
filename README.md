@@ -1,3 +1,7 @@
+## December 7 — player intelligence source audit
+
+Pinned ESPN-derived player box assets, strict game/team/athlete validation, causal observed rotation continuity, incoming and unknown minute shares, and exact verified first-pick diagnostic joins. Not a confirmed roster, transfer or injury feed. [Methodology](docs/player-intelligence.md).
+
 ## December 7 — possession simulation research
 
 Synthetic basketball possession process, 384 draws per game, matched raw/recentered score distributions and context-blend ablations. No observed play-by-play or production promotion. [Methodology](docs/possession-simulator.md).
