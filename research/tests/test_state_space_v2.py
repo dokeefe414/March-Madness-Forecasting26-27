@@ -33,3 +33,18 @@ class VenueStateTests(unittest.TestCase):
         at=datetime(2026,12,7,tzinfo=timezone.utc)
         r={"date":"2026-12-05","home":"a","away":"b","h":80,"a":70,"neutral":True,"at":at-timedelta(days=3),"settled":at-timedelta(days=1)}
         self.assertEqual(known_venues([r,{**r,"neutral":False}],at),{})
+
+    def test_current_preview_gate_and_source_alignment(self):
+        from forecast.state_space_v2_current import build
+        from forecast.state_space_v2_backtest import DEVELOP,HOLDOUT
+        from forecast.download import COMMIT,FILES
+        now=datetime(2026,12,7,15,tzinfo=timezone.utc);stamp=now.isoformat()
+        ratings={"season":2027,"mode":"current","retrievedAtUtc":stamp,"regularSeasonGames":1,"lastGameDate":"2026-12-06","teams":[{"teamId":"1","name":"a"},{"teamId":"2","name":"b"}]}
+        games={"season":2027,"retrievedAtUtc":stamp,"games":[{"id":"1","date":"2026-12-06","home":"a","away":"b","homeScore":80,"awayScore":70}]}
+        report={"modelVersion":"venue-state-space-v2","historicalGate":True,"automaticPromotion":False,"developmentSeasons":list(DEVELOP),"holdoutSeasons":list(HOLDOUT),"selectedConfig":list(GRID[0]),"source":{"compactCommit":COMMIT,"regularSha":FILES["MRegularSeasonCompactResults.csv"]}}
+        out=build(ratings,games,{},report,[],now)
+        self.assertEqual(out["venueCounts"],{"unknown":1})
+        self.assertEqual(len(out["teams"]),2)
+        self.assertFalse(out["automaticPromotion"])
+        with self.assertRaises(ValueError):build(ratings,games,{},{**report,"historicalGate":False},[],now)
+        with self.assertRaises(ValueError):build(ratings,{**games,"retrievedAtUtc":"bad"},{},report,[],now)

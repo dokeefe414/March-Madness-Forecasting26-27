@@ -25,8 +25,18 @@ jobs:
       - run: |
           python -m forecast.state_space_v2_backtest --out research/outputs/state-space-v2/report.json
           git diff --exit-code -- web/public/forecasts
+      - name: Validate actual current-source preview if historical gate passes
+        run: |
+          if python -c 'import json,sys;sys.exit(not json.load(open("research/outputs/state-space-v2/report.json"))["historicalGate"])'; then
+            python -m forecast.live --out research/outputs/state-space-v2/ratings.json --games-out research/outputs/state-space-v2/games.json --skip-espn
+            python -m forecast.march_identity --ratings research/outputs/state-space-v2/ratings.json --out research/outputs/state-space-v2/priors.json
+            python -m forecast.state_space_v2_current --ratings research/outputs/state-space-v2/ratings.json --games research/outputs/state-space-v2/games.json --prior research/outputs/state-space-v2/priors.json --report research/outputs/state-space-v2/report.json --out research/outputs/state-space-v2/current.json
+          else
+            echo "Historical gate not met; current preview intentionally withheld."
+          fi
+          git diff --exit-code -- web/public/forecasts
       - uses: actions/upload-artifact@v4
         with:
           name: venue-state-space-v2-evidence
-          path: research/outputs/state-space-v2/report.json
+          path: research/outputs/state-space-v2/
           if-no-files-found: error
