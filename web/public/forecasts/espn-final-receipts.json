@@ -4723,6 +4723,19 @@
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
+      "away": "Vanderbilt",
+      "awayEspnTeamId": "238",
+      "awayScore": 87,
+      "date": "2026-12-06",
+      "eventId": "401918059",
+      "firstObservedAtUtc": "2026-12-07T13:06:23.570643Z",
+      "home": "California",
+      "homeEspnTeamId": "25",
+      "homeScore": 70,
+      "scheduledStartUtc": "2026-12-07T01:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
       "away": "The Citadel",
       "awayEspnTeamId": "2643",
       "awayScore": 51,
