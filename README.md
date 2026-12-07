@@ -1,3 +1,5 @@
+**State-Space 2.0 historical result:** 26,050 games, 5/5 seasons improved in both venue regimes, 2,901 neutral-site games; masked Brier 0.19400 → 0.18863. Historical gate passed; live preview remains research only. Pinned report: `web/public/research/state-space-v2.json`.
+
 ## December 7 — venue-aware State-Space 2.0
 
 Separate venue-aware Gaussian filter with unknown-venue observation noise, historical prior and uncertainty grid, 2017–2019 development and 2021–2025 separate checks. Historical evidence and gated source-matched research preview, no changed production picks. [Methodology](docs/state-space-v2.md).

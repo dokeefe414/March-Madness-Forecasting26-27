@@ -28,3 +28,7 @@ source alignment. Existing current crosswalk priors already contain .55
 shrinkage, which is undone before applying the selected scale; historical
 prior construction differs from current live prior construction. Preview
 probabilities are not archived first picks. No production switch.
+
+## Verified historical result and publication
+
+The successful [historical validation](https://github.com/dokeefe414/March-Madness-Forecasting26-27/actions/runs/47866720445) selected home Elo 75, process SD 18, observation SD 225, prior scale .55, uncertainty shrinkage off. Known-venue Brier 0.195155 → 0.190008; masked training venue 0.194000 → 0.188632; known-venue neutral 0.216756 → 0.213576. All five holdout seasons improved in both training regimes. The selected config passed the historical gate. Historical results are pinned with original artifact provenance and are not retuned during daily deployment. The current-source preview remains separate from prospective first picks. The uncertainty shrinkage candidate did not win the development objective and is not enabled.
