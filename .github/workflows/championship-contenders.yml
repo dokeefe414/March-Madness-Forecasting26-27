@@ -8,6 +8,8 @@ on:
       - 'research/forecast/championship_contenders.py'
       - 'research/tests/test_championship_contenders.py'
       - 'research/forecast/championship_efficiency.py'
+      - 'research/forecast/championship_checklist.py'
+      - 'research/tests/test_championship_checklist.py'
       - 'research/tests/test_championship_efficiency.py'
       - '.github/workflows/championship-contenders.yml'
 permissions:
@@ -39,6 +41,17 @@ jobs:
           assert r["efficiency"]["status"]=="ready"
           assert r["efficiency"]["allHistory"]["captured"]==r["efficiency"]["eligibleChampions"]
           assert r["efficiency"]["eligibleChampions"]+len(r["efficiency"]["missingChampions"])==22
+          checkpoints=r["timeline"]["checkpoints"]
+          assert checkpoints[-1]["date"]==r["stage"]["asOf"]
+          assert len(checkpoints)>=1 and len({p["date"] for p in checkpoints})==len(checkpoints)
+          assert [p["date"] for p in checkpoints]==sorted(p["date"] for p in checkpoints)
+          for t in r["teams"]:
+              for mode,field in (("historical","historicalMatch"),("development","developmentMatch"),("advancedHistorical","advancedHistoricalMatch"),("advancedDevelopment","advancedDevelopmentMatch")):
+                  c=t["checklists"][mode]
+                  assert c["passed"]+c["failed"]+c["unassessed"]==c["total"]
+                  assert (c["status"]=="matches")==(t[field] is True)
+                  assert checkpoints[-1]["teams"][t["teamId"]]["checks"][mode]["status"]==c["status"]
+          assert checkpoints[-1]["counts"]["advancedHistorical"]==r["efficiency"]["historicalMatches"]
           PY
           git diff --exit-code -- web/public/forecasts
       - uses: actions/upload-artifact@v4

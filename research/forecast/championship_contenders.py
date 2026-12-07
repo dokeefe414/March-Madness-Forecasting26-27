@@ -16,6 +16,7 @@ from .io import read_team_names
 from .core import Game
 from .state_space_v2 import BASE,replay
 from .championship_efficiency import adjusted_profiles, historical_pairs, current_pairs, efficiency_screen
+from .championship_checklist import add_checklists, reconstruct_timeline
 
 VERSION="champion-profile-v1"
 DEVELOP=tuple(range(2003,2013))
@@ -140,13 +141,21 @@ def build(raw,tournaments,names,ratings,source,detail=None,boxes=None):
     teams,stage=current(ratings,source,boxes);elapsed=stage["elapsedDays"]
     if elapsed<MIN_STAGE:raise ValueError("Stage too early for historical screen")
     pairs,coverage=historical_pairs(detail,raw,(*DEVELOP,*HOLDOUT)) if detail is not None else (None,None)
-    years=historical(raw,tournaments,names,elapsed,pairs);dev=[years[y] for y in DEVELOP];hold=[years[y] for y in HOLDOUT]
+    years=historical(raw,tournaments,names,elapsed,pairs)
+    report=evaluate_stage(teams,stage,years,coverage,pairs is not None)
+    report["timeline"]=reconstruct_timeline(raw,tournaments,names,ratings,source,boxes,pairs,coverage,report,current,historical,evaluate_stage,MIN_STAGE)
+    return report
+
+def evaluate_stage(teams,stage,years,coverage,advanced):
+    dev=[years[y] for y in DEVELOP];hold=[years[y] for y in HOLDOUT]
     learned=select(dev);all_rule=envelope(dev+hold)
     for t in teams:
         t["historicalMatch"]=passes(t,all_rule);t["developmentMatch"]=passes(t,learned)
         t["failedRules"]=reasons(t,all_rule);t["developmentFailedRules"]=reasons(t,learned)
     full=assess(dev+hold,all_rule);d=assess(dev,learned);h=assess(hold,learned)
-    return {"schemaVersion":1,"modelVersion":VERSION,"season":2027,"efficiency":efficiency_screen(dev,hold,teams,all_rule,learned,coverage) if pairs is not None else None,"generatedAtUtc":datetime.now(timezone.utc).isoformat(),"automaticPromotion":False,
+    efficiency=efficiency_screen(dev,hold,teams,all_rule,learned,coverage) if advanced else None
+    add_checklists(teams,rule_json(all_rule),rule_json(learned),efficiency)
+    return {"schemaVersion":1,"modelVersion":VERSION,"season":2027,"efficiency":efficiency,"generatedAtUtc":datetime.now(timezone.utc).isoformat(),"automaticPromotion":False,
             "stage":stage,"historicalRule":rule_json(all_rule),"developmentRule":rule_json(learned),
             "allHistory":full,"development":d,"holdout":h,"historicalMatches":sum(t["historicalMatch"] for t in teams),
             "developmentMatches":sum(t["developmentMatch"] for t in teams),"teams":teams,
@@ -161,5 +170,5 @@ def main():
     from .elo_v3_box_historical import download_detailed
     d=build(raw,tournament,read_team_names(a.data_dir),json.loads(a.ratings.read_text()),json.loads(a.games.read_text()),download_detailed() if a.boxes else None,json.loads(a.boxes.read_text()) if a.boxes else None)
     a.out.parent.mkdir(parents=True,exist_ok=True);a.out.write_text(json.dumps(d,indent=2,allow_nan=False)+"\n")
-    print("Championship contenders:",json.dumps({k:d[k] for k in ("stage","historicalRule","developmentRule","historicalMatches","developmentMatches","holdout","efficiency")}|{"contenders":[{"team":t["team"],"rank":t["rank"],"wins":t["wins"],"losses":t["losses"],"margin":t["margin"],"developmentMatch":t["developmentMatch"]} for t in d["teams"] if t["historicalMatch"]]}))
+    print("Championship contenders:",json.dumps({k:d[k] for k in ("stage","historicalRule","developmentRule","historicalMatches","developmentMatches","holdout","efficiency")}|{"contenders":[{"team":t["team"],"rank":t["rank"],"wins":t["wins"],"losses":t["losses"],"margin":t["margin"],"developmentMatch":t["developmentMatch"],"advancedHistoricalMatch":t.get("advancedHistoricalMatch"),"advancedDevelopmentMatch":t.get("advancedDevelopmentMatch")} for t in d["teams"] if t["historicalMatch"]]}))
 if __name__=="__main__":main()

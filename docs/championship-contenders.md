@@ -30,3 +30,9 @@ unchanged.
 ## Partial box coverage and scoring milestones
 
 When at least 20 of 22 champions and 9 development champions have supported box profiles, publish the covered-champion screen with every missing champion explicit; no claims of 22/22 efficiency coverage. Test top-20 offense AND defense descriptively. Separate pinned 2025–27 ESPN PBP audit tests scoring 40 before allowing 30: complete nondecreasing scoring sequence, no jumps over three, exact final and event/team/date verification. Historical 2025/26 championship identity and score cross-check; current independently settled D-I first picks only. Historical schedule includes non-DI, two champions insufficient for a rule. Existing dated current AP poll snapshot shown, no historical AP filter. Source for possible future dated AP archive: https://www.collegepollarchive.com/ .
+
+## Team checklist and weekly trajectory
+
+Each assessed team exposes separate structured pass/fail/unassessed checks for all active historical/development base and advanced rules. Counts are not title probabilities. Signed gaps use ranking places, percentage points or raw scoring margin, never aggregate incompatible units. A missing box profile remains unassessed; a disabled requirement is omitted, not automatically passed. The interface allows independent team search, clickable shortlist team names and a per-requirement trajectory.
+
+Weekly checkpoints start at elapsed day 21, include the latest source date, and reconstruct from current accepted score/box rows truncated at the checkpoint; historical thresholds are re-estimated at each corresponding stage. Omitted checkpoints are explained. Current source membership is reused, so this is a retrospective replay, not an immutable original publication. The latest checkpoint is exactly the current checklist. No forecast archives or production models change.
