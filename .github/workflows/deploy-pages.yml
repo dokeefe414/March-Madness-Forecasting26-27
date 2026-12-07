@@ -191,6 +191,18 @@ jobs:
         env:
           PYTHONPATH: research
         run: python -m forecast.calibration_audit --ledger web/public/forecasts --out web/public/current/calibration-audit.json
+      - name: Evaluate venue-aware state-space historical settings
+        continue-on-error: true
+        timeout-minutes: 4
+        env:
+          PYTHONPATH: research
+        run: python -m forecast.state_space_v2_backtest --out web/public/research/state-space-v2.json
+      - name: Publish venue-aware state-space current research preview
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          PYTHONPATH: research
+        run: python -m forecast.state_space_v2_current --ratings web/public/current/2027.json --games web/public/current/2027-games.json --prior web/public/current/march-priors.json --report web/public/research/state-space-v2.json --out web/public/current/state-space-v2.json
       - name: Publish state-space manual promotion review
         continue-on-error: true
         timeout-minutes: 2

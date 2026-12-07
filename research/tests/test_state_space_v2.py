@@ -12,7 +12,7 @@ class VenueStateTests(unittest.TestCase):
         a.update_day([("a","b",10,"neutral")]);b.update_day([("a","b",10,"unknown")])
         self.assertGreater(b.state("a").variance,a.state("a").variance)
     def test_frozen_date_and_prior(self):
-        a=Game(2025,1,1,2,80,70,"H");b=Game(2025,1,1,1,3,80,70,"N")
+        a=Game(2025,1,1,2,80,70,"H");b=Game(2025,1,1,3,80,70,"N")
         c=GRID[-1]
         x,_=replay([a,b],c,{1:1660.})
         y,_=replay([Game(2025,1,2,1,99,60,"A"),b],c,{1:1660.})

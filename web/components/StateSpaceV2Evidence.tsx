@@ -8,10 +8,10 @@ type Historical={schemaVersion:number;modelVersion:string;status:string;automati
 type Team={teamId:string;name:string;mean:number;sd:number;games:number;priorVerified:boolean};
 type Current={schemaVersion:number;modelVersion:string;status:string;automaticPromotion:boolean;ratingRetrievedAtUtc:string;lastGameDate:string;sourceGames:number;venueCounts:Record<string,number>;priorTeams:number;config:number[];teams:Team[];policy:string};
 const f=(n:number)=>n.toFixed(5);
-export default function StateSpaceV2Evidence({data}:{data?:RatingsDataset}){
+export default function StateSpaceV2Evidence(){
  const [h,setH]=useState<Historical|null>(null),[c,setC]=useState<Current|null>(null),[loaded,setLoaded]=useState(false),[home,setHome]=useState(""),[away,setAway]=useState(""),[venue,setVenue]=useState("neutral");
  useEffect(()=>{let active=true;const fetchJson=(path:string)=>fetch(base+path,{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null);
- Promise.all([fetchJson("/research/state-space-v2.json"),fetchJson("/current/state-space-v2.json")]).then(([a,b]:[Historical|null,Current|null])=>{
+ Promise.all([fetchJson("/research/state-space-v2.json"),fetchJson("/current/state-space-v2.json"),fetchJson("/current/2027.json")]).then(([a,b,data]:[Historical|null,Current|null,RatingsDataset|null])=>{
  if(!active)return;
  if(a?.schemaVersion!==1||a.modelVersion!=="venue-state-space-v2"||a.automaticPromotion!==false||a.status!=="ready"||a.development?.length!==32||a.selectedConfig?.length!==5)return;
  setH(a);
@@ -19,7 +19,7 @@ export default function StateSpaceV2Evidence({data}:{data?:RatingsDataset}){
  const source=new Map(data.teams.map(t=>[t.teamId,t.name]));
  if(b.teams.length>1&&new Set(b.teams.map(t=>t.teamId)).size===b.teams.length&&b.teams.every(t=>source.get(t.teamId)===t.name&&Number.isFinite(t.mean)&&Number.isFinite(t.sd)&&t.sd>0)){setC(b);setHome(b.teams[0].teamId);setAway(b.teams[1].teamId)}
  }
- }).finally(()=>{if(active)setLoaded(true)});return()=>{active=false}},[data]);
+ }).finally(()=>{if(active)setLoaded(true)});return()=>{active=false}},[]);
  const x=c?.teams.find(t=>t.teamId===home),y=c?.teams.find(t=>t.teamId===away);
  const p=x&&y&&c&&home!==away?1/(1+10**(-(x.mean-y.mean+(venue==="home"?c.config[0]:venue==="away"?-c.config[0]:0))/(400*Math.sqrt(1+c.config[4]*(Math.log(10)/400)**2*(x.sd*x.sd+y.sd*y.sd)/(Math.PI**2/3))))):null;
  return <section className="ev2" aria-label="Venue-aware state-space 2.0 research">
