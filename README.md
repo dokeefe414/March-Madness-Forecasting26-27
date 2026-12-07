@@ -1,3 +1,7 @@
+## December 7 — championship milestone and AP evidence
+
+Explicit covered-champion efficiency denominator, top-20 offense/defense trend, pinned play-by-play 40-before-30 audit, latest archived AP rank alongside contenders. No hard elimination, AP-history or causal claims. [Methodology](docs/championship-contenders.md).
+
 ## December 7 — expanded title profile
 
 Opponent-adjusted offense/defense, net and schedule strength ranks added as optional championship filters; corrected the 2021 no-contest coverage check. Historical and current native box possessions use the same formula. No AP-history claims or elimination.

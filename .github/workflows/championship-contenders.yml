@@ -37,7 +37,8 @@ jobs:
           assert r["historicalMatches"]==sum(t["historicalMatch"] for t in r["teams"])
           assert r["automaticPromotion"] is False
           assert r["efficiency"]["status"]=="ready"
-          assert r["efficiency"]["allHistory"]["captured"]==22
+          assert r["efficiency"]["allHistory"]["captured"]==r["efficiency"]["eligibleChampions"]
+          assert r["efficiency"]["eligibleChampions"]+len(r["efficiency"]["missingChampions"])==22
           PY
           git diff --exit-code -- web/public/forecasts
       - uses: actions/upload-artifact@v4

@@ -26,3 +26,7 @@ unchanged.
 ## Expanded efficiency screen
 
 2021 contains 66 played games (one no-contest); exact season-specific counts required. Add native box-derived estimated possessions using identical historical/current formula, ridge-adjusted offense and points allowed per 100 possessions, net and schedule proxy ranks. Four boxes and 80% coverage required, no imputation. Descriptive champion envelope and development-only grid retain all development champions; compare additional shortlist reduction and holdout exceptions. Missing teams unassessed. AP not added because no validated stage-dated historical archive. Not KenPom or official NET/SOS.
+
+## Partial box coverage and scoring milestones
+
+When at least 20 of 22 champions and 9 development champions have supported box profiles, publish the covered-champion screen with every missing champion explicit; no claims of 22/22 efficiency coverage. Test top-20 offense AND defense descriptively. Separate pinned 2025–27 ESPN PBP audit tests scoring 40 before allowing 30: complete nondecreasing scoring sequence, no jumps over three, exact final and event/team/date verification. Historical 2025/26 championship identity and score cross-check; current independently settled D-I first picks only. Historical schedule includes non-DI, two champions insufficient for a rule. Existing dated current AP poll snapshot shown, no historical AP filter. Source for possible future dated AP archive: https://www.collegepollarchive.com/ .

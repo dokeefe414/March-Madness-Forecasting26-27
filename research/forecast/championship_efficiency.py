@@ -109,9 +109,10 @@ def efficiency_screen(dev,hold,teams,all_rule,learned,coverage):
     from itertools import product
     champs=[y["teams"][y["championId"]] for y in dev+hold]
     available=[t for t in champs if t.get("efficiency") is not None]
-    dc=[y["teams"][y["championId"]] for y in dev]
-    if len(available)!=len(champs) or any(t.get("efficiency") is None for t in dc):
-        return {"status":"incomplete","eligibleChampions":len(available),"expectedChampions":len(champs),"policy":"Incomplete champion box support; advanced filter withheld."}
+    dc=[y["teams"][y["championId"]] for y in dev if y["teams"][y["championId"]].get("efficiency") is not None]
+    missing=[{"season":y["season"],"champion":y["champion"]} for y in dev+hold if y["teams"][y["championId"]].get("efficiency") is None]
+    if len(available)<20 or len(dc)<9:
+        return {"status":"incomplete","eligibleChampions":len(available),"expectedChampions":len(champs),"missingChampions":missing,"policy":"Insufficient champion box support; advanced filter withheld."}
     envelope=eff_rule(available)
     # Every development champion must satisfy added rank thresholds. Pick
     # tightest average combined pool, never inspect holdout outcomes.
@@ -125,10 +126,10 @@ def efficiency_screen(dev,hold,teams,all_rule,learned,coverage):
     for t in teams:
         t["advancedHistoricalMatch"]=None if t.get("efficiency") is None else bool(t["historicalMatch"] and eff_pass(t,envelope))
         t["advancedDevelopmentMatch"]=None if t.get("efficiency") is None else bool(t["developmentMatch"] and eff_pass(t,selected))
-    return {"status":"ready","historicalRule":dict(zip(KEYS,envelope)),"developmentRule":dict(zip(KEYS,selected)),
+    return {"status":"ready","eligibleChampions":len(available),"expectedChampions":len(champs),"missingChampions":missing,"developmentEligible":len(dc),"top20Both": [{"season":y["season"],"champion":y["champion"],"eligible":y["teams"][y["championId"]].get("efficiency") is not None,"matched":eff_pass(y["teams"][y["championId"]],(20,20,400,400))} for y in dev+hold],"historicalRule":dict(zip(KEYS,envelope)),"developmentRule":dict(zip(KEYS,selected)),
             "allHistory":study(dev+hold,all_rule,envelope),"holdout":study(hold,learned,selected),
             "historicalMatches":sum(t["advancedHistoricalMatch"] is True for t in teams),
             "developmentMatches":sum(t["advancedDevelopmentMatch"] is True for t in teams),
             "unassessed":sum(t.get("efficiency") is None for t in teams),
             "source":{"detailCommit":DETAIL_COMMIT,"detailBlob":DETAIL_BLOB_SHA1},
-            "policy":"Estimated possessions from identical FGA-ORB+TO+.475FTA; ridge-adjusted scoring and points allowed per 100 possessions, opponent average net schedule proxy. Ranks only among teams with at least four boxes and 80% game coverage. Missing is unassessed, not eliminated. Not KenPom, NET or official SOS. All-history rule is descriptive; independent development rule may miss later champions. AP not included: no comparable dated historical poll archive has been validated."}
+            "policy":"Estimated possessions from identical FGA-ORB+TO+.475FTA; ridge-adjusted scoring and points allowed per 100 possessions, opponent average net schedule proxy. Ranks only among teams with at least four boxes and 80% game coverage. Missing is unassessed, not eliminated. Not KenPom, NET or official SOS. All-history rule is descriptive among covered champions only; missing champions are unassessed, not captured. Independent development rule may miss later champions. AP not included: no comparable dated historical poll archive has been validated."}
