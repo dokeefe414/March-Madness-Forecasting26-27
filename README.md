@@ -1,3 +1,9 @@
+**Selection diagnostic result:** the development-selected weight on simulated resumes was 0%; the early-resume model remains the selection reference. Actual later results improve selection substantially, but the current simulation does not. No promotion. Pinned report: `web/public/research/season-selection-diagnostics.json`.
+
+## December 6 — selection error decomposition
+
+Investigate why season simulation underperformed early resume using shared simulated games, average learned probabilities, mean logits, separate conference/at-large allocation, and an actual-later-resume diagnostic oracle. Development-selected blends remain exploratory on previously inspected seasons; no automatic promotion. [Methodology](docs/season-simulation-backtest.md#december-6-exploratory-component-diagnostics).
+
 **Historical season simulation result:** early-resume Brier 0.10816 versus frozen 0.11558 and evolving 0.11727 across five holdouts. Research gate failed; no parameter promotion. The complete negative result is pinned in `web/public/research/season-backtest.json`.
 
 ## December 5 — remaining-season historical calibration

@@ -51,3 +51,27 @@ The pinned 2021 tournament source has 66 played games, not 67, while the full 68
 ## Published December 5 result
 
 Successful run [47549662345](https://github.com/dokeefe414/March-Madness-Forecasting26-27/actions/runs/47549662345), artifact 15945072074, produced the pinned report. Frozen strength was selected in development. On 2021–2025 the early resume Brier was 0.108163, frozen 0.115576, evolving default 0.117268; early resume beat both simulations every year. Seed MAE was 2.350, 2.938, 3.052 respectively. Frozen win interval coverage was 70.6% versus default 80.1%. Gate failed. No parameter transfer or automatic promotion; the public remaining-season simulation is a scenario, not the primary selection probability model.
+
+
+## December 6: exploratory component diagnostics
+
+The original benchmark showed early-resume selection beating both simulation
+controls in all five held-out seasons. To localize the error, a separate
+experiment holds frozen strength fixed and simulates the same remaining games.
+For each scenario, it computes the normalized 68-slot learned probabilities
+from simulated resumes, then averages them. A second variant normalizes
+averaged logits; the bid proxy separately samples conference and at-large
+allocations on the same simulated results. Separate game and bid RNG streams
+prevent bid sampling from changing simulated games. An oracle uses actual
+day-115 results only AFTER forecasting, as a diagnostic rather than a forecast.
+Five convex weights on the simulated-resume mean (0, .25, .5, .75, 1) are
+ranked by development field Brier and evaluated on the previously examined
+five seasons. A zero weight retains early resume. Probability mass remains
+68; seed errors evaluate all actual entrants. Bucket diagnostics use early
+probability intervals and identical teams to localize calibration errors.
+This is post-hoc exploratory research, not independent blind validation;
+no live configuration, archived prediction or 2027 selection model changes.
+
+### Verified diagnostic result
+
+The [successful diagnostic run](https://github.com/dokeefe414/March-Madness-Forecasting26-27/actions/runs/47700070199) selected zero simulated-resume weight on development. Five-season mean Brier: early 0.108163, mean simulated logits 0.109312, average simulated probabilities 0.112546, bid proxy 0.115712; actual-later-resume oracle 0.076649 (not a forecast). The matched comparison localizes error to both future resume estimation and allocation; it does not identify a unique causal mechanism. No nonzero blend is promoted. Actual later resume contains valuable information that the current simulator cannot recover. The full report is pinned with source and workflow provenance.
