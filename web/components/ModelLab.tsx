@@ -20,6 +20,8 @@ import MarchHoldoutEvidence from "./MarchHoldoutEvidence";
 import MarchOptimizationEvidence from "./MarchOptimizationEvidence";
 import MatchupContextEvidence from "./MatchupContextEvidence";
 import PlayerIntelligenceEvidence from "./PlayerIntelligenceEvidence";
+import PlayerAdjustedEvidence from "./PlayerAdjustedEvidence";
+import ResidualGraphEvidence from "./ResidualGraphEvidence";
 import ShootingDistributionEvidence from "./ShootingDistributionEvidence";
 
 const base=process.env.NEXT_PUBLIC_BASE_PATH||"";
@@ -124,6 +126,8 @@ export default function ModelLab({onOpenGames,onOpenAccuracy}:{onOpenGames?:()=>
    <MarchOptimizationEvidence/>
    <MatchupContextEvidence/>
    <PlayerIntelligenceEvidence/>
+   <PlayerAdjustedEvidence/>
+   <ResidualGraphEvidence/>
    <ShootingDistributionEvidence/>
    <ApPollComparison/>
    {!loaded?<p className="premium-empty" role="status">Reading source-linked experiment and archive reports…</p>:<>

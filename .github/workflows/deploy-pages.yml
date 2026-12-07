@@ -109,6 +109,12 @@ jobs:
         env:
           PYTHONPATH: research
         run: python -m forecast.shooting_distribution --out web/public/research/shooting-distribution.json
+      - name: Optional opponent residual graph historical research
+        continue-on-error: true
+        timeout-minutes: 15
+        env:
+          PYTHONPATH: research
+        run: python -m forecast.residual_graph --out web/public/research/residual-graph.json
       - name: Optional matchup context historical research
         continue-on-error: true
         timeout-minutes: 12
@@ -218,6 +224,12 @@ jobs:
         run: |
           python -m pip install -r research/requirements-player.txt
           python -m forecast.player_intelligence --ratings web/public/current/2027.json --out web/public/research/player-intelligence.json
+      - name: Optional player adjusted historical benchmark
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          PYTHONPATH: research
+        run: python -m forecast.player_adjusted --out web/public/research/player-adjusted.json
       - name: Publish read-only live probability calibration audit
         continue-on-error: true
         timeout-minutes: 3

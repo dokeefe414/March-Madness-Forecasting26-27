@@ -1,6 +1,14 @@
+## December 7 — player-adjusted team strength
+
+Source-aligned ESPN historical incremental benchmark; prior-date player continuity and scoring against a fitted team-only control, two holdout seasons, no production promotion. [Methodology](docs/player-adjusted.md).
+
 ## December 7 — player intelligence source audit
 
 Pinned ESPN-derived player box assets, strict game/team/athlete validation, causal observed rotation continuity, incoming and unknown minute shares, and exact verified first-pick diagnostic joins. Not a confirmed roster, transfer or injury feed. [Methodology](docs/player-intelligence.md).
+
+## December 7 — opponent-linked residual calibration
+
+The possession simulation selected zero ensemble weight. New research tests regularized, recency-weighted team bias on a prior-date opponent graph versus simple independent residual corrections and the frozen matchup ensemble. No active model or archive changes. [Methodology](docs/residual-graph.md).
 
 ## December 7 — possession simulation research
 
