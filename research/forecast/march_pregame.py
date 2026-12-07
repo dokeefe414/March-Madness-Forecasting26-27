@@ -10,6 +10,7 @@ from .core import matchup_probability
 from .march_forward import VERSION,stamp,learned_ensemble,validate_research
 from .march_score_v2 import TunedScore,make_receipt,valid_config
 from .march_responsive_shadow import DISPLAY_CONFIG,make_receipt as responsive_receipt
+from .live_calibration import choose as choose_calibration,receipt as calibration_receipt
 
 def _normal(margin,sigma):
     return max(.001,min(.999,.5*(1+math.erf(margin/(math.sqrt(2)*sigma)))))
@@ -95,7 +96,7 @@ class MarchPregame:
                 if ident and counts[ident]==1 and ident==entry["espnTeamId"] and type(rating) in (int,float) and 1412<=rating<=1588:
                     self.priors[name]=rating
             self.prior_at=prior["generatedAtUtc"] if self.priors else None
-        self.cache={}
+        self.cache={};self.calibration_cache={}
 
     def asof(self,day):
         if day in self.cache:return self.cache[day]
@@ -155,6 +156,9 @@ class MarchPregame:
         if m["responsive"] is not None:
             receipt=responsive_receipt(m["responsive"],m["prior"],hi,ai,neutral,day,result["trainedThroughDate"],self.stamp,self.prior_at,len(m["rows"]),m["pairs"])
             if receipt:result["responsiveElo"]=receipt
+        if day not in self.calibration_cache:self.calibration_cache[day]=choose_calibration(self.rows,day,self.captured)
+        calibrated=calibration_receipt(self.calibration_cache[day],production,neutral,day,self.stamp)
+        if calibrated:result["liveCalibration"]=calibrated
         validate_research(result,{"scheduledEasternDate":day,"homeWinProbability":production,"neutralSite":neutral},
                           {"ratingRetrievedAtUtc":self.stamp,"generatedAtUtc":self.captured.isoformat()})
         return result

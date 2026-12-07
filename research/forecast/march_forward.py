@@ -8,6 +8,7 @@ from .march_strength import metrics
 from .march_score_v2 import validate_receipt
 from .march_readiness import readiness
 from .march_responsive_shadow import LABEL as RESPONSIVE_LABEL,validate_receipt as validate_responsive
+from .live_calibration import LABEL as CALIBRATION_LABEL,validate as validate_calibration
 OPTIMIZED_LABEL="Optimized possession score + carryover"
 
 VERSION="march-forward-shadow-v1"
@@ -79,6 +80,8 @@ def validate_research(item,pred,snap):
         validate_receipt(item["optimizedScore"],item,pred,snap)
     if item.get("responsiveElo") is not None:
         validate_responsive(item["responsiveElo"],item,pred,snap)
+    if item.get("liveCalibration") is not None:
+        validate_calibration(item["liveCalibration"],pred,snap)
 
 
 def read_first(ledger,now=None):
@@ -120,6 +123,8 @@ def read_first(ledger,now=None):
                 probabilities[OPTIMIZED_LABEL]=item["optimizedScore"]["homeWinProbability"]
             if item.get("responsiveElo") is not None:
                 probabilities[RESPONSIVE_LABEL]=item["responsiveElo"]["homeWinProbability"]
+            if item.get("liveCalibration") is not None:
+                probabilities[CALIBRATION_LABEL]=item["liveCalibration"]["homeWinProbability"]
         for key in probabilities:coverage[key]+=1
         receipt=finals.get(snap["snapshotId"]+":"+eid)
         if not receipt:continue
@@ -130,7 +135,7 @@ def read_first(ledger,now=None):
         y=int(h>a)
         if min(h,a)<=0 or h==a or y!=row["observedHome"]:raise ValueError("Invalid verified final")
         rows.append({"id":eid,"date":row["actualResultDate"],"at":created,"settled":settled,
-                     "home":pred["home"],"away":pred["away"],"neutral":pred.get("neutralSite") is True,
+                     "home":pred["home"],"away":pred["away"],"scheduledDay":pred["scheduledEasternDate"],"sourceStamp":snap["ratingRetrievedAtUtc"],"neutral":pred.get("neutralSite") is True,
                      "y":y,"h":h,"a":a,"p":probabilities,"research":item})
     return sorted(rows,key=lambda r:(r["date"],r["id"])),dict(coverage),len(first)
 
@@ -187,7 +192,7 @@ def report(ledger,now=None):
     now=now or datetime.now(timezone.utc)
     rows,coverage,first=read_first(ledger,now)
     comparisons=[]
-    labels=[*LEGACY.values(),*MODELS.values(),OPTIMIZED_LABEL,RESPONSIVE_LABEL]
+    labels=[*LEGACY.values(),*MODELS.values(),OPTIMIZED_LABEL,RESPONSIVE_LABEL,CALIBRATION_LABEL]
     for label in labels:
         paired=[r for r in rows if label in r["p"]]
         a,b=_metrics(paired,"Production"),_metrics(paired,label)
@@ -199,7 +204,7 @@ def report(ledger,now=None):
             "reviewEligible":bool(len(paired)>=150 and days>=20 and gain is not None and gain>=.002 and interval and interval[0]>0
                and b["ece"]<=a["ece"]+.01 and b["logLoss"]<=a["logLoss"]),
             "autoPromoted":False})
-    collection=readiness(ledger,now,rows,comparisons,{**MODELS,"optimizedScore":OPTIMIZED_LABEL,"responsiveElo":RESPONSIVE_LABEL},validate_research,stamp)
+    collection=readiness(ledger,now,rows,comparisons,{**MODELS,"optimizedScore":OPTIMIZED_LABEL,"responsiveElo":RESPONSIVE_LABEL,"liveCalibration":CALIBRATION_LABEL},validate_research,stamp)
     # A genuine common cohort, not a leaderboard mixing different games.
     common=[r for r in rows if all(MODELS[k] in r["p"] for k in ("efficiency","factors","score"))]
     common_labels=["Production",MODELS["efficiency"],MODELS["factors"],MODELS["score"]]

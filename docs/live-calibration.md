@@ -1,0 +1,33 @@
+# Live probability calibration
+
+The production prediction is preserved verbatim. A fixed algorithm adjusts
+logit(p)/temperature + listed-home offset (zero offset at neutral sites).
+Temperatures .7/.85/1/1.15/1.3/1.5 and listed-home offsets -.2/-.1/0/.1/.2
+are fitted using penalized Brier score on older independently verified first
+picks. Offsets require at least 150 listed-home fit rows. Two candidates
+(temperature only and temperature plus offset) are fit on older dates and
+checked on the latest four distinct known dates. Fit requires 200 games and
+seven dates, check 80 games; all result dates precede target scheduled day,
+all settlement times and captures precede the capture timestamp. Candidate
+check gain must be at least .001 with no worsening log loss. Identity
+fallback otherwise; abstain when sample insufficient. This is a fixed
+adaptive algorithm ID, not a fixed temperature. The check block is used
+for model selection, not independent prospective evidence.
+
+New March shadow receipts include exact base probability, source stamp,
+target cutoff, fit/check boundaries and counts, last settlement, training
+cohort SHA-256, parameters and arithmetic-reproducible probability. The
+original production pick and all earlier snapshots remain untouched.
+The read-only audit reconstructs each eligible settled original forecast
+using only outcomes known at its original capture, and independently
+reconstructs actual calibration receipts. Any mismatch fails closed.
+The replay is retrospective and not a new prospective forecast; the
+original archive first-pick policy and manual promotion gates still apply
+to new calibration receipts. No automatic promotion.
+
+The report displays favorite-confidence vs observed success by probability
+band and listed-home/neutral venue, paired Brier, log loss, ECE and accuracy,
+date-block gain interval, daily replay, and prospective receipt counts.
+Small groups are descriptive. Listed-home denotes the source designation,
+not verified physical home-court advantage. All candidate comparisons
+use the same games as the production comparator. No unpaired ranking.

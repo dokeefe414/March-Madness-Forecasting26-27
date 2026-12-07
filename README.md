@@ -1,3 +1,7 @@
+## December 7 — live probability calibration
+
+A conservative temperature/venue calibration shadow fits on prior settled original picks, checks separate known dates, and falls back to identity if evidence is weak. A read-only causal replay and confidence/venue audit are visible in Model Lab; frozen receipts are independently reproducible. Existing forecasts are immutable and no model is automatically promoted. [Methodology](docs/live-calibration.md).
+
 **Selection diagnostic result:** the development-selected weight on simulated resumes was 0%; the early-resume model remains the selection reference. Actual later results improve selection substantially, but the current simulation does not. No promotion. Pinned report: `web/public/research/season-selection-diagnostics.json`.
 
 ## December 6 — selection error decomposition
