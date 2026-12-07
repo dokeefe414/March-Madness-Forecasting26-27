@@ -1,3 +1,7 @@
+## December 7 — expanded title profile
+
+Opponent-adjusted offense/defense, net and schedule strength ranks added as optional championship filters; corrected the 2021 no-contest coverage check. Historical and current native box possessions use the same formula. No AP-history claims or elimination.
+
 ## December 7 — historical championship contenders
 
 Stage-matched past champion profiles, current D-I-only shortlist, independently tested rule and missed champions, searchable on 2027 Pulse and Field Watch. No actual elimination or title probability claims. [Methodology](docs/championship-contenders.md).

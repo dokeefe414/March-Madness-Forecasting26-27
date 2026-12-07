@@ -7,6 +7,8 @@ on:
     paths:
       - 'research/forecast/championship_contenders.py'
       - 'research/tests/test_championship_contenders.py'
+      - 'research/forecast/championship_efficiency.py'
+      - 'research/tests/test_championship_efficiency.py'
       - '.github/workflows/championship-contenders.yml'
 permissions:
   contents: read
@@ -21,10 +23,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m unittest discover -s research/tests -p 'test_championship_contenders.py' -v
-      - run: python -m forecast.live --out research/outputs/contenders/ratings.json --games-out research/outputs/contenders/games.json --skip-espn
+      - run: python -m unittest discover -s research/tests -p 'test_championship_*.py' -v
+      - run: python -m forecast.live --out research/outputs/contenders/ratings.json --games-out research/outputs/contenders/games.json --research-box-out research/outputs/contenders/boxes.json --skip-espn
       - run: |
-          python -m forecast.championship_contenders --ratings research/outputs/contenders/ratings.json --games research/outputs/contenders/games.json --out research/outputs/contenders/report.json
+          python -m forecast.championship_contenders --ratings research/outputs/contenders/ratings.json --games research/outputs/contenders/games.json --boxes research/outputs/contenders/boxes.json --out research/outputs/contenders/report.json
           python - <<'PY'
           import json
           from pathlib import Path
@@ -34,6 +36,8 @@ jobs:
           assert r["holdout"]["seasons"]==12
           assert r["historicalMatches"]==sum(t["historicalMatch"] for t in r["teams"])
           assert r["automaticPromotion"] is False
+          assert r["efficiency"]["status"]=="ready"
+          assert r["efficiency"]["allHistory"]["captured"]==22
           PY
           git diff --exit-code -- web/public/forecasts
       - uses: actions/upload-artifact@v4

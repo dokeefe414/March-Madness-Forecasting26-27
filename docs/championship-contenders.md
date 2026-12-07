@@ -22,3 +22,7 @@ odds. Current list can change as the season progresses.
 Run `PYTHONPATH=research python -m forecast.championship_contenders --ratings web/public/current/2027.json --games web/public/current/2027-games.json --out web/public/current/championship-contenders.json`.
 Visible on 2027 Pulse and Field Watch. Production and immutable ledger
 unchanged.
+
+## Expanded efficiency screen
+
+2021 contains 66 played games (one no-contest); exact season-specific counts required. Add native box-derived estimated possessions using identical historical/current formula, ridge-adjusted offense and points allowed per 100 possessions, net and schedule proxy ranks. Four boxes and 80% coverage required, no imputation. Descriptive champion envelope and development-only grid retain all development champions; compare additional shortlist reduction and holdout exceptions. Missing teams unassessed. AP not added because no validated stage-dated historical archive. Not KenPom or official NET/SOS.

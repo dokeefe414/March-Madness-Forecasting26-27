@@ -192,7 +192,7 @@ jobs:
         timeout-minutes: 5
         env:
           PYTHONPATH: research
-        run: python -m forecast.championship_contenders --ratings web/public/current/2027.json --games web/public/current/2027-games.json --out web/public/current/championship-contenders.json
+        run: python -m forecast.championship_contenders --ratings web/public/current/2027.json --games web/public/current/2027-games.json --boxes web/public/current/2027-native-box-games.json --out web/public/current/championship-contenders.json
       - name: Publish unofficial projected field and title scenarios
         continue-on-error: true
         timeout-minutes: 3

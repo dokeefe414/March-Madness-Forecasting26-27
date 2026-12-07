@@ -15,6 +15,7 @@ from .history import load_games
 from .io import read_team_names
 from .core import Game
 from .state_space_v2 import BASE,replay
+from .championship_efficiency import adjusted_profiles, historical_pairs, current_pairs, efficiency_screen
 
 VERSION="champion-profile-v1"
 DEVELOP=tuple(range(2003,2013))
@@ -43,7 +44,10 @@ def profile(games):
                "winPct":w[t]/n[t],"margin":margin[t]/n[t]} for t in ordered}
 
 def champion(games):
-    if not games or len(games) not in (64,65,67,63):raise ValueError("Incomplete tournament results")
+    if not games:raise ValueError("Missing tournament results")
+    year=games[0].season
+    expected=66 if year==2021 else 64 if 2003<=year<=2010 else 67
+    if len(games)!=expected or any(g.season!=year for g in games):raise ValueError(f"Incomplete tournament results {year}: {len(games)} of {expected}")
     last=max(g.day_num for g in games);final=[g for g in games if g.day_num==last]
     if len(final)!=1 or last<=132:raise ValueError("Missing unique championship final")
     return final[0].winner
@@ -55,14 +59,18 @@ def reasons(t,rule):
     rank,wp,margin=rule
     return ([f"Power rank {t['rank']} outside top {rank}"] if t["rank"]>rank else [])+([f"Win rate below {100*wp:.1f}%"] if t["winPct"]<wp-1e-12 else [])+([f"Average margin below {margin:g} points"] if margin is not None and t["margin"]<margin-1e-12 else [])
 
-def historical(raw,tournaments,names,elapsed):
+def historical(raw,tournaments,names,elapsed,boxes=None):
     years={}
     for y in (*DEVELOP,*HOLDOUT):
         games=raw.get(y,[])
         if len(games)<3000 or max(g.day_num for g in games)!=132:raise ValueError("Incomplete regular season "+str(y))
         winner=champion(tournaments.get(y,[]))
         start=min(g.day_num for g in games);cut=min(start+elapsed,132)
-        teams=profile([g for g in games if g.day_num<=cut])
+        prefix=[g for g in games if g.day_num<=cut]
+        teams=profile(prefix)
+        if boxes is not None:
+            adjusted=adjusted_profiles(prefix,boxes[y],teams)
+            for t,v in teams.items():v["efficiency"]=adjusted.get(t)
         if winner not in teams or len(teams)<200:raise ValueError("Champion or cohort not eligible at matched stage "+str(y))
         years[y]={"season":y,"championId":winner,"champion":names[winner],"cutoffDay":cut,"teams":teams}
     return years
@@ -93,7 +101,7 @@ def envelope(years):
     return max(t["rank"] for t in c),min(t["winPct"] for t in c),min(t["margin"] for t in c)
 def rule_json(rule):return {"maxRank":rule[0],"minWinPct":rule[1],"minMargin":rule[2]}
 
-def current(ratings,source):
+def current(ratings,source,boxes=None):
     stamp=ratings.get("retrievedAtUtc");day=ratings.get("lastGameDate")
     if ratings.get("season")!=2027 or ratings.get("mode")!="current" or source.get("season")!=2027 or not stamp or source.get("retrievedAtUtc")!=stamp:raise ValueError("Unmatched current source")
     teams=ratings["teams"];names={t["name"]:t for t in teams}
@@ -119,21 +127,26 @@ def current(ratings,source):
         h,a=ids[g["home"]],ids[g["away"]];hs,as_=g["homeScore"],g["awayScore"]
         games.append(Game(2027,(date.fromisoformat(g["date"])-start).days,h if hs>as_ else a,a if hs>as_ else h,max(hs,as_),min(hs,as_),"N",str(g["id"])))
     p=profile(games)
+    if boxes is not None:
+        adjusted=adjusted_profiles(games,current_pairs(ratings,source,boxes,ids),p)
+        for t,v in p.items():v["efficiency"]=adjusted.get(t)
     rows=[{"teamId":eligible[n]["teamId"],"team":n,"conference":eligible[n].get("conference"),**p[i]} for n,i in ids.items() if i in p]
     rows.sort(key=lambda t:(t["rank"],t["team"]))
     return rows,{"firstDiGameDate":start.isoformat(),"asOf":day,"elapsedDays":elapsed,"diTeams":len(eligible),"eligibleTeams":len(rows),
                  "insufficientGames":len(eligible)-len(rows),"diGames":len(games),"excludedGames":len(records)-len(games),"retrievedAtUtc":stamp}
 
-def build(raw,tournaments,names,ratings,source):
-    teams,stage=current(ratings,source);elapsed=stage["elapsedDays"]
+def build(raw,tournaments,names,ratings,source,detail=None,boxes=None):
+    if (detail is None)!=(boxes is None):raise ValueError("Paired efficiency inputs required")
+    teams,stage=current(ratings,source,boxes);elapsed=stage["elapsedDays"]
     if elapsed<MIN_STAGE:raise ValueError("Stage too early for historical screen")
-    years=historical(raw,tournaments,names,elapsed);dev=[years[y] for y in DEVELOP];hold=[years[y] for y in HOLDOUT]
+    pairs,coverage=historical_pairs(detail,raw,(*DEVELOP,*HOLDOUT)) if detail is not None else (None,None)
+    years=historical(raw,tournaments,names,elapsed,pairs);dev=[years[y] for y in DEVELOP];hold=[years[y] for y in HOLDOUT]
     learned=select(dev);all_rule=envelope(dev+hold)
     for t in teams:
         t["historicalMatch"]=passes(t,all_rule);t["developmentMatch"]=passes(t,learned)
         t["failedRules"]=reasons(t,all_rule);t["developmentFailedRules"]=reasons(t,learned)
     full=assess(dev+hold,all_rule);d=assess(dev,learned);h=assess(hold,learned)
-    return {"schemaVersion":1,"modelVersion":VERSION,"season":2027,"generatedAtUtc":datetime.now(timezone.utc).isoformat(),"automaticPromotion":False,
+    return {"schemaVersion":1,"modelVersion":VERSION,"season":2027,"efficiency":efficiency_screen(dev,hold,teams,all_rule,learned,coverage) if pairs is not None else None,"generatedAtUtc":datetime.now(timezone.utc).isoformat(),"automaticPromotion":False,
             "stage":stage,"historicalRule":rule_json(all_rule),"developmentRule":rule_json(learned),
             "allHistory":full,"development":d,"holdout":h,"historicalMatches":sum(t["historicalMatch"] for t in teams),
             "developmentMatches":sum(t["developmentMatch"] for t in teams),"teams":teams,
@@ -141,11 +154,12 @@ def build(raw,tournaments,names,ratings,source):
             "policy":"Historical patterns, not elimination or title probabilities. 2003–2025 excluding 2020 (no tournament); no 2026 supplemental main draw. Compare the same elapsed days since the first recorded D-I regular-season game, not March statistics. Minimum four D-I games. Current source excludes unverified division membership and non-D-I opponents; historical compact source contains historical D-I games. Neutral/masked score-only state-space ranking is a separate consistent screen, not Elo 3.0. All-history envelope is descriptive and fits all sampled champions by construction; development rule learned on 2003–12 and tested on 2013–25, with all exceptions shown. Team qualification, injuries, bracket seeds and eligibility not inferred. Current list can change every day."}
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--ratings",type=Path,required=True);p.add_argument("--games",type=Path,required=True);p.add_argument("--out",type=Path,required=True);p.add_argument("--data-dir",type=Path,default=Path("research/data/raw"));a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--ratings",type=Path,required=True);p.add_argument("--games",type=Path,required=True);p.add_argument("--out",type=Path,required=True);p.add_argument("--boxes",type=Path);p.add_argument("--data-dir",type=Path,default=Path("research/data/raw"));a=p.parse_args()
     download_all(a.data_dir)
     raw,_=read_games((a.data_dir/"MRegularSeasonCompactResults.csv").read_bytes())
     tournament=load_games(a.data_dir/"MNCAATourneyCompactResults.csv")
-    d=build(raw,tournament,read_team_names(a.data_dir),json.loads(a.ratings.read_text()),json.loads(a.games.read_text()))
+    from .elo_v3_box_historical import download_detailed
+    d=build(raw,tournament,read_team_names(a.data_dir),json.loads(a.ratings.read_text()),json.loads(a.games.read_text()),download_detailed() if a.boxes else None,json.loads(a.boxes.read_text()) if a.boxes else None)
     a.out.parent.mkdir(parents=True,exist_ok=True);a.out.write_text(json.dumps(d,indent=2,allow_nan=False)+"\n")
-    print("Championship contenders:",json.dumps({k:d[k] for k in ("stage","historicalRule","developmentRule","historicalMatches","developmentMatches","holdout")}|{"contenders":[{"team":t["team"],"rank":t["rank"],"wins":t["wins"],"losses":t["losses"],"margin":t["margin"],"developmentMatch":t["developmentMatch"]} for t in d["teams"] if t["historicalMatch"]]}))
+    print("Championship contenders:",json.dumps({k:d[k] for k in ("stage","historicalRule","developmentRule","historicalMatches","developmentMatches","holdout","efficiency")}|{"contenders":[{"team":t["team"],"rank":t["rank"],"wins":t["wins"],"losses":t["losses"],"margin":t["margin"],"developmentMatch":t["developmentMatch"]} for t in d["teams"] if t["historicalMatch"]]}))
 if __name__=="__main__":main()
