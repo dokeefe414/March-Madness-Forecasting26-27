@@ -1,0 +1,32 @@
+name: State-space manual promotion review
+on:
+  push:
+    branches: ['feat/state-space-promotion-review-*']
+  pull_request:
+    paths:
+      - 'research/forecast/state_space_review.py'
+      - 'research/tests/test_state_space_review.py'
+      - 'web/components/StateSpaceReview.tsx'
+      - '.github/workflows/state-space-review.yml'
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      PYTHONPATH: research
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest discover -s research/tests -p 'test_state_space_review.py' -v
+      - run: |
+          python -m forecast.state_space_review --out research/outputs/state-space-review/report.json
+          git diff --exit-code -- web/public/forecasts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: state-space-review-evidence
+          path: research/outputs/state-space-review/report.json
+          if-no-files-found: error
