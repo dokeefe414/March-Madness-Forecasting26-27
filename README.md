@@ -1,3 +1,9 @@
+**Team home-court result:** small historical home-target Brier gains (0.000224 known, 0.000112 masked) did not pass the promotion gate. Fixed 75-Elo State-Space 2.0 prospective challenger only; no team-specific promotion.
+
+## December 7 — prospective State-Space 2.0 and team-specific home court
+
+Freeze the pinned venue-aware State-Space challenger on eligible new first picks, including neutral games. Test regularized team-specific home effects against fixed 75 Elo; only a historically passing variant may issue separate shadow picks. No changes to the active predictor or existing archives. [Methodology](docs/team-home-court.md).
+
 **State-Space 2.0 historical result:** 26,050 games, 5/5 seasons improved in both venue regimes, 2,901 neutral-site games; masked Brier 0.19400 → 0.18863. Historical gate passed; live preview remains research only. Pinned report: `web/public/research/state-space-v2.json`.
 
 ## December 7 — venue-aware State-Space 2.0

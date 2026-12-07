@@ -28,8 +28,9 @@ class Skill:
     games:int=0
     innovations:list=field(default_factory=list)
 
-def probability(h,a,venue,c):
+def probability(h,a,venue,c,home_override=None):
     home,_,_,_,unc=c
+    if home_override is not None:home=home_override
     # Logistic-normal moment approximation; uncertainty about skill shrinks
     # confidence without changing the expected winner or neutral symmetry.
     scale=400.*math.sqrt(1+unc*(math.log(10)/400)**2*(h.variance+a.variance)/ (math.pi**2/3))
@@ -47,9 +48,11 @@ class Filter:
             if not math.isfinite(p):raise ValueError("Invalid prior")
             self.states[t]=Skill(1500+self.c[3]*max(-160.,min(160.,p-1500)))
         return self.states[t]
+    def home_advantage(self,t):
+        return self.c[0]
     def predict(self,h,a,venue):
         if h==a or venue not in ("home","away","neutral","unknown"):raise ValueError("Invalid matchup")
-        return probability(self.state(h),self.state(a),venue,self.c)
+        return probability(self.state(h),self.state(a),venue,self.c,self.home_advantage(a if venue=="away" else h))
     def update_day(self,rows):
         home,q,obs,_,_=self.c
         # Frozen-state observations, precision-weighted diagonal approximation
@@ -63,7 +66,7 @@ class Filter:
                 watch=self.adaptive and (sum(v>=.8 for v in last)>=2 or sum(v<=-.8 for v in last)>=2)
                 return s.variance+q*q*(2.5 if watch else 1.)
             vx,vy=var(x),var(y)
-            advantage=home if venue=="home" else -home if venue=="away" else 0.
+            advantage=self.home_advantage(h) if venue=="home" else -self.home_advantage(a) if venue=="away" else 0.
             if self.legacy:
                 # Existing model assumes listed-home advantage on every
                 # observation, including neutral. Historical neutral rows
@@ -118,8 +121,8 @@ def known_venues(rows,captured):
             result[k]=v
     return {k:v for k,v in result.items() if k not in bad}
 
-def live_fit(records,priors,rows,day,captured,c):
-    model=Filter(c,priors);grouped=defaultdict(list);counts=Counter()
+def live_fit(records,priors,rows,day,captured,c,model_factory=Filter):
+    model=model_factory(c,priors);grouped=defaultdict(list);counts=Counter()
     venues=known_venues(rows,captured)
     for g in records:
         if g["date"]>=day:continue

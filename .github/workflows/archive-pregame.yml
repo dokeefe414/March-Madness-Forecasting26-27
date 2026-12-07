@@ -83,7 +83,7 @@ jobs:
       - name: Snapshot future ESPN fixtures only and settle past NCAA finals
         env:
           PYTHONPATH: research
-        run: python -m forecast.snapshot --ratings web/public/current/2027.json --games web/public/current/2027-games.json --online-model web/public/current/2027-online-model.json --state-space web/public/current/2027-state-space.json --opponent-model web/public/current/2027-opponents.json --ensemble-model web/public/current/forward-ensemble.json --elo3-boxes web/public/current/2027-box-games.json --march-boxes web/public/current/2027-native-box-games.json --march-priors web/public/current/march-priors.json --march-optimization web/public/research/march-score-optimization.json --out-dir web/public/forecasts
+        run: python -m forecast.snapshot --ratings web/public/current/2027.json --games web/public/current/2027-games.json --online-model web/public/current/2027-online-model.json --state-space web/public/current/2027-state-space.json --opponent-model web/public/current/2027-opponents.json --ensemble-model web/public/current/forward-ensemble.json --elo3-boxes web/public/current/2027-box-games.json --march-boxes web/public/current/2027-native-box-games.json --march-priors web/public/current/march-priors.json --state-space-v2-report web/public/research/state-space-v2.json --team-home-report web/public/research/team-home-court.json --march-optimization web/public/research/march-score-optimization.json --out-dir web/public/forecasts
       - name: Report latest independently verified source settlement reconciliation
         env:
           PYTHONPATH: research
