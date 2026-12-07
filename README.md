@@ -194,6 +194,8 @@ is deliberately disabled in that historical benchmark. See
 
 # MARCH FORECAST
 
+**December 7 error diagnostics:** verified first-pick confidence, matched model rescues, team probability bias and exact postgame native-box associations in Model Lab. Read-only; no causal or promotion claim. [Methodology](docs/error-diagnostics.md).
+
 **Know the numbers. Question the models. Forecast the madness.**
 
 [![CI](https://github.com/dokeefe414/March-Madness-Forecasting26-27/actions/workflows/ci.yml/badge.svg)](https://github.com/dokeefe414/March-Madness-Forecasting26-27/actions/workflows/ci.yml)

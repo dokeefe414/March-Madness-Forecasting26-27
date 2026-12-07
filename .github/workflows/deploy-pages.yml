@@ -191,6 +191,11 @@ jobs:
         env:
           PYTHONPATH: research
         run: python -m forecast.remaining_season --ratings web/public/current/2027.json --games web/public/current/2027-games.json --power web/public/current/elo-responsive-teams.json --schedule web/public/current/remaining-schedule.json --learned web/public/current/learned-field.json --out web/public/current/remaining-season.json
+      - name: Publish original-pick error diagnostics (read only)
+        continue-on-error: true
+        env:
+          PYTHONPATH: research
+        run: python -m forecast.error_diagnostics --ratings web/public/current/2027.json --games web/public/current/2027-games.json --boxes web/public/current/2027-native-box-games.json --out web/public/current/error-diagnostics.json
       - name: Publish read-only live probability calibration audit
         continue-on-error: true
         timeout-minutes: 3

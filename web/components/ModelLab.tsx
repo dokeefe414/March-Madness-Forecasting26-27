@@ -8,6 +8,7 @@ import HistoricalEvidence from "./HistoricalEvidence";
 import ProbabilisticResearch from "./ProbabilisticResearch";
 import ModelChampionship from "./ModelChampionship";
 import ForecastIntelligence from "./ForecastIntelligence";
+import ErrorDiagnostics from "./ErrorDiagnostics";
 import ApPollComparison from "./ApPollComparison";
 import EloV2Comparison from "./EloV2Comparison";
 import EloV3Evidence from "./EloV3Evidence";
@@ -110,6 +111,7 @@ export default function ModelLab({onOpenGames,onOpenAccuracy}:{onOpenGames?:()=>
    {/* Self-contained research panels fetch their own sources. Do not hide them
        behind the legacy summary's seven unrelated feed requests. */}
    <ForecastIntelligence/>
+   <ErrorDiagnostics/>
    <EloV2Comparison/>
    <EloV3Evidence/>
    <MarchResponsiveEvidence/>

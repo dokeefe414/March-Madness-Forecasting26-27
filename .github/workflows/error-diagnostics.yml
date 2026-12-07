@@ -1,0 +1,46 @@
+name: Original-pick error diagnostics
+on:
+  workflow_dispatch:
+  push:
+    branches: ['feat/forecast-error-diagnostics-*']
+  pull_request:
+    paths:
+      - 'research/forecast/error_diagnostics.py'
+      - 'research/tests/test_error_diagnostics.py'
+      - '.github/workflows/error-diagnostics.yml'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONPATH: research
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s research/tests -p 'test_error_diagnostics.py' -v
+      - run: python -m forecast.live --out research/outputs/error/ratings.json --games-out research/outputs/error/games.json --research-box-out research/outputs/error/boxes.json --skip-espn
+      - run: |
+          python -m forecast.error_diagnostics --ratings research/outputs/error/ratings.json --games research/outputs/error/games.json --boxes research/outputs/error/boxes.json --out research/outputs/error/report.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("research/outputs/error/report.json").read_text())
+          assert r["automaticPromotion"] is False
+          assert 0<r["matchedBoxFinals"]<=r["verifiedFinals"]<=r["firstPicks"]
+          assert r["models"]["Production"]["summary"]["games"]==r["verifiedFinals"]
+          for model in r["models"].values():
+              s=model["summary"]
+              assert s["wrongPicks"]<=s["decisivePicks"]
+              assert model["correctBox"]["games"]+model["wrongBox"]["games"]<=model["boxCoverage"]
+              assert sum(b["decisivePicks"] for b in model["confidence"])==s["decisivePicks"]
+          PY
+          git diff --exit-code -- web/public/forecasts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: original-pick-error-diagnostics
+          path: research/outputs/error/report.json
+          if-no-files-found: error
