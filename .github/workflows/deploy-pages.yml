@@ -95,6 +95,12 @@ jobs:
         env:
           PYTHONPATH: research
         run: python -m forecast.march_identity --ratings web/public/current/2027.json --out web/public/current/march-priors.json
+      - name: Optional matchup context historical research
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          PYTHONPATH: research
+        run: python -m forecast.matchup_context --out web/public/research/matchup-context.json
       - name: Publish modern matched-season historical holdouts (research only)
         continue-on-error: true
         timeout-minutes: 6

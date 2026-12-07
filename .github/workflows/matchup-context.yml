@@ -1,0 +1,32 @@
+name: Matchup context historical research
+on:
+  workflow_dispatch:
+  push:
+    branches: ['feat/matchup-context-*']
+  pull_request:
+    paths:
+      - 'research/forecast/matchup_context.py'
+      - 'research/tests/test_matchup_context.py'
+      - '.github/workflows/matchup-context.yml'
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYTHONPATH: research
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s research/tests -p 'test_matchup_context.py' -v
+      - run: |
+          python -m forecast.matchup_context --out research/outputs/matchup-context.json
+          git diff --exit-code -- web/public/forecasts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: matchup-context-evidence
+          path: research/outputs/matchup-context.json
+          if-no-files-found: error

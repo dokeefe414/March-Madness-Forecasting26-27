@@ -1,0 +1,43 @@
+# Matchup context and conditional ensemble (December 7, 2026)
+
+This is a separate historical research experiment, not a live predictor. The
+control is pinned venue-aware State-Space 2.0 (75,18,225,.55,0). Exact compact
+and detailed score joins use existing independently pinned source blobs.
+Both known and fully masked training venue regimes are examined. Historical
+possession counts are estimates. Development coefficients fit on 2017–18;
+conditional blend weights select on 2019; 2021–25 are evaluated separately
+with no holdout fitting. 2020 is a shortened prior season only. The historical
+years have already been examined elsewhere, so this is not blind confirmation.
+
+## Five coordinated components
+
+- Matchup: shrunken, prior-date opponent-adjusted attack and allowed profiles
+  for efficiency, effective field goal percentage, three-point attempt rate,
+  offensive rebound share, turnovers per estimated possession, and pace.
+  Additive and multiplicative matchup gaps enter a ridge logistic correction
+  to the State-Space logit. This is a proxy for style, not player tracking,
+  shot quality or direct perimeter defense.
+- Dynamic strength: exponentially decaying signed score-margin innovations
+  and persistence direction supplement latent skill. Every observation is
+  calculated against the pre-date state; same-day observations are averaged.
+- Schedule: capped days of rest, back-to-back indicator and consecutive
+  listed-away dates. Missing prior dates use a neutral default. Unknown
+  training venue cannot create road streaks. No travel distance, altitude or
+  actual arena is inferred from school addresses.
+- Ensemble: independent matchup/momentum/schedule/full ablations; one convex
+  blend between control and full model selected on 2019 in four predeclared
+  venue/favorite groups, with sparse groups falling back to control.
+- Confidence: held-out favorite reliability, upset frequency, disagreement
+  and low-evidence cohorts. Descriptive; no live upset labels or guarantees.
+
+Each group uses the same games. At least 90% paired detailed coverage is
+required per evaluated season. Date-block bootstrap is descriptive and
+does not remove all team dependence. The ensemble must improve Brier by
+at least .001, have a positive lower interval, non-worse log loss, ECE
+within .005, and improve at least four of five seasons in both venue regimes.
+A failed gate is a valid result. Even passing is not live promotion.
+
+Run `PYTHONPATH=research python -m forecast.matchup_context --out web/public/research/matchup-context.json`.
+The dedicated workflow runs unit tests and generates the evidence artifact.
+Pages has an optional research-only build step; missing reports are explicitly
+withheld in Model Lab. Existing archived picks and active model are untouched.

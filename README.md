@@ -1,3 +1,7 @@
+## December 7 — matchup context and conditional ensemble research
+
+Separate date-frozen historical benchmark of matchup style, persistent innovation, rest/road-designation proxies, context-selected convex model blending and favorite reliability. Fixed development and holdout seasons, no production switch or actual travel-distance inference. Model Lab withholds unavailable evidence. [Methodology](docs/matchup-context.md).
+
 **State-Space 2.0 historical result:** 26,050 games, 5/5 seasons improved in both venue regimes, 2,901 neutral-site games; masked Brier 0.19400 → 0.18863. Historical gate passed; live preview remains research only. Pinned report: `web/public/research/state-space-v2.json`.
 
 ## December 7 — venue-aware State-Space 2.0
