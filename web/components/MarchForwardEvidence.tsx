@@ -1,5 +1,6 @@
 "use client";
 import {useEffect,useState} from "react";
+import StateSpaceV2Evidence from "./StateSpaceV2Evidence";
 import StateSpaceReview from "./StateSpaceReview";
 import CalibrationEvidence from "./CalibrationEvidence";
 const base=process.env.NEXT_PUBLIC_BASE_PATH||"";
@@ -54,5 +55,6 @@ export default function MarchForwardEvidence(){
  </div></>}
  <CalibrationEvidence/>
  <StateSpaceReview/>
+ <StateSpaceV2Evidence/>
  </section>
 }
