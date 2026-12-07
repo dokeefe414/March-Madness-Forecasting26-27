@@ -1,0 +1,32 @@
+name: Venue-aware State-Space 2.0 historical validation
+on:
+  push:
+    branches: ['feat/venue-state-space-v2-*']
+  pull_request:
+    paths:
+      - 'research/forecast/state_space_v2*.py'
+      - 'research/tests/test_state_space_v2.py'
+      - 'web/components/StateSpaceV2Evidence.tsx'
+      - '.github/workflows/state-space-v2.yml'
+permissions:
+  contents: read
+jobs:
+  historical:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONPATH: research
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest discover -s research/tests -p 'test_state_space_v2.py' -v
+      - run: |
+          python -m forecast.state_space_v2_backtest --out research/outputs/state-space-v2/report.json
+          git diff --exit-code -- web/public/forecasts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: venue-state-space-v2-evidence
+          path: research/outputs/state-space-v2/report.json
+          if-no-files-found: error
