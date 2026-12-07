@@ -19,6 +19,7 @@ import MarchForwardEvidence from "./MarchForwardEvidence";
 import MarchHoldoutEvidence from "./MarchHoldoutEvidence";
 import MarchOptimizationEvidence from "./MarchOptimizationEvidence";
 import MatchupContextEvidence from "./MatchupContextEvidence";
+import PreseasonPriorsEvidence from "./PreseasonPriorsEvidence";
 import ShootingDistributionEvidence from "./ShootingDistributionEvidence";
 
 const base=process.env.NEXT_PUBLIC_BASE_PATH||"";
@@ -122,6 +123,7 @@ export default function ModelLab({onOpenGames,onOpenAccuracy}:{onOpenGames?:()=>
    <MarchHoldoutEvidence/>
    <MarchOptimizationEvidence/>
    <MatchupContextEvidence/>
+   <PreseasonPriorsEvidence/>
    <ShootingDistributionEvidence/>
    <ApPollComparison/>
    {!loaded?<p className="premium-empty" role="status">Reading source-linked experiment and archive reports…</p>:<>

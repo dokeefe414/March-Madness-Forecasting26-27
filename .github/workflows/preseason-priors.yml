@@ -1,0 +1,33 @@
+name: Preseason team strength historical research
+on:
+  workflow_dispatch:
+  push:
+    branches: ['feat/preseason-priors-*']
+  pull_request:
+    paths:
+      - 'research/forecast/preseason_priors.py'
+      - 'research/forecast/matchup_context.py'
+      - 'research/tests/test_preseason_priors.py'
+      - '.github/workflows/preseason-priors.yml'
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      PYTHONPATH: research
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s research/tests -p 'test_preseason_priors.py' -v
+      - run: |
+          python -m forecast.preseason_priors --out research/outputs/preseason-priors.json
+          git diff --exit-code -- web/public/forecasts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preseason-prior-evidence
+          path: research/outputs/preseason-priors.json
+          if-no-files-found: error

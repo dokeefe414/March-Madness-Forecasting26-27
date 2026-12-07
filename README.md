@@ -1,3 +1,7 @@
+## December 7 — preseason team strength research
+
+24 prior-initialization settings, one/three-season carryover, historical stability and uncertainty, early and established team cohorts against exact frozen matchup control. Research only; no unverified roster/transfer data or active forecast changes. [Methodology](docs/preseason-priors.md).
+
 ## December 7 — possession simulation research
 
 Synthetic basketball possession process, 384 draws per game, matched raw/recentered score distributions and context-blend ablations. No observed play-by-play or production promotion. [Methodology](docs/possession-simulator.md).
