@@ -1,3 +1,7 @@
+## December 7 — shooting distribution research
+
+Prior-date 2P/3P/FT rates, opponent allowed profiles and adaptive score residual variances; matched score and win ablations, proper CRPS and interval coverage. Historical research only, no active model changes. [Methodology](docs/shooting-distribution.md).
+
 ## December 7 — validated matchup context and prospective shadow
 
 26,050 matched historical games: known-venue Brier .190008 → .185600, masked .188632 → .184980; both ensemble gates passed. Pinned masked-regime coefficients enter optional new first-pick receipts alongside their matched State-Space control. An additional matched-control incremental gate guards manual promotion; CI reproduces the pinned fit and exercises the real-source shadow. No production switch or retroactive forecasts. [Methodology](docs/matchup-context.md).

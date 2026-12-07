@@ -95,6 +95,12 @@ jobs:
         env:
           PYTHONPATH: research
         run: python -m forecast.march_identity --ratings web/public/current/2027.json --out web/public/current/march-priors.json
+      - name: Optional shooting distribution historical research
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          PYTHONPATH: research
+        run: python -m forecast.shooting_distribution --out web/public/research/shooting-distribution.json
       - name: Optional matchup context historical research
         continue-on-error: true
         timeout-minutes: 12
