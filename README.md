@@ -1,3 +1,7 @@
+## December 7 — empirical championship tiers
+
+Four stage-matched strength tiers chosen using historical champions and Final Four teams, development-only weight/cutoff selection, later-season evaluation and rank-only ablation. Missing data unassessed; historical frequencies are not title odds. [Methodology](docs/championship-contenders.md).
+
 ## December 7 — championship stock watch
 
 Track entry/exit, rank risers/fallers and metric versus threshold changes. Reconstructed prior-day/week comparisons and first successfully published source-date captures are separately labeled. [Methodology](docs/championship-contenders.md).
