@@ -1,3 +1,7 @@
+## December 8 — championship probability research
+
+All-assessed-team categorical title model with a development-selected rank control and rating/efficiency challenger, held-out proper scores and reliability bins, parameter-selection sensitivity and separate conditional bracket context. No automatic promotion or production changes. [Methodology](docs/championship-contenders.md).
+
 ## December 8 — championship confidence leaderboard
 
 Unified evidence-gated index across team strength, results, efficiency, historical profile, champion DNA and recent form; separate exploratory challenger and matching-source path/vulnerability context. No individual title odds or production updates. [Methodology](docs/championship-contenders.md).

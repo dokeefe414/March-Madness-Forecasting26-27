@@ -1,0 +1,51 @@
+name: Championship probability calibration research
+on:
+  workflow_dispatch:
+  push:
+    branches: ['feat/championship-probability-*']
+  pull_request:
+    paths:
+      - 'research/forecast/championship_probability.py'
+      - 'research/tests/test_championship_probability.py'
+      - '.github/workflows/championship-probability.yml'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    env:
+      PYTHONPATH: research
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s research/tests -p 'test_championship_probability.py' -v
+      - run: |
+          python -m forecast.live --out research/outputs/title-probability/ratings.json --games-out research/outputs/title-probability/games.json --research-box-out research/outputs/title-probability/boxes.json --skip-espn
+          python -m forecast.championship_contenders --ratings research/outputs/title-probability/ratings.json --games research/outputs/title-probability/games.json --boxes research/outputs/title-probability/boxes.json --out research/outputs/title-probability/profile.json
+          python -m forecast.championship_probability --profile research/outputs/title-probability/profile.json --out research/outputs/title-probability/report.json
+      - run: |
+          python - <<'PY'
+          import json,math
+          from pathlib import Path
+          d=json.loads(Path("research/outputs/title-probability/report.json").read_text())
+          assert d["automaticPromotion"] is False and len(d["holdoutSeasons"])==12
+          assert d["cohortTeams"]==len(d["teams"])>=300
+          for k in ("probability","rankControlProbability","challengerProbability"):
+              assert math.isclose(sum(t[k] for t in d["teams"]),1,abs_tol=1e-10)
+              assert all(0<t[k]<1 for t in d["teams"])
+          for k in ("holdoutUniform","holdoutControl","holdoutChallenger"):
+              e=d["model"][k]
+              assert sum(b["observedTitles"] for b in e["reliability"])==12
+              assert math.isclose(sum(b["expectedTitles"] for b in e["reliability"]),12,abs_tol=1e-8)
+          if not d["model"]["historicalGate"]:assert d["model"]["effective"]==d["model"]["selectedControl"]
+          assert all(t["parameterP10"]<=t["parameterP90"] for t in d["teams"])
+          PY
+          git diff --exit-code -- web/public/forecasts research/contender-captures
+      - uses: actions/upload-artifact@v4
+        with:
+          name: championship-probability-evidence
+          path: research/outputs/title-probability/report.json
+          if-no-files-found: error
