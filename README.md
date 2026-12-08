@@ -1,3 +1,7 @@
+## December 8 — championship matchup vulnerability
+
+Neutral opponent strength and additive box control versus style interaction ablation, independent historical screen, current illustrative-field threat list and explainable matchup terms. Zero interaction weight if historical gate fails; no production or path probability changes. [Methodology](docs/championship-contenders.md).
+
 ## December 8 — championship path difficulty
 
 Exact projected-bracket advancement, round-by-round opponent mixtures and 160 same-field same-seed alternative draws. Separate conditional route difficulty from team strength and selection; no official odds or production changes. [Methodology](docs/championship-contenders.md).
