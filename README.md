@@ -1,3 +1,7 @@
+## December 7 — Championship DNA
+
+Same-stage historical champion analogs, per-metric differences, development-only similarity evaluation and rank-only ablation. All-history analogs are descriptive, not title probabilities. [Methodology](docs/championship-contenders.md).
+
 ## December 7 — empirical championship tiers
 
 Four stage-matched strength tiers chosen using historical champions and Final Four teams, development-only weight/cutoff selection, later-season evaluation and rank-only ablation. Missing data unassessed; historical frequencies are not title odds. [Methodology](docs/championship-contenders.md).

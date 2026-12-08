@@ -221,6 +221,12 @@ jobs:
         env:
           PYTHONPATH: research
         run: python -m forecast.championship_tiers --profile web/public/current/championship-contenders.json --out web/public/current/championship-tiers.json
+      - name: Optional historical championship DNA
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          PYTHONPATH: research
+        run: python -m forecast.championship_dna --profile web/public/current/championship-contenders.json --out web/public/current/championship-dna.json
       - name: Publish unofficial projected field and title scenarios
         continue-on-error: true
         timeout-minutes: 3
