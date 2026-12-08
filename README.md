@@ -1,3 +1,7 @@
+## December 7 — championship stock watch
+
+Track entry/exit, rank risers/fallers and metric versus threshold changes. Reconstructed prior-day/week comparisons and first successfully published source-date captures are separately labeled. [Methodology](docs/championship-contenders.md).
+
 ## December 7 — team championship checklist and weekly trajectory
 
 Every assessed team can inspect each historical rule, measured value, threshold, missing evidence and distance outside it. Retrospective weekly stage-matched trajectories show changes in team metrics and moving historical thresholds. No championship probability or immutable past-publication claim. [Methodology](docs/championship-contenders.md).

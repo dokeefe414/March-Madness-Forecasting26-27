@@ -2,6 +2,7 @@
 import {useEffect,useState} from "react";
 import ChampionshipMilestones from "./ChampionshipMilestones";
 import ChampionshipChecklist,{type Timeline} from "./ChampionshipChecklist";
+import ChampionshipMovement from "./ChampionshipMovement";
 const base=process.env.NEXT_PUBLIC_BASE_PATH||"";
 type Rule={maxRank:number;minWinPct:number;minMargin:number|null};
 type Eff={adjOffense:number;adjDefense:number;adjNet:number;scheduleNet:number;adjOffenseRank:number;adjDefenseRank:number;adjNetRank:number;scheduleNetRank:number;boxGames:number};
@@ -27,6 +28,7 @@ export default function ChampionshipContenders(){
  <label>Search team <input value={q} onChange={e=>setQ(e.target.value)} placeholder="Team name"/></label> <label><input type="checkbox" checked={all} onChange={e=>setAll(e.target.checked)}/> Show nonmatching teams</label>
  <div className="ev2-table-scroll"><table className="ev2-table"><thead><tr><th>TEAM</th><th>PROFILE RANK</th><th>D-I RECORD</th><th>WIN %</th><th>AVG MARGIN</th>{adv&&<><th>ADJ OFF / DEF</th><th>NET / SOS RANK</th></>}<th>HISTORICAL FIT</th></tr></thead><tbody>{teams.map(t=>{const match=matchFor(t);return <tr key={t.teamId}><td><button type="button" className="button-secondary" onClick={()=>setSelectedId(t.teamId)} aria-label={"Inspect championship checklist for "+t.team}>{t.team}</button><br/><small>{t.conference??"—"}</small></td><td>#{t.rank}</td><td>{t.wins}–{t.losses}</td><td>{pct(t.winPct)}</td><td>{t.margin.toFixed(1)}</td>{adv&&<><td>{t.efficiency?`${t.efficiency.adjOffense.toFixed(1)} (#${t.efficiency.adjOffenseRank}) / ${t.efficiency.adjDefense.toFixed(1)} (#${t.efficiency.adjDefenseRank})`:"—"}</td><td>{t.efficiency?`#${t.efficiency.adjNetRank} / #${t.efficiency.scheduleNetRank}`:"—"}</td></>}<td>{match?"Matches":match==null?"Unassessed":(hist?t.failedRules:t.developmentFailedRules).join("; ")||"Outside efficiency thresholds"}</td></tr>})}</tbody></table></div>
  {!teams.length&&<p>No teams match this search and filter.</p>}
+ <ChampionshipMovement stamp={d.stage.retrievedAtUtc} mode={adv?(hist?"advancedHistorical":"advancedDevelopment"):(hist?"historical":"development")} onSelect={setSelectedId}/>
  <ChampionshipChecklist teams={d.teams} selectedId={selectedId} onSelect={setSelectedId} mode={adv?(hist?"advancedHistorical":"advancedDevelopment"):(hist?"historical":"development")} timeline={d.timeline} stamp={d.stage.retrievedAtUtc}/>
  <p>Independent holdout: {d.holdout.championsCaptured}/{d.holdout.seasons} champions captured. {d.holdout.exceptions.length?"Missed: "+d.holdout.exceptions.map(y=>y.season+" "+y.champion).join(", "):"No missed champions in this holdout sample."}</p>
  <button type="button" className="button-secondary" onClick={()=>setShowYears(v=>!v)} aria-expanded={showYears}>{showYears?"Hide":"Show"} historical champion evidence</button>

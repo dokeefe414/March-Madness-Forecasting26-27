@@ -16,7 +16,7 @@ from .io import read_team_names
 from .core import Game
 from .state_space_v2 import BASE,replay
 from .championship_efficiency import adjusted_profiles, historical_pairs, current_pairs, efficiency_screen
-from .championship_checklist import add_checklists, reconstruct_timeline
+from .championship_checklist import add_checklists, reconstruct_timeline, compact, prefix_inputs
 
 VERSION="champion-profile-v1"
 DEVELOP=tuple(range(2003,2013))
@@ -144,6 +144,14 @@ def build(raw,tournaments,names,ratings,source,detail=None,boxes=None):
     years=historical(raw,tournaments,names,elapsed,pairs)
     report=evaluate_stage(teams,stage,years,coverage,pairs is not None)
     report["timeline"]=reconstruct_timeline(raw,tournaments,names,ratings,source,boxes,pairs,coverage,report,current,historical,evaluate_stage,MIN_STAGE)
+    report["dailyComparison"]=None
+    days=sorted({g["date"] for g in source["games"] if g["date"]<stage["asOf"]})
+    if days:
+        earlier,early_stage=current(*prefix_inputs(ratings,source,boxes,days[-1]))
+        if early_stage["elapsedDays"]>=MIN_STAGE:
+            try:ys=historical(raw,tournaments,names,early_stage["elapsedDays"],pairs)
+            except ValueError:ys=None
+            if ys is not None:report["dailyComparison"]=compact(evaluate_stage(earlier,early_stage,ys,coverage,pairs is not None))
     return report
 
 def evaluate_stage(teams,stage,years,coverage,advanced):
