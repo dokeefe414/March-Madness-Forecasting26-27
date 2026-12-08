@@ -7,6 +7,7 @@ import ChampionshipTiers from "./ChampionshipTiers";
 import ChampionshipDNA from "./ChampionshipDNA";
 import ChampionshipPath from "./ChampionshipPath";
 import ChampionshipVulnerability from "./ChampionshipVulnerability";
+import ChampionshipConfidence from "./ChampionshipConfidence";
 const base=process.env.NEXT_PUBLIC_BASE_PATH||"";
 type Rule={maxRank:number;minWinPct:number;minMargin:number|null};
 type Eff={adjOffense:number;adjDefense:number;adjNet:number;scheduleNet:number;adjOffenseRank:number;adjDefenseRank:number;adjNetRank:number;scheduleNetRank:number;boxGames:number};
@@ -37,6 +38,7 @@ export default function ChampionshipContenders(){
  <ChampionshipDNA stamp={d.stage.retrievedAtUtc} selectedId={selectedId} onSelect={setSelectedId}/>
  <ChampionshipPath stamp={d.stage.retrievedAtUtc} selectedId={selectedId} onSelect={setSelectedId}/>
  <ChampionshipVulnerability stamp={d.stage.retrievedAtUtc} selectedId={selectedId} onSelect={setSelectedId}/>
+ <ChampionshipConfidence stamp={d.stage.retrievedAtUtc} selectedId={selectedId} onSelect={setSelectedId}/>
  <ChampionshipChecklist teams={d.teams} selectedId={selectedId} onSelect={setSelectedId} mode={adv?(hist?"advancedHistorical":"advancedDevelopment"):(hist?"historical":"development")} timeline={d.timeline} stamp={d.stage.retrievedAtUtc}/>
  <p>Independent holdout: {d.holdout.championsCaptured}/{d.holdout.seasons} champions captured. {d.holdout.exceptions.length?"Missed: "+d.holdout.exceptions.map(y=>y.season+" "+y.champion).join(", "):"No missed champions in this holdout sample."}</p>
  <button type="button" className="button-secondary" onClick={()=>setShowYears(v=>!v)} aria-expanded={showYears}>{showYears?"Hide":"Show"} historical champion evidence</button>
