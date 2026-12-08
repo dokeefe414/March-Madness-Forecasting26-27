@@ -1,0 +1,35 @@
+name: Championship scoring milestone evidence
+on:
+  workflow_dispatch:
+  push:
+    branches: ['feat/championship-contender-history-*']
+  pull_request:
+    paths:
+      - 'research/forecast/championship_milestones.py'
+      - 'research/tests/test_championship_milestones.py'
+      - '.github/workflows/championship-milestones.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONPATH: research
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r research/requirements-championship.txt
+      - run: python -m unittest discover -s research/tests -p 'test_championship_milestones.py' -v
+      - run: python -m forecast.live --out research/outputs/milestones/ratings.json --games-out research/outputs/milestones/games.json --skip-espn
+      - run: python -m forecast.championship_contenders --ratings research/outputs/milestones/ratings.json --games research/outputs/milestones/games.json --out research/outputs/milestones/profile.json
+      - run: |
+          python -m forecast.championship_milestones --ratings research/outputs/milestones/ratings.json --profile research/outputs/milestones/profile.json --ap web/public/research/ap-poll-history.json --out research/outputs/milestones/report.json
+          git diff --exit-code -- web/public/forecasts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: championship-milestone-evidence
+          path: research/outputs/milestones/report.json
+          if-no-files-found: error

@@ -1,3 +1,19 @@
+## December 7 — team championship checklist and weekly trajectory
+
+Every assessed team can inspect each historical rule, measured value, threshold, missing evidence and distance outside it. Retrospective weekly stage-matched trajectories show changes in team metrics and moving historical thresholds. No championship probability or immutable past-publication claim. [Methodology](docs/championship-contenders.md).
+
+## December 7 — championship milestone and AP evidence
+
+Explicit covered-champion efficiency denominator, top-20 offense/defense trend, pinned play-by-play 40-before-30 audit, latest archived AP rank alongside contenders. No hard elimination, AP-history or causal claims. [Methodology](docs/championship-contenders.md).
+
+## December 7 — expanded title profile
+
+Opponent-adjusted offense/defense, net and schedule strength ranks added as optional championship filters; corrected the 2021 no-contest coverage check. Historical and current native box possessions use the same formula. No AP-history claims or elimination.
+
+## December 7 — historical championship contenders
+
+Stage-matched past champion profiles, current D-I-only shortlist, independently tested rule and missed champions, searchable on 2027 Pulse and Field Watch. No actual elimination or title probability claims. [Methodology](docs/championship-contenders.md).
+
 ## December 7 — opponent-linked residual calibration
 
 The possession simulation selected zero ensemble weight. New research tests regularized, recency-weighted team bias on a prior-date opponent graph versus simple independent residual corrections and the frozen matchup ensemble. No active model or archive changes. [Methodology](docs/residual-graph.md).
