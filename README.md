@@ -1,3 +1,7 @@
+## December 8 — championship path difficulty
+
+Exact projected-bracket advancement, round-by-round opponent mixtures and 160 same-field same-seed alternative draws. Separate conditional route difficulty from team strength and selection; no official odds or production changes. [Methodology](docs/championship-contenders.md).
+
 ## December 7 — Championship DNA
 
 Same-stage historical champion analogs, per-metric differences, development-only similarity evaluation and rank-only ablation. All-history analogs are descriptive, not title probabilities. [Methodology](docs/championship-contenders.md).

@@ -233,6 +233,12 @@ jobs:
         env:
           PYTHONPATH: research
         run: python -m forecast.field_scenarios --ratings web/public/current/2027.json --games web/public/current/2027-games.json --power web/public/current/elo-responsive-teams.json --out web/public/current/field-scenarios.json
+      - name: Optional championship path difficulty
+        continue-on-error: true
+        timeout-minutes: 4
+        env:
+          PYTHONPATH: research
+        run: python -m forecast.championship_path --field web/public/current/field-scenarios.json --profile web/public/current/championship-contenders.json --out web/public/current/championship-path.json
       - name: Publish exact-horizon learned field challenger
         continue-on-error: true
         timeout-minutes: 4
