@@ -35,3 +35,5 @@ Run `python -m pip install -r research/requirements-player.txt`, then
 `PYTHONPATH=research python -m forecast.player_intelligence --ratings web/public/current/2027.json --out web/public/research/player-intelligence.json`.
 CI tests source coverage, chronological invariance and independent matching.
 Optional Pages research does not alter production or the archive.
+
+Active-season provider release is replaced as games arrive. Resolve the uniquely named current asset and require its publisher SHA-256, byte count, and expected URL; verify downloaded bytes and report asset ID/update time. Prior seasons stay fixed. A replacement during retrieval fails closed, not silently accepted.

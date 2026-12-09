@@ -37,13 +37,25 @@ def number(x):
 def fetch(year,folder):
     import pyarrow.parquet as pq
     sha,asset=ASSETS[year];name=f"player_box_{year}.parquet";p=folder/name
+    if year==2027:
+        # The active season release is replaced daily. Require publisher digest
+        # and size for the exact resolved asset, then verify downloaded bytes.
+        api="https://api.github.com/repos/sportsdataverse/sportsdataverse-data/releases/tags/espn_mens_college_basketball_player_boxscores"
+        with urlopen(Request(api,headers={"User-Agent":"MarchForecastPlayerResearch/1.0","Accept":"application/vnd.github+json"}),timeout=30) as resp:meta=json.load(resp)
+        candidates=[a for a in meta["assets"] if a["name"]==name]
+        if len(candidates)!=1:raise ValueError("Ambiguous current player release")
+        a=candidates[0];digest=a.get("digest") or ""
+        if a["browser_download_url"]!=BASE+name or not digest.startswith("sha256:") or len(digest)!=71 or not 0<a["size"]<=MAX_BYTES:raise ValueError("Unverifiable current player asset")
+        sha=digest[7:];asset=a["id"]
+    else:a=None
     if not p.exists() or hashlib.sha256(p.read_bytes()).hexdigest()!=sha:
         with urlopen(Request(BASE+name,headers={"User-Agent":"MarchForecastPlayerResearch/1.0"}),timeout=90) as resp:raw=resp.read(MAX_BYTES+1)
         if len(raw)>MAX_BYTES or hashlib.sha256(raw).hexdigest()!=sha:raise ValueError("Pinned player asset digest mismatch: "+str(year))
         folder.mkdir(parents=True,exist_ok=True);p.write_bytes(raw)
+    if a is not None and p.stat().st_size!=a["size"]:raise ValueError("Current player asset size mismatch")
     table=pq.ParquetFile(p)
     if not set(FIELDS)<=set(table.schema_arrow.names):raise ValueError("Missing required player source columns")
-    return table.read(columns=list(FIELDS)).to_pylist(),{"url":BASE+name,"assetId":asset,"sha256":sha,"bytes":p.stat().st_size}
+    return table.read(columns=list(FIELDS)).to_pylist(),{"url":BASE+name,"assetId":asset,"sha256":sha,"bytes":p.stat().st_size,"mutableCurrentRelease":year==2027,"providerUpdatedAt":a.get("updated_at") if a else None}
 
 def side(rows):
     players={};seen=set();scores=set();opps=set();team_ids=set()
@@ -198,7 +210,7 @@ def build(source,ratings,verified,now):
             "currentSourceThrough":audits["2027"]["lastGameDate"],"ratingRetrievedAtUtc":ratings["retrievedAtUtc"],
             "historicalFeatureGames":sum(all(g["features"].values()) for g in historical),"currentFeatureGames":sum(all(g["features"].values()) for g in current),
             "verifiedFirstPicks":len(verified),"matchedVerifiedWithFeatures":len(matched),"matchRejections":rejected,"descriptiveSegments":describe(matched),
-            "teams":teams,"policy":"Pinned SportsDataverse ESPN-derived box assets; current asset is a fixed snapshot and may be stale. No roster announcements or actual pregame lineups. Returning/incoming shares use only earlier observed minutes and previous-season same-athlete ID; incoming means observed on a different single team last season, not independently verified transfer. Unknown and ambiguous remain separate. Prior-team minutes represented is a retrospective observed-rotation proxy, not preseason roster retention. Historical same-day batches frozen; final-score and team-ID matches independently settled first picks only for diagnostic segments, which are retrospective and not evidence of original feature availability, predictive improvement or causal impact. No model fit, production change or injury inference."}
+            "teams":teams,"policy":"Pinned SportsDataverse ESPN-derived box assets; current release is mutable; each run records and verifies the provider digest, size and asset ID. Source may lag game results. No roster announcements or actual pregame lineups. Returning/incoming shares use only earlier observed minutes and previous-season same-athlete ID; incoming means observed on a different single team last season, not independently verified transfer. Unknown and ambiguous remain separate. Prior-team minutes represented is a retrospective observed-rotation proxy, not preseason roster retention. Historical same-day batches frozen; final-score and team-ID matches independently settled first picks only for diagnostic segments, which are retrospective and not evidence of original feature availability, predictive improvement or causal impact. No model fit, production change or injury inference."}
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
