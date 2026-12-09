@@ -11523,6 +11523,19 @@
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
+      "away": "UMass Lowell",
+      "awayEspnTeamId": "2349",
+      "awayScore": 63,
+      "date": "2026-12-09",
+      "eventId": "401923326",
+      "firstObservedAtUtc": "2026-12-09T22:17:00.236983Z",
+      "home": "Sacred Heart",
+      "homeEspnTeamId": "2529",
+      "homeScore": 62,
+      "scheduledStartUtc": "2026-12-09T16:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
       "away": "Western Mich.",
       "awayEspnTeamId": "2711",
       "awayScore": 80,
@@ -13236,6 +13249,19 @@
       "homeEspnTeamId": "2692",
       "homeScore": 89,
       "scheduledStartUtc": "2026-11-25T00:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
+      "away": "Washington St.",
+      "awayEspnTeamId": "265",
+      "awayScore": 75,
+      "date": "2026-12-09",
+      "eventId": "401925951",
+      "firstObservedAtUtc": "2026-12-09T22:17:00.236983Z",
+      "home": "Weber St.",
+      "homeEspnTeamId": "2692",
+      "homeScore": 76,
+      "scheduledStartUtc": "2026-12-09T19:00:00Z",
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
