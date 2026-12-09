@@ -292,6 +292,12 @@ jobs:
         env:
           PYTHONPATH: research
         run: python -m forecast.calibration_audit --ledger web/public/forecasts --out web/public/current/calibration-audit.json
+      - name: Optional regime calibration replay
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          PYTHONPATH: research
+        run: python -m forecast.regime_calibration --out web/public/current/regime-calibration.json
       - name: Publish venue-aware state-space current research preview
         continue-on-error: true
         timeout-minutes: 2
