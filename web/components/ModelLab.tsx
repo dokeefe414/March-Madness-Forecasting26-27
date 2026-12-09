@@ -24,6 +24,7 @@ import AdaptiveSelectionEvidence from "./AdaptiveSelectionEvidence";
 import NonlinearMLEvidence from "./NonlinearMLEvidence";
 import MLFeatureEvidence from "./MLFeatureEvidence";
 import ExpandedContextEvidence from "./ExpandedContextEvidence";
+import ExpandedFeatureEvidence from "./ExpandedFeatureEvidence";
 import PlayerIntelligenceEvidence from "./PlayerIntelligenceEvidence";
 import PlayerAdjustedEvidence from "./PlayerAdjustedEvidence";
 import TeamRegimeEvidence from "./TeamRegimeEvidence";
@@ -136,6 +137,7 @@ export default function ModelLab({onOpenGames,onOpenAccuracy}:{onOpenGames?:()=>
    <NonlinearMLEvidence/>
    <MLFeatureEvidence/>
    <ExpandedContextEvidence/>
+   <ExpandedFeatureEvidence/>
    <PlayerIntelligenceEvidence/>
    <PlayerAdjustedEvidence/>
    <TeamRegimeEvidence/>

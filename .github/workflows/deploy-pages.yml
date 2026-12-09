@@ -340,6 +340,12 @@ jobs:
         env:
           PYTHONPATH: research
         run: python -m forecast.player_adjusted --out web/public/research/player-adjusted.json
+      - name: Optional expanded pregame data research
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          PYTHONPATH: research
+        run: python -m forecast.expanded_features --out web/public/research/expanded-features.json
       - name: Publish read-only live probability calibration audit
         continue-on-error: true
         timeout-minutes: 3
