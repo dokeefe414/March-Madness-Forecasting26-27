@@ -1,3 +1,7 @@
+## December 8 — preseason priors research reconciliation
+
+Preserve all current championship and forecast functionality; add historical preseason strength/uncertainty evidence to Model Lab. 24 prior settings tested against exact frozen matchup control; no active forecast changes. [Methodology](docs/preseason-priors.md).
+
 ## December 8 — championship probability research
 
 All-assessed-team categorical title model with a development-selected rank control and rating/efficiency challenger, held-out proper scores and reliability bins, parameter-selection sensitivity and separate conditional bracket context. No automatic promotion or production changes. [Methodology](docs/championship-contenders.md).
