@@ -1,3 +1,7 @@
+## December 8 — championship confidence leaderboard
+
+Unified evidence-gated index across team strength, results, efficiency, historical profile, champion DNA and recent form; separate exploratory challenger and matching-source path/vulnerability context. No individual title odds or production updates. [Methodology](docs/championship-contenders.md).
+
 ## December 8 — championship matchup vulnerability
 
 Neutral opponent strength and additive box control versus style interaction ablation, independent historical screen, current illustrative-field threat list and explainable matchup terms. Zero interaction weight if historical gate fails; no production or path probability changes. [Methodology](docs/championship-contenders.md).

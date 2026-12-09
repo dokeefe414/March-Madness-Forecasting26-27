@@ -245,6 +245,12 @@ jobs:
         env:
           PYTHONPATH: research
         run: python -m forecast.championship_vulnerability --ratings web/public/current/2027.json --games web/public/current/2027-games.json --boxes web/public/current/2027-native-box-games.json --priors web/public/current/march-priors.json --field web/public/current/field-scenarios.json --profile web/public/current/championship-contenders.json --out web/public/current/championship-vulnerability.json
+      - name: Optional championship confidence leaderboard
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          PYTHONPATH: research
+        run: python -m forecast.championship_confidence --profile web/public/current/championship-contenders.json --ratings web/public/current/2027.json --games web/public/current/2027-games.json --path web/public/current/championship-path.json --vulnerability web/public/current/championship-vulnerability.json --out web/public/current/championship-confidence.json
       - name: Publish exact-horizon learned field challenger
         continue-on-error: true
         timeout-minutes: 4
