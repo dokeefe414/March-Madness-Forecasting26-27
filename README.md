@@ -1,3 +1,7 @@
+## December 9 — expanded training context
+
+Multi-window opponent strength, shrunk residual variability and prior-meeting evidence, exact matched offsets for strong preseason and frozen calibration, chronological incremental tests. No inferred cross-provider joins or production changes. [Methodology](docs/expanded-context.md).
+
 ## December 9 — expanded pregame data
 
 Separate matched-cohort team schedule/variability and player production/rotation benchmarks; unsupported travel, conference, individual defense and lineup inputs explicitly withheld. No forecast changes. [Methodology](docs/expanded-features.md).

@@ -1,0 +1,46 @@
+name: Expanded training context benchmark
+on:
+  workflow_dispatch:
+  push:
+    branches: ['feat/expanded-training-context-*']
+  pull_request:
+    paths:
+      - 'research/forecast/expanded_context.py'
+      - 'research/tests/test_expanded_context.py'
+      - '.github/workflows/expanded-context.yml'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYTHONPATH: research
+      OMP_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r research/requirements-ml.txt
+      - run: python -m unittest discover -s research/tests -p 'test_expanded_context.py' -v
+      - run: |
+          python -m forecast.expanded_context --out research/outputs/expanded-context/report.json
+          python - <<'PY'
+          import json,math
+          from pathlib import Path
+          d=json.loads(Path("research/outputs/expanded-context/report.json").read_text())
+          h=d["historical"]
+          assert d["automaticPromotion"] is False and h["holdoutGames"]==26050
+          assert math.isclose(h["results"]["strong"]["overall"]["baseline"]["brier"],.18279643914420837,abs_tol=1e-10)
+          assert math.isclose(h["results"]["calibration"]["overall"]["baseline"]["brier"],.18256301448054138,abs_tol=1e-10)
+          assert all(0<=v<=26050 for v in h["featureCoverage"].values())
+          for v in h["results"].values():
+              assert len(v["trials"])==60 and v["overall"]["candidate"]["games"]==26050
+          PY
+          git diff --exit-code -- web/public/forecasts research/contender-captures
+      - uses: actions/upload-artifact@v4
+        with:
+          name: expanded-context-evidence
+          path: research/outputs/expanded-context/report.json
