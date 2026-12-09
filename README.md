@@ -1,3 +1,7 @@
+## December 8 — nonlinear machine-learning competition
+
+Chronological regularized logistic, gradient boosting, random forest and neural network challengers with a calibration-only comparator, symmetric prior-date features and conservative blend selection. No production changes. [Methodology](docs/nonlinear-ml.md).
+
 ## December 8 — adaptive selection and integrated research workspace
 
 Four matched historical variants, seven pregame routing families; 26,050 holdout games, all routing defaults to strong-prior matchup (Brier .182796). No production changes. Previously validated dedicated Championship Center and player research reconciled against current main. [Adaptive methodology](docs/adaptive-selection.md) · [Championship Center](docs/championship-contenders.md) · [Player research](docs/player-adjusted.md).

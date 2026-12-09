@@ -1,0 +1,21 @@
+"use client";
+import {useEffect,useState} from "react";
+const base=process.env.NEXT_PUBLIC_BASE_PATH||"";
+const labels:Record<string,string>={calibration:"Calibration-only logistic",logistic:"Regularized logistic",boosting:"Gradient-boosted trees",forest:"Random forest",neural:"Neural network"};
+type Metric={games:number;brier:number|null;logLoss:number|null;accuracy:number|null;ece:number|null};
+type Pair={baseline:Metric;candidate:Metric;gain:number|null;dateBlock95:number[]|null};
+type Model={selected:{config:number;blend:number;brier:number};holdout:Pair;rawHoldout:Pair;historicalGate:boolean;segments:Record<string,Pair>;bySeason:({season:number}&Pair)[]};
+type Report={schemaVersion:number;modelVersion:string;automaticPromotion:boolean;historical:{trainingGames:number;selectionGames:number;holdoutGames:number;selectedFamily:string|null;historicalGate:boolean;effectiveResearch:string;selectedVsCalibration:Pair|null;models:Record<string,Model>;featureNames:string[]};policy:string};
+const fmt=(v:number|null|undefined)=>v==null?"—":v.toFixed(5);
+const acc=(v:number|null)=>v==null?"—":(100*v).toFixed(2)+"%";
+export default function NonlinearMLEvidence(){
+ const [d,setD]=useState<Report|null>(null),[family,setFamily]=useState("boosting"),[show,setShow]=useState(false);
+ useEffect(()=>{let active=true;fetch(base+"/research/nonlinear-ml.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(x=>{if(active&&x?.schemaVersion===1&&x.modelVersion==="nonlinear-ml-v1"&&x.automaticPromotion===false)setD(x)}).catch(()=>{});return()=>{active=false}},[]);
+ if(!d)return <section className="ev2"><p className="ev2-empty">Nonlinear ML benchmark not yet available.</p></section>;
+ const h=d.historical,m=h.models[family],control=h.models.calibration.holdout.baseline;
+ return <section className="ev2" aria-label="Nonlinear machine learning"><div className="ev2-head"><div className="ev2-eyebrow">MACHINE LEARNING / CHRONOLOGICAL TEST</div><h2>BEYOND <em>STATISTICAL RATINGS.</em></h2><p>Four full-feature architectures and a calibration-only control, tested against the strong preseason matchup model on identical games.</p></div><div className="ev2-content">
+ <p>{h.trainingGames.toLocaleString()} training · {h.selectionGames.toLocaleString()} selection · {h.holdoutGames.toLocaleString()} holdout games. Development-selected model: {h.selectedFamily?labels[h.selectedFamily]:"none"}. {h.historicalGate?"Research gate passed":"Research gate not met"}; effective research: {labels[h.effectiveResearch]??"strong prior matchup"}.</p>
+ <div className="ev2-table-scroll"><table className="ev2-table"><thead><tr><th>MODEL</th><th>ML BLEND</th><th>GUARDED BRIER ↓</th><th>RAW BRIER ↓</th><th>LOG LOSS ↓</th><th>ACCURACY</th><th>GAIN</th></tr></thead><tbody><tr><td>Strong prior matchup</td><td>—</td><td>{fmt(control.brier)}</td><td>—</td><td>{fmt(control.logLoss)}</td><td>{acc(control.accuracy)}</td><td>—</td></tr>{Object.entries(h.models).map(([k,v])=><tr key={k}><td><button type="button" onClick={()=>setFamily(k)}>{labels[k]??k}</button></td><td>{(100*v.selected.blend).toFixed(0)}%</td><td>{fmt(v.holdout.candidate.brier)}</td><td>{fmt(v.rawHoldout.candidate.brier)}</td><td>{fmt(v.holdout.candidate.logLoss)}</td><td>{acc(v.holdout.candidate.accuracy)}</td><td>{fmt(v.holdout.gain)}</td></tr>)}</tbody></table></div>
+ {m&&<><h3>{labels[family]} · holdout breakdown</h3><p>Selected setting {m.selected.config}; paired date-block gain interval {m.holdout.dateBlock95?.map(fmt).join(" to ")??"insufficient dates"}.</p><div className="ev2-table-scroll"><table className="ev2-table"><thead><tr><th>GROUP</th><th>GAMES</th><th>CONTROL BRIER</th><th>ML BRIER</th><th>GAIN</th></tr></thead><tbody>{Object.entries(m.segments).map(([k,v])=><tr key={k}><td>{k}</td><td>{v.baseline.games}</td><td>{fmt(v.baseline.brier)}</td><td>{fmt(v.candidate.brier)}</td><td>{fmt(v.gain)}</td></tr>)}{m.bySeason.map(v=><tr key={v.season}><td>{v.season}</td><td>{v.baseline.games}</td><td>{fmt(v.baseline.brier)}</td><td>{fmt(v.candidate.brier)}</td><td>{fmt(v.gain)}</td></tr>)}</tbody></table></div></>}
+ <button type="button" onClick={()=>setShow(v=>!v)} aria-expanded={show}>{show?"Hide":"Show"} feature inventory</button>{show&&<p>{h.featureNames.join(" · ")}</p>}<p className="ev2-footnote">{d.policy}</p></div></section>
+}

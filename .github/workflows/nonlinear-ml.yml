@@ -1,0 +1,51 @@
+name: Nonlinear ML historical competition
+on:
+  workflow_dispatch:
+  push:
+    branches: ['feat/nonlinear-ml-*']
+  pull_request:
+    paths:
+      - 'research/forecast/nonlinear_ml.py'
+      - 'research/tests/test_nonlinear_ml.py'
+      - 'research/requirements-ml.txt'
+      - '.github/workflows/nonlinear-ml.yml'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYTHONPATH: research
+      OMP_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r research/requirements-ml.txt
+      - run: python -m unittest discover -s research/tests -p 'test_nonlinear_ml.py' -v
+      - run: |
+          python -m forecast.nonlinear_ml --out research/outputs/nonlinear-ml/report.json
+          python - <<'PY'
+          import json,math
+          from pathlib import Path
+          d=json.loads(Path("research/outputs/nonlinear-ml/report.json").read_text())
+          h=d["historical"]
+          assert d["automaticPromotion"] is False
+          assert h["holdoutGames"]==26050
+          assert len(h["models"])==5 and len(h["featureNames"])==28
+          for m in h["models"].values():
+              assert m["holdout"]["baseline"]["games"]==m["holdout"]["candidate"]["games"]==26050
+              assert math.isclose(m["holdout"]["baseline"]["brier"],.18279643914420837,abs_tol=1e-10)
+              assert sum(x["baseline"]["games"] for x in m["bySeason"])==26050
+          if not h["historicalGate"]:assert h["effectiveResearch"]=="strongPriorMatchup"
+          PY
+          git diff --exit-code -- web/public/forecasts research/contender-captures
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nonlinear-ml-evidence
+          path: research/outputs/nonlinear-ml/report.json
+          if-no-files-found: error
