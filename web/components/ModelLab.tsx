@@ -25,6 +25,7 @@ import NonlinearMLEvidence from "./NonlinearMLEvidence";
 import MLFeatureEvidence from "./MLFeatureEvidence";
 import ExpandedContextEvidence from "./ExpandedContextEvidence";
 import HistoricalIntegrationEvidence from "./HistoricalIntegrationEvidence";
+import TournamentContextEvidence from "./TournamentContextEvidence";
 import ExpandedFeatureEvidence from "./ExpandedFeatureEvidence";
 import PlayerIntelligenceEvidence from "./PlayerIntelligenceEvidence";
 import PlayerAdjustedEvidence from "./PlayerAdjustedEvidence";
@@ -139,6 +140,7 @@ export default function ModelLab({onOpenGames,onOpenAccuracy}:{onOpenGames?:()=>
    <MLFeatureEvidence/>
    <ExpandedContextEvidence/>
    <HistoricalIntegrationEvidence/>
+   <TournamentContextEvidence/>
    <ExpandedFeatureEvidence/>
    <PlayerIntelligenceEvidence/>
    <PlayerAdjustedEvidence/>

@@ -94,13 +94,14 @@ def conference_mean(model,members,group,exclude):
     states=[s.mean for tid,s in model.states.items() if str(tid) not in exclude and s.games>=4 and members.get(str(tid),{}).get("di") is True and members[str(tid)].get("conferenceId")==group]
     # No target participants in either mean, prior-day ratings only.
     return {"meanSkill":(sum(states)+8*1500)/(len(states)+8),"observedTeams":len(states)} if len(states)>=4 else None
-def build_rows(year,schedule,member,venues,player_games,previous):
+def build_rows(year,schedule,member,venues,player_games,previous, *, target_ids=None):
     prior,owners=totals(previous);observed=defaultdict(lambda:defaultdict(empty));counts=Counter()
     by={g["id"]:g for g in player_games};model=Filter(BASE)
     days=defaultdict(list);last={};rows=[]
     for s in schedule.values():days[s["date"]].append(s)
     for day,batch in sorted(days.items()):
         for s in sorted(batch,key=lambda x:x["id"]):
+            if target_ids is not None and s["id"] not in target_ids:continue
             h,a=s["home"],s["away"];hm,am=member.get(h,{}),member.get(a,{})
             if hm.get("di") is not True or am.get("di") is not True:continue
             cg,dg=hm.get("conferenceId"),am.get("conferenceId")

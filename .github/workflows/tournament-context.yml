@@ -1,0 +1,26 @@
+name: Tournament context replay
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'research/forecast/tournament_context.py'
+      - 'research/forecast/historical_integration.py'
+      - 'research/forecast/player_adjusted.py'
+      - 'research/forecast/player_intelligence.py'
+      - 'research/forecast/game_aware_elo.py'
+      - 'web/public/research/tournament-context.json'
+      - '.github/workflows/tournament-context.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r research/requirements-player.txt
+      - run: PYTHONPATH=research python -m forecast.tournament_context
+      - run: git diff --exit-code -- web/public/research/tournament-context.json
