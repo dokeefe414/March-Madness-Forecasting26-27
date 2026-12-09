@@ -1,0 +1,51 @@
+name: ML feature ablation and optimization
+on:
+  workflow_dispatch:
+  push:
+    branches: ['feat/ml-feature-optimization-*']
+  pull_request:
+    paths:
+      - 'research/forecast/ml_feature_optimization.py'
+      - 'research/tests/test_ml_feature_optimization.py'
+      - '.github/workflows/ml-feature-optimization.yml'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYTHONPATH: research
+      OMP_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r research/requirements-ml.txt
+      - run: python -m unittest discover -s research/tests -p 'test_ml_feature_optimization.py' -v
+      - run: |
+          python -m forecast.ml_feature_optimization --out research/outputs/ml-feature-optimization/report.json
+          python - <<'PY'
+          import json,math
+          from pathlib import Path
+          d=json.loads(Path("research/outputs/ml-feature-optimization/report.json").read_text())
+          h=d["historical"]
+          assert d["automaticPromotion"] is False
+          assert h["holdoutGames"]==26050 and len(h["ablations"])==7 and len(h["selectionTrials"])==180
+          assert math.isclose(h["reference"]["baseline"]["brier"],.18279643914420837,abs_tol=1e-10)
+          assert math.isclose(h["reference"]["candidate"]["brier"],.1826635675931142,abs_tol=1e-10)
+          assert math.isclose(h["calibration"]["candidate"]["brier"],.18256301448054138,abs_tol=1e-10)
+          for a in h["ablations"]:
+              assert a["holdout"]["baseline"]["games"]==a["holdout"]["candidate"]["games"]==26050
+              assert math.isclose(a["holdout"]["baseline"]["brier"],h["reference"]["candidate"]["brier"],abs_tol=1e-10)
+          if not h["historicalGate"]:assert h["effectiveResearch"]=="strongPriorMatchup"
+          PY
+          git diff --exit-code -- web/public/forecasts research/contender-captures
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ml-feature-optimization-evidence
+          path: research/outputs/ml-feature-optimization/report.json
+          if-no-files-found: error

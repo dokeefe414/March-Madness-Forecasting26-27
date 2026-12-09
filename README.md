@@ -1,3 +1,7 @@
+## December 8 — ML feature ablation and compact optimization
+
+Seven group-removal refits and 180 development-only boosted-tree subset/configuration/blend trials. Exact original boosting, calibration and strong matchup controls; no automatic promotion or production changes. [Methodology](docs/ml-feature-optimization.md).
+
 ## December 8 — nonlinear machine-learning competition
 
 Chronological regularized logistic, gradient boosting, random forest and neural network challengers with a calibration-only comparator, symmetric prior-date features and conservative blend selection. No production changes. [Methodology](docs/nonlinear-ml.md).
