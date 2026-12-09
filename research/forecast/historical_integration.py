@@ -10,7 +10,7 @@ from datetime import date,datetime,timezone
 from pathlib import Path
 from urllib.request import Request,urlopen
 from . import player_adjusted as player
-from .player_intelligence import parse,replay,ident,integer
+from .player_intelligence import parse,ident,integer,totals,empty,add,profile
 from .state_space_v2 import Filter,BASE
 from .reference import canonical
 
@@ -95,7 +95,8 @@ def conference_mean(model,members,group,exclude):
     # No target participants in either mean, prior-day ratings only.
     return {"meanSkill":(sum(states)+8*1500)/(len(states)+8),"observedTeams":len(states)} if len(states)>=4 else None
 def build_rows(year,schedule,member,venues,player_games,previous):
-    prof,_=replay(player_games,previous);by={g["id"]:g for g in prof};model=Filter(BASE)
+    prior,owners=totals(previous);observed=defaultdict(lambda:defaultdict(empty));counts=Counter()
+    by={g["id"]:g for g in player_games};model=Filter(BASE)
     days=defaultdict(list);last={};rows=[]
     for s in schedule.values():days[s["date"]].append(s)
     for day,batch in sorted(days.items()):
@@ -112,7 +113,7 @@ def build_rows(year,schedule,member,venues,player_games,previous):
                     "previousVenueId":loc["id"] if loc else None,
                     "previousVenueChanged":v["id"]!=loc["id"] if loc and v else None,
                     "previousStateChanged":v["state"]!=loc["state"] if loc and v and loc["state"] and v["state"] else None,
-                    "observedRotation":g["features"][t] if g else None}
+                    "observedRotation":profile(t,observed[t],prior,owners) if counts[t]>=3 else None}
             rows.append({"season":year,"gameId":s["id"],"date":day,"homeId":h,"awayId":a,
                 "context":{"neutralSite":s["neutral"],"venue":v,"sameConference":cg==dg if cg and dg else None},
                 "features":{"home":earlier(h,cg),"away":earlier(a,dg)},
@@ -122,6 +123,12 @@ def build_rows(year,schedule,member,venues,player_games,previous):
         update=defaultdict(list)
         for s in batch:
             for t in (s["home"],s["away"]):update[t].append(venues.get(s["id"]))
+            g=by.get(s["id"])
+            if g:
+                if g["date"]!=day or set(g["sides"])!={s["home"],s["away"]} or (g["sides"][s["home"]]["score"],g["sides"][s["away"]]["score"])!=(s["h"],s["a"]):raise ValueError("Player alignment changed")
+                for t,side in g["sides"].items():
+                    counts[t]+=1
+                    for a,p in side["players"].items():add(observed[t][a],p)
         for t,vs in update.items():
             # Multiple games on one date: no guessed last arena or order.
             last[t]=(day,vs[0] if len(vs)==1 else None)

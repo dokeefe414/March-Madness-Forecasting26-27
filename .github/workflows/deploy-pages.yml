@@ -147,6 +147,14 @@ jobs:
           OPENBLAS_NUM_THREADS: "2"
           MKL_NUM_THREADS: "2"
         run: python -m forecast.ml_feature_optimization --out web/public/research/ml-feature-optimization.json
+      - name: Optional expanded training context
+        continue-on-error: true
+        timeout-minutes: 8
+        env:
+          PYTHONPATH: research
+          OMP_NUM_THREADS: "2"
+          OPENBLAS_NUM_THREADS: "2"
+        run: python -m forecast.expanded_context --out web/public/research/expanded-context.json
       - name: Optional sustained team regime research
         continue-on-error: true
         timeout-minutes: 6

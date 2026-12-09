@@ -24,3 +24,19 @@ class IntegrationTests(unittest.TestCase):
         row["home_score"]=80
         self.assertEqual(venue_index([row],ss)["1"]["id"],"3")
         self.assertFalse(roster_audit([{"season":2025,"team_id":1,"athlete_id":2}],2025,[])["pregameEligible"])
+    def test_rotation_independent_of_target_box_availability(self):
+        from forecast.player_intelligence import empty
+        ss={};games=[]
+        for i in range(1,5):
+            day=f"2024-11-0{i}";gid=str(i)
+            ss[gid]={"id":gid,"date":day,"home":"1","away":"2","h":80,"a":70,"neutral":True}
+            sides={}
+            for t,score in (("1",80),("2",70)):
+                p=empty();p["minutes"]=40;p["points"]=score
+                sides[t]={"score":score,"players":{t:p}}
+            games.append({"id":gid,"date":day,"sides":sides})
+        mem={t:{"di":True,"conferenceId":"c"} for t in ("1","2")}
+        full=build_rows(2025,ss,mem,{},games,[])
+        missing=build_rows(2025,ss,mem,{},games[:3],[])
+        self.assertEqual(full[-1],missing[-1])
+        self.assertIsNotNone(missing[-1]["features"]["home"]["observedRotation"])
