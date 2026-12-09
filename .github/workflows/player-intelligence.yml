@@ -1,0 +1,46 @@
+name: Player identity and continuity source audit
+on:
+  workflow_dispatch:
+  push:
+    branches: ['feat/player-intelligence-*']
+  pull_request:
+    paths:
+      - 'research/forecast/player_intelligence.py'
+      - 'research/tests/test_player_intelligence.py'
+      - 'research/requirements-player.txt'
+      - '.github/workflows/player-intelligence.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONPATH: research
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r research/requirements-player.txt
+      - run: python -m unittest discover -s research/tests -p 'test_player_intelligence.py' -v
+      - run: python -m forecast.live --out research/outputs/player/ratings.json --skip-espn
+      - run: |
+          python -m forecast.player_intelligence --ratings research/outputs/player/ratings.json --out research/outputs/player/report.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("research/outputs/player/report.json").read_text())
+          assert r["automaticPromotion"] is False
+          assert r["historicalFeatureGames"]>3000
+          assert r["currentFeatureGames"]>0 and r["matchedVerifiedWithFeatures"]<=r["verifiedFirstPicks"]
+          assert len(r["teams"])>100
+          for t in r["teams"]:
+              assert abs(sum(t[k] for k in ("returningMinuteShare","incomingMinuteShare","unknownMinuteShare","ambiguousMinuteShare"))-1)<1e-9
+          PY
+          git diff --exit-code -- web/public/forecasts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: player-intelligence-source-evidence
+          path: research/outputs/player/report.json
+          if-no-files-found: error

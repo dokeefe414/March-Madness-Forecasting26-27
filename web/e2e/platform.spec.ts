@@ -47,7 +47,7 @@ test("v0.9 games, real accuracy, models and historical workspaces navigate",asyn
 
 test("at supported breakpoints, no viewport-wide horizontal overflow",async ({page},testInfo)=>{
   await page.goto("/");
-  for (const name of ["Find a Game","2027 Pulse","Accuracy & Picks","Model Lab","Field Watch","Research","Historical","Bracket"]) {
+  for (const name of ["Find a Game","2027 Pulse","Accuracy & Picks","Model Lab","Field Watch","Championship","Research","Historical","Bracket"]) {
     await section(page,name);
     await page.waitForTimeout(120);
     const size=await page.evaluate(()=>({
@@ -546,12 +546,13 @@ test("historical model lab separates source-verified old-season evaluation from 
  await expect(panel).toContainText("2025");
 });
 
-test("v1.8 five primary tabs and More preserve every original deep link",async ({page})=>{
+test("Six primary tabs and More preserve every original deep link",async ({page})=>{
  await page.goto("/");
  await expect(page.locator('main[data-hydrated="yes"]')).toBeVisible();
  const nav=page.locator(".mf-simple-nav:visible").first();
  await expect(nav).toBeVisible();
- await expect(nav.locator(":scope > button")).toHaveCount(5);
+ await expect(nav.locator(":scope > button")).toHaveCount(6);
+ await expect(nav.getByRole("button",{name:"Championship",exact:true})).toBeVisible();
  await expect(nav.locator(".mf-more summary")).toBeVisible();
  await section(page,"Archive");
  await expect(page).toHaveURL(/view=history/);
@@ -1116,4 +1117,37 @@ test("exact bracket probabilities include play-in paths and invalidate stale str
  await expect(lab.getByRole("columnheader",{name:"AVERAGE TITLE",exact:true})).toHaveCount(0);
  await lab.getByRole("button",{name:"RUN STRENGTH SCENARIOS"}).click();
  await expect(lab.getByRole("columnheader",{name:"10–90% SENSITIVITY RANGE"})).toBeVisible();
+});
+
+test("Championship Center deep links, shared team selection and lazy panel mounting",async ({page})=>{
+  const stamp="2026-12-07T12:00:00Z",rule={maxRank:20,minWinPct:.7,minMargin:10};
+  const check={status:"matches",passed:3,failed:0,unassessed:0,total:3,checks:[{key:"rank",label:"Power rank",unit:"rank",direction:"max",value:1,threshold:20,gap:19,status:"pass"}]};
+  const team=(id:string,name:string,rank:number)=>({teamId:id,team:name,conference:"Example",rank,games:8,wins:7,losses:1,winPct:.875,margin:14,historicalMatch:true,developmentMatch:true,failedRules:[],developmentFailedRules:[],checklists:{historical:check,development:check}});
+  const teams=[team("alpha","Alpha University",1),team("beta","Beta University",2)];
+  const evidence={seasons:12,championsCaptured:10,averageCandidates:2,rows:[],exceptions:[]};
+  const report={schemaVersion:1,modelVersion:"champion-profile-v1",season:2027,automaticPromotion:false,stage:{asOf:"2026-12-06",elapsedDays:35,eligibleTeams:2,diTeams:2,insufficientGames:0,retrievedAtUtc:stamp},historicalRule:rule,developmentRule:rule,allHistory:evidence,development:evidence,holdout:evidence,historicalMatches:2,developmentMatches:2,teams,policy:"Fixture only; historical fit is not elimination."};
+  await page.route("**/current/2027.json",r=>r.fulfill({contentType:"application/json",body:JSON.stringify({season:2027,mode:"current",retrievedAtUtc:stamp,teams:[]})}));
+  await page.route("**/current/championship-*.json",r=>r.fulfill(r.request().url().endsWith("championship-contenders.json")?{contentType:"application/json",body:JSON.stringify(report)}:{status:404,body:"Unavailable fixture"}));
+  const requests:string[]=[];
+  page.on("request",r=>{if(r.url().includes("/current/championship-"))requests.push(r.url())});
+  await page.goto("/?view=championship&champPanel=fit&champTeam=beta");
+  const center=page.locator("#championship-center");
+  await expect(center.getByRole("heading",{name:"Championship Center"})).toBeVisible();
+  await expect(center.getByLabel("Selected championship team")).toHaveValue("beta");
+  await expect(center.locator(".champ-summary")).toContainText("Beta University");
+  await expect(center.getByRole("heading",{name:"Who can historically win?"})).toBeVisible();
+  await expect(center.getByRole("button",{name:/Historical fit Rules, tiers and checklist/})).toHaveAttribute("aria-pressed","true");
+  expect(requests.some(u=>u.endsWith("championship-dna.json"))).toBeFalsy();
+  await center.getByLabel("Selected championship team").selectOption("alpha");
+  await expect(page).toHaveURL(/champTeam=alpha/);
+  await center.getByRole("button",{name:/Scouting Champion analogs/}).click();
+  await expect(center.getByLabel("Selected championship team")).toHaveValue("alpha");
+  await expect(page).toHaveURL(/champPanel=scouting/);
+  await expect(center.getByText(/Championship DNA awaiting matching-source evidence/)).toBeVisible();
+  await expect(center.getByRole("heading",{name:"Who can historically win?"})).toHaveCount(0);
+  await page.reload();
+  await expect(center.getByLabel("Selected championship team")).toHaveValue("alpha");
+  await expect(center.getByRole("button",{name:/Scouting Champion analogs/})).toHaveAttribute("aria-pressed","true");
+  const size=await page.evaluate(()=>({content:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth}));
+  expect(size.content).toBeLessThanOrEqual(size.viewport+3);
 });

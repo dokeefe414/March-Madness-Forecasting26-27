@@ -1,6 +1,10 @@
-## December 8 — adaptive model selection
+## December 8 — adaptive selection and integrated research workspace
 
-Matched historical four-component convex portfolio, fixed control and guarded conditional routing by pregame regime. Held-out comparisons and original live common-cohort availability; no weight transfer or production updates. [Methodology](docs/adaptive-selection.md).
+Four matched historical variants, seven pregame routing families; 26,050 holdout games, all routing defaults to strong-prior matchup (Brier .182796). No production changes. Previously validated dedicated Championship Center and player research reconciled against current main. [Adaptive methodology](docs/adaptive-selection.md) · [Championship Center](docs/championship-contenders.md) · [Player research](docs/player-adjusted.md).
+
+## December 8 — sustained team regime detection
+
+Opponent-adjusted residual trend watch with paired three-point deviation sensitivity, stronger preseason + matchup historical control, development-only parameter grid and held-out forecast ablation. Live descriptive team form, no rating or first-pick changes. [Methodology](docs/team-regime.md).
 
 ## December 8 — regime-aware calibration research
 
