@@ -1,3 +1,7 @@
+## December 8 — adaptive model selection
+
+Matched historical four-component convex portfolio, fixed control and guarded conditional routing by pregame regime. Held-out comparisons and original live common-cohort availability; no weight transfer or production updates. [Methodology](docs/adaptive-selection.md).
+
 ## December 8 — regime-aware calibration research
 
 Rolling-origin calibration challenger evaluated on 328 original settled picks: V1 Brier .206614, V2 .207337; incremental gate not met, retain V1. No forecast changes. [Methodology](docs/live-calibration.md).

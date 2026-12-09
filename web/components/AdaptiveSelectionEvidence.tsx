@@ -1,0 +1,22 @@
+"use client";
+import {useEffect,useState} from "react";
+const base=process.env.NEXT_PUBLIC_BASE_PATH||"";
+type Metric={games:number;brier:number|null;logLoss:number|null;accuracy:number|null};
+type Pair={baseline:Metric;candidate:Metric;gain:number|null;dateBlock95:number[]|null};
+type Summary={games:number;routedGames:number;fixedVsStrong:Pair;adaptiveVsStrong:Pair;adaptiveVsFixed:Pair};
+type Report={schemaVersion:number;modelVersion:string;automaticPromotion:boolean;components:string[];historical:{model:{fixedWeights:number[];family:string|null;rules:Record<string,{weights:number[];fitGames:number;checkGames:number;checkGain:number}>};holdout:Summary;fixedGate:boolean;adaptiveGate:boolean;effectiveResearch:string;segments:Record<string,Record<string,Summary>>};prospectiveCoverage:{verifiedFinals:number;allModelCommonGames:number;allModelCommonDates:number;coverage:Record<string,{games:number;dates:number}>};policy:string};
+const fmt=(v:number|null|undefined)=>v==null?"—":v.toFixed(5);
+export default function AdaptiveSelectionEvidence(){
+ const [d,setD]=useState<Report|null>(null),[group,setGroup]=useState("venue");
+ useEffect(()=>{let active=true;fetch(base+"/research/adaptive-selection.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(x=>{if(active&&x?.schemaVersion===1&&x.modelVersion==="adaptive-model-selection-v1"&&x.automaticPromotion===false)setD(x)}).catch(()=>{});return()=>{active=false}},[]);
+ if(!d)return <section className="ev2"><p className="ev2-empty">Adaptive portfolio evidence unavailable.</p></section>;
+ const h=d.historical,s=h.holdout,m=h.model;
+ return <section className="ev2" aria-label="Adaptive model selection"><div className="ev2-head"><div className="ev2-eyebrow">PORTFOLIO RESEARCH / MATCHED GAMES</div><h2>WHICH MODEL <em>WHEN?</em></h2><p>Conditional weighting must beat the strongest fixed model and a fixed ensemble. No automatic promotion.</p></div><div className="ev2-content">
+ <p>{s.games} held-out games · {s.routedGames} routed · selected family {m.family??"none"} · research preference {h.effectiveResearch}.</p>
+ <div className="ev2-table-scroll"><table className="ev2-table"><thead><tr><th>MODEL</th><th>BRIER ↓</th><th>LOG LOSS ↓</th><th>ACCURACY</th></tr></thead><tbody>{([["Strong prior matchup",s.adaptiveVsStrong.baseline],["Fixed portfolio",s.fixedVsStrong.candidate],["Conditional portfolio",s.adaptiveVsStrong.candidate]] as const).map(([k,v])=><tr key={k}><td>{k}</td><td>{fmt(v.brier)}</td><td>{fmt(v.logLoss)}</td><td>{v.accuracy==null?"—":(100*v.accuracy).toFixed(2)+"%"}</td></tr>)}</tbody></table></div>
+ <p>Incremental adaptive gain {fmt(s.adaptiveVsFixed.gain)}; day-block interval {s.adaptiveVsFixed.dateBlock95?.map(fmt).join(" to ")??"unavailable"}. Fixed gate {h.fixedGate?"passed":"not met"}; adaptive gate {h.adaptiveGate?"passed":"not met"}.</p>
+ <div className="ev2-table-scroll"><table className="ev2-table"><thead><tr><th>REGIME</th>{d.components.map(n=><th key={n}>{n}</th>)}<th>FIT / CHECK</th></tr></thead><tbody><tr><td>Fixed default</td>{m.fixedWeights.map((w,i)=><td key={i}>{(100*w).toFixed(1)}%</td>)}<td>—</td></tr>{Object.entries(m.rules).map(([k,v])=><tr key={k}><td>{k}</td>{v.weights.map((w,i)=><td key={i}>{(100*w).toFixed(1)}%</td>)}<td>{v.fitGames} / {v.checkGames}</td></tr>)}</tbody></table></div>
+ <label>Holdout breakdown <select value={group} onChange={e=>setGroup(e.target.value)}>{Object.keys(h.segments).map(k=><option key={k}>{k}</option>)}</select></label>
+ <div className="ev2-table-scroll"><table className="ev2-table"><thead><tr><th>GROUP</th><th>GAMES</th><th>ROUTED</th><th>FIXED BRIER</th><th>ADAPTIVE BRIER</th><th>GAIN</th></tr></thead><tbody>{Object.entries(h.segments[group]??{}).map(([k,v])=><tr key={k}><td>{k}</td><td>{v.games}</td><td>{v.routedGames}</td><td>{fmt(v.adaptiveVsFixed.baseline.brier)}</td><td>{fmt(v.adaptiveVsFixed.candidate.brier)}</td><td>{fmt(v.adaptiveVsFixed.gain)}</td></tr>)}</tbody></table></div>
+ <h3>Frozen live coverage</h3><p>{d.prospectiveCoverage.allModelCommonGames} common verified picks across {d.prospectiveCoverage.allModelCommonDates} dates. Different model versions; no historical weights transferred.</p><div className="ev2-table-scroll"><table className="ev2-table"><thead><tr><th>MODEL</th><th>VERIFIED GAMES</th><th>DATES</th></tr></thead><tbody>{Object.entries(d.prospectiveCoverage.coverage).map(([k,v])=><tr key={k}><td>{k}</td><td>{v.games}</td><td>{v.dates}</td></tr>)}</tbody></table></div><p className="ev2-footnote">{d.policy}</p></div></section>
+}

@@ -1,0 +1,45 @@
+name: Adaptive model selection historical benchmark
+on:
+  workflow_dispatch:
+  push:
+    branches: ['feat/adaptive-model-selection-*']
+  pull_request:
+    paths:
+      - 'research/forecast/adaptive_selection.py'
+      - 'research/tests/test_adaptive_selection.py'
+      - '.github/workflows/adaptive-selection.yml'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONPATH: research
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s research/tests -p 'test_adaptive_selection.py' -v
+      - run: |
+          python -m forecast.adaptive_selection --out research/outputs/adaptive-selection/report.json
+          python - <<'PY'
+          import json,math
+          from pathlib import Path
+          d=json.loads(Path("research/outputs/adaptive-selection/report.json").read_text())
+          h=d["historical"]
+          assert d["automaticPromotion"] is False
+          assert h["holdout"]["games"]>=25000
+          assert h["holdout"]["games"]==sum(v["games"] for v in h["bySeason"])
+          assert 0<=h["holdout"]["routedGames"]<=h["holdout"]["games"]
+          for w in [h["model"]["fixedWeights"]]+[v["weights"] for v in h["model"]["rules"].values()]:
+              assert all(x>=0 for x in w) and math.isclose(sum(w),1)
+          assert d["prospectiveCoverage"]["allModelCommonGames"]<=d["prospectiveCoverage"]["verifiedFinals"]
+          PY
+          git diff --exit-code -- web/public/forecasts research/contender-captures
+      - uses: actions/upload-artifact@v4
+        with:
+          name: adaptive-selection-evidence
+          path: research/outputs/adaptive-selection/report.json
+          if-no-files-found: error

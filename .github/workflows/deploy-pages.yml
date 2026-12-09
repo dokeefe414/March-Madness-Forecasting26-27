@@ -121,6 +121,12 @@ jobs:
         env:
           PYTHONPATH: research
         run: python -m forecast.preseason_priors --out web/public/research/preseason-priors.json
+      - name: Optional adaptive model selection research
+        continue-on-error: true
+        timeout-minutes: 6
+        env:
+          PYTHONPATH: research
+        run: python -m forecast.adaptive_selection --out web/public/research/adaptive-selection.json
       - name: Optional matchup context historical research
         continue-on-error: true
         timeout-minutes: 12
