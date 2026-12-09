@@ -1,6 +1,50 @@
-## December 7 — preseason team strength research
+## December 8 — preseason priors research reconciliation
 
-24 prior-initialization settings, one/three-season carryover, historical stability and uncertainty, early and established team cohorts against exact frozen matchup control. Research only; no unverified roster/transfer data or active forecast changes. [Methodology](docs/preseason-priors.md).
+Preserve all current championship and forecast functionality; add historical preseason strength/uncertainty evidence to Model Lab. 24 prior settings tested against exact frozen matchup control; no active forecast changes. [Methodology](docs/preseason-priors.md).
+
+## December 8 — championship probability research
+
+All-assessed-team categorical title model with a development-selected rank control and rating/efficiency challenger, held-out proper scores and reliability bins, parameter-selection sensitivity and separate conditional bracket context. No automatic promotion or production changes. [Methodology](docs/championship-contenders.md).
+
+## December 8 — championship confidence leaderboard
+
+Unified evidence-gated index across team strength, results, efficiency, historical profile, champion DNA and recent form; separate exploratory challenger and matching-source path/vulnerability context. No individual title odds or production updates. [Methodology](docs/championship-contenders.md).
+
+## December 8 — championship matchup vulnerability
+
+Neutral opponent strength and additive box control versus style interaction ablation, independent historical screen, current illustrative-field threat list and explainable matchup terms. Zero interaction weight if historical gate fails; no production or path probability changes. [Methodology](docs/championship-contenders.md).
+
+## December 8 — championship path difficulty
+
+Exact projected-bracket advancement, round-by-round opponent mixtures and 160 same-field same-seed alternative draws. Separate conditional route difficulty from team strength and selection; no official odds or production changes. [Methodology](docs/championship-contenders.md).
+
+## December 7 — Championship DNA
+
+Same-stage historical champion analogs, per-metric differences, development-only similarity evaluation and rank-only ablation. All-history analogs are descriptive, not title probabilities. [Methodology](docs/championship-contenders.md).
+
+## December 7 — empirical championship tiers
+
+Four stage-matched strength tiers chosen using historical champions and Final Four teams, development-only weight/cutoff selection, later-season evaluation and rank-only ablation. Missing data unassessed; historical frequencies are not title odds. [Methodology](docs/championship-contenders.md).
+
+## December 7 — championship stock watch
+
+Track entry/exit, rank risers/fallers and metric versus threshold changes. Reconstructed prior-day/week comparisons and first successfully published source-date captures are separately labeled. [Methodology](docs/championship-contenders.md).
+
+## December 7 — team championship checklist and weekly trajectory
+
+Every assessed team can inspect each historical rule, measured value, threshold, missing evidence and distance outside it. Retrospective weekly stage-matched trajectories show changes in team metrics and moving historical thresholds. No championship probability or immutable past-publication claim. [Methodology](docs/championship-contenders.md).
+
+## December 7 — championship milestone and AP evidence
+
+Explicit covered-champion efficiency denominator, top-20 offense/defense trend, pinned play-by-play 40-before-30 audit, latest archived AP rank alongside contenders. No hard elimination, AP-history or causal claims. [Methodology](docs/championship-contenders.md).
+
+## December 7 — expanded title profile
+
+Opponent-adjusted offense/defense, net and schedule strength ranks added as optional championship filters; corrected the 2021 no-contest coverage check. Historical and current native box possessions use the same formula. No AP-history claims or elimination.
+
+## December 7 — historical championship contenders
+
+Stage-matched past champion profiles, current D-I-only shortlist, independently tested rule and missed champions, searchable on 2027 Pulse and Field Watch. No actual elimination or title probability claims. [Methodology](docs/championship-contenders.md).
 
 ## December 7 — opponent-linked residual calibration
 

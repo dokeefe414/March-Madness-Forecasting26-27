@@ -1,0 +1,49 @@
+name: Historical championship tier validation
+on:
+  workflow_dispatch:
+  push:
+    branches: ['feat/championship-tiers-*']
+  pull_request:
+    paths:
+      - 'research/forecast/championship_tiers.py'
+      - 'research/tests/test_championship_tiers.py'
+      - '.github/workflows/championship-tiers.yml'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONPATH: research
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s research/tests -p 'test_championship_tiers.py' -v
+      - run: python -m forecast.live --out research/outputs/tiers/ratings.json --games-out research/outputs/tiers/games.json --research-box-out research/outputs/tiers/boxes.json --skip-espn
+      - run: python -m forecast.championship_contenders --ratings research/outputs/tiers/ratings.json --games research/outputs/tiers/games.json --boxes research/outputs/tiers/boxes.json --out research/outputs/tiers/profile.json
+      - run: |
+          python -m forecast.championship_tiers --profile research/outputs/tiers/profile.json --out research/outputs/tiers/report.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("research/outputs/tiers/report.json").read_text())
+          assert r["automaticPromotion"] is False
+          for k in ("base","advanced"):
+              m=r[k]
+              assert m["boundaries"]==sorted(set(m["boundaries"])) and len(m["boundaries"])==3
+              assert sum(m["currentCounts"].values())==len(r["teams"])
+              for phase,n in (("development",10),("holdout",12)):
+                  d=m[phase]
+                  assert d["seasons"]==n
+                  assert sum(v["titles"] for v in d["tiers"].values())==n
+                  assert sum(v["finalFour"] for v in d["tiers"].values())==4*n
+          PY
+          git diff --exit-code -- web/public/forecasts research/contender-captures
+      - uses: actions/upload-artifact@v4
+        with:
+          name: championship-tier-evidence
+          path: research/outputs/tiers/report.json
+          if-no-files-found: error

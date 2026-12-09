@@ -1,0 +1,50 @@
+name: Championship DNA historical validation
+on:
+  workflow_dispatch:
+  push:
+    branches: ['feat/championship-dna-*']
+  pull_request:
+    paths:
+      - 'research/forecast/championship_dna.py'
+      - 'research/tests/test_championship_dna.py'
+      - '.github/workflows/championship-dna.yml'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONPATH: research
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s research/tests -p 'test_championship_dna.py' -v
+      - run: python -m forecast.live --out research/outputs/dna/ratings.json --games-out research/outputs/dna/games.json --research-box-out research/outputs/dna/boxes.json --skip-espn
+      - run: python -m forecast.championship_contenders --ratings research/outputs/dna/ratings.json --games research/outputs/dna/games.json --boxes research/outputs/dna/boxes.json --out research/outputs/dna/profile.json
+      - run: |
+          python -m forecast.championship_dna --profile research/outputs/dna/profile.json --out research/outputs/dna/report.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path("research/outputs/dna/report.json").read_text())
+          assert d["automaticPromotion"] is False
+          assert d["models"]["base"]["descriptiveReferenceCount"]==22
+          for m in d["models"].values():
+              assert m["developmentReferenceCount"]<=10
+              assert m["holdout"]["seasons"]==12
+              assert sum(t["titles"] for t in m["holdout"]["tiers"].values())==12
+          for t in d["teams"]:
+              for k in ("base","advanced"):
+                  if t[k] is None:continue
+                  a=t[k]["analogs"]
+                  assert len(a)==3 and [r["distance"] for r in a]==sorted(r["distance"] for r in a)
+          PY
+          git diff --exit-code -- web/public/forecasts research/contender-captures
+      - uses: actions/upload-artifact@v4
+        with:
+          name: championship-dna-evidence
+          path: research/outputs/dna/report.json
+          if-no-files-found: error

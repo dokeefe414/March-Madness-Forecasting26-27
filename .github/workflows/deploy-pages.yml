@@ -193,12 +193,76 @@ jobs:
         env:
           PYTHONPATH: research
         run: python -m forecast.selection_backtest --out web/public/research/selection-backtest.json
+      - name: Optional historical championship contender profile
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          PYTHONPATH: research
+        run: python -m forecast.championship_contenders --ratings web/public/current/2027.json --games web/public/current/2027-games.json --boxes web/public/current/2027-native-box-games.json --out web/public/current/championship-contenders.json
+      - name: Optional championship movement and capture candidate
+        id: contender_movement
+        continue-on-error: true
+        env:
+          PYTHONPATH: research
+        run: python -m forecast.championship_movement build --profile web/public/current/championship-contenders.json --archive research/contender-captures --out web/public/current/championship-movement.json --capture research/outputs/contender-capture.json
+      - name: Upload contender capture candidate
+        if: steps.contender_movement.outcome == 'success'
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: contender-capture
+          path: research/outputs/contender-capture.json
+          if-no-files-found: error
+      - name: Optional championship milestone evidence
+        continue-on-error: true
+        timeout-minutes: 8
+        env:
+          PYTHONPATH: research
+        run: |
+          python -m pip install -r research/requirements-championship.txt
+          python -m forecast.championship_milestones --ratings web/public/current/2027.json --profile web/public/current/championship-contenders.json --ap web/public/research/ap-poll-history.json --out web/public/current/championship-milestones.json
+      - name: Optional historical championship tiers
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          PYTHONPATH: research
+        run: python -m forecast.championship_tiers --profile web/public/current/championship-contenders.json --out web/public/current/championship-tiers.json
+      - name: Optional historical championship DNA
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          PYTHONPATH: research
+        run: python -m forecast.championship_dna --profile web/public/current/championship-contenders.json --out web/public/current/championship-dna.json
       - name: Publish unofficial projected field and title scenarios
         continue-on-error: true
         timeout-minutes: 3
         env:
           PYTHONPATH: research
         run: python -m forecast.field_scenarios --ratings web/public/current/2027.json --games web/public/current/2027-games.json --power web/public/current/elo-responsive-teams.json --out web/public/current/field-scenarios.json
+      - name: Optional championship path difficulty
+        continue-on-error: true
+        timeout-minutes: 4
+        env:
+          PYTHONPATH: research
+        run: python -m forecast.championship_path --field web/public/current/field-scenarios.json --profile web/public/current/championship-contenders.json --out web/public/current/championship-path.json
+      - name: Optional championship matchup vulnerability
+        continue-on-error: true
+        timeout-minutes: 6
+        env:
+          PYTHONPATH: research
+        run: python -m forecast.championship_vulnerability --ratings web/public/current/2027.json --games web/public/current/2027-games.json --boxes web/public/current/2027-native-box-games.json --priors web/public/current/march-priors.json --field web/public/current/field-scenarios.json --profile web/public/current/championship-contenders.json --out web/public/current/championship-vulnerability.json
+      - name: Optional championship confidence leaderboard
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          PYTHONPATH: research
+        run: python -m forecast.championship_confidence --profile web/public/current/championship-contenders.json --ratings web/public/current/2027.json --games web/public/current/2027-games.json --path web/public/current/championship-path.json --vulnerability web/public/current/championship-vulnerability.json --out web/public/current/championship-confidence.json
+      - name: Optional championship probability calibration research
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          PYTHONPATH: research
+        run: python -m forecast.championship_probability --profile web/public/current/championship-contenders.json --path web/public/current/championship-path.json --out web/public/current/championship-probability.json
       - name: Publish exact-horizon learned field challenger
         continue-on-error: true
         timeout-minutes: 4
@@ -323,3 +387,53 @@ jobs:
           # after successful upload; keep ample retry room for transient errors.
           error_count: 20
           timeout: 900000
+
+  freeze-contender-capture:
+    needs: deploy
+    if: needs.deploy.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Retrieve optional published contender capture
+        id: download
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: contender-capture
+          path: ${{ runner.temp }}/contender-capture
+      - name: Freeze first capture of source date, no overwrite
+        if: steps.download.outcome == 'success'
+        env:
+          PYTHONPATH: research
+          CAPTURE: ${{ runner.temp }}/contender-capture/contender-capture.json
+        shell: bash
+        run: |
+          set -euo pipefail
+          day="$(python -m forecast.championship_movement verify --capture "$CAPTURE")"
+          path="research/contender-captures/$day.json"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            if [ -e "$path" ]; then
+              python -m forecast.championship_movement verify --capture "$path"
+              echo "First capture already frozen; leave unchanged."
+              exit 0
+            fi
+            mkdir -p "$(dirname "$path")"
+            cp "$CAPTURE" "$path"
+            git add -- "$path"
+            git commit -m "Freeze first published contender capture $day [skip ci]"
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          echo "::error::Could not freeze contender capture."
+          exit 1

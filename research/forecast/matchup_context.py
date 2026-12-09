@@ -66,7 +66,7 @@ def features(x,y,day,venue):
         float(x.last is not None and rest(x,day)==0)-float(y.last is not None and rest(y,day)==0)]
 
 def season_rows(games,pairs,priors,masked=False,return_state=False,initial_filter=None):
-    # Optional research-only injection; default and existing prospective calls unchanged.
+    # Research injection only; existing live calls remain unchanged.
     model=initial_filter if initial_filter is not None else Filter(CONFIG,priors)
     teams=defaultdict(Team);days=defaultdict(list);rows=[]
     for g in games:days[g.day_num].append(g)

@@ -1,0 +1,50 @@
+name: Championship path difficulty validation
+on:
+  workflow_dispatch:
+  push:
+    branches: ['feat/championship-path-*']
+  pull_request:
+    paths:
+      - 'research/forecast/championship_path.py'
+      - 'research/tests/test_championship_path.py'
+      - '.github/workflows/championship-path.yml'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYTHONPATH: research
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s research/tests -p 'test_championship_path.py' -v
+      - run: |
+          mkdir -p research/outputs/path
+          python -m forecast.live --out research/outputs/path/ratings.json --games-out research/outputs/path/games.json --box-out research/outputs/path/legacy.json --research-box-out research/outputs/path/boxes.json --skip-espn
+          python -m forecast.march_identity --ratings research/outputs/path/ratings.json --out research/outputs/path/priors.json
+          python -m forecast.elo_v3_current --games research/outputs/path/games.json --ratings research/outputs/path/ratings.json --boxes research/outputs/path/legacy.json --out research/outputs/path/original.json
+          python -m forecast.march_responsive --out research/outputs/path/responsive-report.json --ratings research/outputs/path/ratings.json --games research/outputs/path/games.json --boxes research/outputs/path/boxes.json --priors research/outputs/path/priors.json --original research/outputs/path/original.json --current-out research/outputs/path/power.json
+          python -m forecast.field_scenarios --ratings research/outputs/path/ratings.json --games research/outputs/path/games.json --power research/outputs/path/power.json --out research/outputs/path/field.json --runs 100
+          python -m forecast.championship_contenders --ratings research/outputs/path/ratings.json --games research/outputs/path/games.json --boxes research/outputs/path/boxes.json --out research/outputs/path/profile.json
+      - run: |
+          python -m forecast.championship_path --field research/outputs/path/field.json --profile research/outputs/path/profile.json --out research/outputs/path/report.json
+          python - <<'PY'
+          import json,math
+          from pathlib import Path
+          d=json.loads(Path("research/outputs/path/report.json").read_text())
+          assert len(d["teams"])==76 and sum(t["openingGame"] for t in d["teams"])==24
+          assert d["official"] is False and d["automaticPromotion"] is False
+          for k,n in (("title",1),("finalFour",4)):
+              for metric in ("illustrative","alternativeMean"):
+                  assert math.isclose(sum(t[k][metric] for t in d["teams"]),n,abs_tol=1e-8)
+          PY
+          git diff --exit-code -- web/public/forecasts research/contender-captures
+      - uses: actions/upload-artifact@v4
+        with:
+          name: championship-path-evidence
+          path: research/outputs/path/report.json
+          if-no-files-found: error
