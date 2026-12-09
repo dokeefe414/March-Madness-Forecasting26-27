@@ -546,12 +546,13 @@ test("historical model lab separates source-verified old-season evaluation from 
  await expect(panel).toContainText("2025");
 });
 
-test("v1.8 five primary tabs and More preserve every original deep link",async ({page})=>{
+test("Six primary tabs and More preserve every original deep link",async ({page})=>{
  await page.goto("/");
  await expect(page.locator('main[data-hydrated="yes"]')).toBeVisible();
  const nav=page.locator(".mf-simple-nav:visible").first();
  await expect(nav).toBeVisible();
- await expect(nav.locator(":scope > button")).toHaveCount(5);
+ await expect(nav.locator(":scope > button")).toHaveCount(6);
+ await expect(nav.getByRole("button",{name:"Championship",exact:true})).toBeVisible();
  await expect(nav.locator(".mf-more summary")).toBeVisible();
  await section(page,"Archive");
  await expect(page).toHaveURL(/view=history/);
