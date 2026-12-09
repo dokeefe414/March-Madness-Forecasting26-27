@@ -1,0 +1,42 @@
+name: Regime probability calibration replay
+on:
+  workflow_dispatch:
+  push:
+    branches: ['feat/regime-calibration-*']
+  pull_request:
+    paths:
+      - 'research/forecast/regime_calibration.py'
+      - 'research/tests/test_regime_calibration.py'
+      - '.github/workflows/regime-calibration.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      PYTHONPATH: research
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s research/tests -p 'test_regime_calibration.py' -v
+      - run: |
+          python -m forecast.regime_calibration --out research/outputs/regime-calibration/report.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path("research/outputs/regime-calibration/report.json").read_text())
+          assert d["automaticPromotion"] is False
+          assert 0<=d["adjustedGames"]<=d["eligibleGames"]<=d["verifiedFinals"]
+          for k in ("v1VsProduction","v2VsProduction","v2VsV1","ungatedVsV1"):
+              assert d[k]["games"]==d["eligibleGames"]
+          assert sum(x["games"] for x in d["daily"])==d["eligibleGames"]
+          PY
+          git diff --exit-code -- web/public/forecasts research/contender-captures
+      - uses: actions/upload-artifact@v4
+        with:
+          name: regime-calibration-evidence
+          path: research/outputs/regime-calibration/report.json
+          if-no-files-found: error

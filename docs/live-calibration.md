@@ -31,3 +31,7 @@ date-block gain interval, daily replay, and prospective receipt counts.
 Small groups are descriptive. Listed-home denotes the source designation,
 not verified physical home-court advantage. All candidate comparisons
 use the same games as the production comparator. No unpaired ranking.
+
+## Regime-aware calibration challenger
+
+Fixed monotone piecewise logit slopes below/above 65% favorite confidence, limited listed-home slope/offset with support requirements, recency half-lives 14/28 days or uniform. Fit candidate grid with shrinkage and a mixed recency/unweighted objective on earlier known fit dates. Last four prior dates are a separate check against V1 (which itself uses those check dates conservatively); require incremental .001 Brier and nonworse log loss, else exact V1 fallback. Outer original captures are replay-only, matched cohort, separate raw candidate, neutral/home and confidence segments, day-block intervals, minimum 20 outer dates for research review. No V2 prospective receipts yet. Opponent quality excluded because frozen ratingInputs are not consistently present; never substitute current ratings. No changes to first picks or production.

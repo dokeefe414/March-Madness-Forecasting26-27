@@ -1,5 +1,6 @@
 "use client";
 import {useEffect,useState} from "react";
+import RegimeCalibrationEvidence from "./RegimeCalibrationEvidence";
 const base=process.env.NEXT_PUBLIC_BASE_PATH||"";
 type Metric={games:number;brier:number|null;logLoss:number|null;accuracy:number|null;ece:number|null};
 type Segment=Metric&{segment:string;dates:number;meanHomeProbability:number;observedHomeRate:number;meanFavoriteConfidence:number;observedFavoriteWinRate:number};
@@ -18,6 +19,7 @@ export default function CalibrationEvidence(){
  <h3>Confidence and <em>venue bias.</em></h3><p>Positive favorite gap means forecast confidence exceeds observed favorite success. Listed-home is the source designation, not independently verified arena advantage. Small segments are descriptive.</p>
  <button className="button-outline" onClick={()=>setDetail(v=>!v)}>{detail?"HIDE VENUE × CONFIDENCE":"SHOW VENUE × CONFIDENCE"}</button>
  <div className="ev2-table-scroll"><table className="ev2-table"><thead><tr><th>SEGMENT</th><th>GAMES / DATES</th><th>AVG FAVORITE CONF.</th><th>FAVORITE WIN RATE</th><th>CONF. GAP</th><th>HOME PROB.</th><th>HOME WIN RATE</th><th>BRIER</th></tr></thead><tbody>{report.segments.filter(s=>detail||!s.segment.includes(" / ")).map(s=><tr key={s.segment}><td>{s.segment}</td><td>{s.games} / {s.dates}</td><td>{pct(s.meanFavoriteConfidence)}</td><td>{pct(s.observedFavoriteWinRate)}</td><td>{((s.meanFavoriteConfidence-s.observedFavoriteWinRate)*100).toFixed(1)} pp</td><td>{pct(s.meanHomeProbability)}</td><td>{pct(s.observedHomeRate)}</td><td>{f(s.brier)}</td></tr>)}</tbody></table></div>
+ <RegimeCalibrationEvidence/>
  <h3>Retrospective replay versus <em>new first picks.</em></h3><p>Fit requires 200 earlier settled games across seven fit dates; the latest four known dates provide a separate check with at least 80 games. Adjust only when check Brier improves at least .001 and log loss does not worsen. Otherwise identity; insufficient sample abstains. Replay is not prospective evidence.</p>
  <div className="ev2-table-scroll"><table className="ev2-table"><thead><tr><th>COHORT</th><th>GAMES</th><th>PROD. BRIER</th><th>CALIB. BRIER</th><th>PROD. LOG LOSS</th><th>CALIB. LOG LOSS</th><th>PROD. ECE</th><th>CALIB. ECE</th></tr></thead><tbody>{([["As-of replay",report.replay.eligibleGames,report.replay.baseline,report.replay.candidate],["New frozen picks",report.prospective.verified,report.prospective.baseline,report.prospective.candidate]] as const).map(([name,n,a,b])=><tr key={name}><td>{name}</td><td>{n}</td><td>{f(a.brier)}</td><td>{f(b.brier)}</td><td>{f(a.logLoss)}</td><td>{f(b.logLoss)}</td><td>{f(a.ece)}</td><td>{f(b.ece)}</td></tr>)}</tbody></table></div>
  <p>Replay date-block gain interval: {report.replay.dateBlockGain95?.map(v=>f(v)).join(" to ")??"insufficient dates"}. Frozen receipts must reproduce independently from the ledger.</p>

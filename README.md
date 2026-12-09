@@ -1,3 +1,7 @@
+## December 8 — regime-aware calibration research
+
+Rolling-origin, monotone piecewise confidence calibration, venue shrinkage and recency weighting versus exact temperature V1 control. Nested earlier-date checks, read-only replay and matched-cohort evidence; no forecast changes. [Methodology](docs/live-calibration.md).
+
 ## December 8 — championship probability research
 
 All-assessed-team categorical title model with a development-selected rank control and rating/efficiency challenger, held-out proper scores and reliability bins, parameter-selection sensitivity and separate conditional bracket context. No automatic promotion or production changes. [Methodology](docs/championship-contenders.md).
