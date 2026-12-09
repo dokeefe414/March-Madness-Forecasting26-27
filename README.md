@@ -1,6 +1,10 @@
 ## December 8 — dedicated Championship Center
 
-Primary desktop/mobile navigation (`?view=championship`), shortcuts from Pulse and Field Watch, a shared team selector and five focused views. Deep links preserve `champPanel` and `champTeam`; only the active panel mounts. Research outputs, evidence gates and prediction archives remain unchanged. [Methodology](docs/championship-contenders.md).
+Primary desktop/mobile navigation (`?view=championship`), shortcuts from Pulse and Field Watch, shared team selector, five focused views and deep links. Research and prediction archives unchanged. [Methodology](docs/championship-contenders.md).
+
+## December 8 — preseason priors research reconciliation
+
+Preserve all current championship and forecast functionality; add historical preseason strength/uncertainty evidence to Model Lab. 24 prior settings tested against exact frozen matchup control; no active forecast changes. [Methodology](docs/preseason-priors.md).
 
 ## December 8 — championship probability research
 

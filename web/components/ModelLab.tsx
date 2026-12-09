@@ -19,6 +19,7 @@ import MarchForwardEvidence from "./MarchForwardEvidence";
 import MarchHoldoutEvidence from "./MarchHoldoutEvidence";
 import MarchOptimizationEvidence from "./MarchOptimizationEvidence";
 import MatchupContextEvidence from "./MatchupContextEvidence";
+import PreseasonPriorsEvidence from "./PreseasonPriorsEvidence";
 import ResidualGraphEvidence from "./ResidualGraphEvidence";
 import ShootingDistributionEvidence from "./ShootingDistributionEvidence";
 
@@ -123,6 +124,7 @@ export default function ModelLab({onOpenGames,onOpenAccuracy}:{onOpenGames?:()=>
    <MarchHoldoutEvidence/>
    <MarchOptimizationEvidence/>
    <MatchupContextEvidence/>
+   <PreseasonPriorsEvidence/>
    <ResidualGraphEvidence/>
    <ShootingDistributionEvidence/>
    <ApPollComparison/>

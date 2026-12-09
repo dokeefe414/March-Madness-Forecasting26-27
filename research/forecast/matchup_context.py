@@ -65,8 +65,9 @@ def features(x,y,day,venue):
         (min(x.road,4)-min(y.road,4))/4,
         float(x.last is not None and rest(x,day)==0)-float(y.last is not None and rest(y,day)==0)]
 
-def season_rows(games,pairs,priors,masked=False,return_state=False):
-    model=Filter(CONFIG,priors)
+def season_rows(games,pairs,priors,masked=False,return_state=False,initial_filter=None):
+    # Research injection only; existing live calls remain unchanged.
+    model=initial_filter if initial_filter is not None else Filter(CONFIG,priors)
     teams=defaultdict(Team);days=defaultdict(list);rows=[]
     for g in games:days[g.day_num].append(g)
     for day,batch in sorted(days.items()):
