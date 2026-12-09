@@ -7,7 +7,7 @@ import { matchupProbability, type RatingsDataset } from "../lib/models";
 import FullBracketLab from "./FullBracketLab";
 import ResearchLab from "./ResearchLab";
 import LiveSeason from "./LiveSeason";
-import ChampionshipContenders from "./ChampionshipContenders";
+import ChampionshipContenders,{ChampionshipEntry} from "./ChampionshipContenders";
 import GameCenter from "./GameCenter";
 import ModelLab from "./ModelLab";
 import SelectionLab from "./SelectionLab";
@@ -27,7 +27,7 @@ type TournamentArchive = {
   seeds: Record<string, string>;
   games: Array<{ day?: number; round?: string; winnerId: string; loserId: string; winnerScore: number; loserScore: number }>;
 };
-type Tab = "games" | "teams" | "models" | "current" | "selection" | "predictions" | "rankings" | "compare" | "bracket" | "research" | "history" | "method";
+type Tab = "games" | "teams" | "models" | "current" | "selection" | "championship" | "predictions" | "rankings" | "compare" | "bracket" | "research" | "history" | "method";
 type Sort = "rank" | "momentum" | "wins";
 
 function percent(value: number): string {
@@ -80,7 +80,7 @@ export default function Dashboard() {
   const sortedTeams = useMemo(() => [...data.teams].sort((a, b) => b.projectedRating - a.projectedRating), [data]);
   const [tab, setTab] = useState<Tab>("games");
   useEffect(()=>{
-    const supported:Tab[]=["games","teams","current","predictions","models","selection","rankings","compare","bracket","research","history","method"];
+    const supported:Tab[]=["games","teams","current","predictions","models","selection","championship","rankings","compare","bracket","research","history","method"];
     const sync=()=>{
       const requested=new URLSearchParams(window.location.search).get("view");
       setTab(requested&&supported.includes(requested as Tab)?requested as Tab:"games");
@@ -98,6 +98,7 @@ export default function Dashboard() {
     // Clear stale detail-specific selections when leaving that workspace.
     if(next!=="games")url.searchParams.delete("game");
     if(next!=="teams"&&next!=="games")url.searchParams.delete("team");
+    if(next!=="championship"){url.searchParams.delete("champPanel");url.searchParams.delete("champTeam");}
     window.history.pushState(null,"",url.toString());
   }
   function openTeam(teamId:string){
@@ -193,7 +194,7 @@ export default function Dashboard() {
             <span className="brand-title">MARCH<span>FORECAST</span></span>
           </button>
           <nav aria-label="Main navigation" className="desktop-nav mf-simple-nav">
-            {([["games","Find a Game"],["teams","Teams"],["bracket","Bracket"],["predictions","Accuracy & Picks"],["models","Model Lab"]] as [Tab,string][]).map(([id,label])=>
+            {([["games","Find a Game"],["teams","Teams"],["bracket","Bracket"],["predictions","Accuracy & Picks"],["models","Model Lab"],["championship","Championship"]] as [Tab,string][]).map(([id,label])=>
               <button key={id} type="button" aria-current={tab===id?"page":undefined} className={tab===id?"nav-link active":"nav-link"} onClick={()=>changeTab(id)}>{label}</button>)}
             <details key={"desktop-"+tab} className="mf-more">
               <summary aria-label="More pages">More <span aria-hidden="true">▾</span></summary>
@@ -211,7 +212,7 @@ export default function Dashboard() {
         </header>
 
         <nav className="mobile-nav mf-simple-nav" aria-label="Mobile main navigation">
-          {([["games","Find a Game"],["teams","Teams"],["bracket","Bracket"],["predictions","Accuracy & Picks"],["models","Model Lab"]] as [Tab,string][]).map(([id,label])=>
+          {([["games","Find a Game"],["teams","Teams"],["bracket","Bracket"],["predictions","Accuracy & Picks"],["models","Model Lab"],["championship","Championship"]] as [Tab,string][]).map(([id,label])=>
             <button type="button" key={id} aria-current={tab===id?"page":undefined} className={tab===id?"mobile-link active":"mobile-link"} onClick={()=>changeTab(id)}>{label}</button>)}
           <details key={"mobile-"+tab} className="mf-more">
             <summary aria-label="More pages">More <span aria-hidden="true">▾</span></summary>
@@ -226,8 +227,8 @@ export default function Dashboard() {
           </details>
         </nav>
         <div className="mf-location" aria-live="polite">
-          <span>{(["games","teams","bracket","predictions","models"] as Tab[]).includes(tab)?"YOUR WORKSPACE":"MORE / EXPLORE"}</span>
-          <strong>{({games:"Find a Game",teams:"Teams",bracket:"Bracket",predictions:"Accuracy & Picks",models:"Model Lab",current:"2027 Pulse",selection:"Field Watch",compare:"Matchups",rankings:"Historical",history:"Archive",research:"Research",method:"About"} as Record<Tab,string>)[tab]}</strong>
+          <span>{(["games","teams","bracket","predictions","models","championship"] as Tab[]).includes(tab)?"YOUR WORKSPACE":"MORE / EXPLORE"}</span>
+          <strong>{({games:"Find a Game",teams:"Teams",bracket:"Bracket",predictions:"Accuracy & Picks",models:"Model Lab",current:"2027 Pulse",selection:"Field Watch",championship:"Championship",compare:"Matchups",rankings:"Historical",history:"Archive",research:"Research",method:"About"} as Record<Tab,string>)[tab]}</strong>
           {tab!=="games"&&<button type="button" onClick={()=>changeTab("games")}>Back to Games</button>}
         </div>
 
@@ -292,8 +293,9 @@ export default function Dashboard() {
         {tab === "games" && <GameCenter onOpenAccuracy={()=>changeTab("predictions")} onOpenModels={()=>changeTab("models")} onOpenSelection={()=>changeTab("selection")}/>}
         {tab === "teams" && <TeamIntelligence/>}
         {tab === "models" && <ModelLab onOpenGames={()=>changeTab("games")} onOpenAccuracy={()=>changeTab("predictions")}/>}
-        {tab === "current" && <><ChampionshipContenders/><LiveSeason onOpenTeam={openTeam}/></>}
-        {tab === "selection" && <><ChampionshipContenders/><SelectionLab/></>}
+        {tab === "current" && <><ChampionshipEntry onOpen={()=>changeTab("championship")}/><LiveSeason onOpenTeam={openTeam}/></>}
+        {tab === "selection" && <><ChampionshipEntry onOpen={()=>changeTab("championship")}/><SelectionLab/></>}
+        {tab === "championship" && <ChampionshipContenders/>}
         {tab === "predictions" && <ForecastTracker/>}
         {tab === "research" && <ResearchLab/>}
 

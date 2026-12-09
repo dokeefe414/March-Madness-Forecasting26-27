@@ -1349,3 +1349,21 @@ body{background:radial-gradient(circle at 100% 0,#11333e 0,transparent 33%),radi
 @media(max-width:650px){.ev2{border-radius:17px;padding:15px}.ev2-method-strip{grid-template-columns:1fr;gap:10px}.ev2-title-row{align-items:flex-start}.ev2-stamp{min-width:0}.ev2-ap-metrics{grid-template-columns:1fr}.ev2-switch button{flex:1;min-width:145px}.ev2-table th,.ev2-table td{padding:9px 8px}}
 @media(max-width:440px){.ev2-stat-strip>div{padding:11px}.ev2-stat-strip small{font-size:8px}.ev2-stat-strip strong{font-size:30px}.ev2-bar-comparison>div{grid-template-columns:83px minmax(0,1fr) 53px;gap:5px}.ev2-bar-comparison>div>span{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.ev2-switch button,.ev2-filter button{transition:none}}
+
+/* One championship workspace; only the selected research panel mounts. */
+.champ-entry{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:20px 0;padding:18px 22px;border:1px solid #31574e;border-radius:14px;background:#102c33}
+.champ-entry h3{margin:5px 0;font-size:1.4rem}.champ-entry p{margin:0;color:#b7ceca}
+.champ-center,.champ-workspace,.champ-view,.champ-team-bar{min-width:0;max-width:100%}
+.champ-panel-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.champ-panel{min-width:0;text-align:left;border:1px solid #42665c;border-radius:10px;background:#15343b;color:#e1f3ed;padding:12px;display:flex;flex-direction:column;gap:5px;min-height:70px;overflow-wrap:anywhere}
+.champ-panel strong{font-size:13px}.champ-panel small{color:#b9ceca;line-height:1.4;font-size:11px}
+.champ-panel.active{background:#c3f4d3;color:#123129;border-color:#c3f4d3}.champ-panel.active small{color:#264b3b}
+.champ-panel:focus-visible,.champ-team-bar select:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.champ-team-bar{border:1px solid #31574e;border-radius:12px;padding:12px 16px;background:#10282d;margin:0 0 18px}
+.champ-team-bar label{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.champ-team-bar select{max-width:100%;min-width:0}
+.champ-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.champ-summary>div{min-width:0;padding:12px;background:#0b2026;border-radius:8px;border:1px solid #31534b;display:flex;flex-direction:column;gap:5px;overflow-wrap:anywhere}
+.champ-summary small{font-size:10px;letter-spacing:.5px;color:#a3c7b9}.champ-summary strong{font-size:clamp(14px,2vw,20px);color:#e5f9ec}.champ-summary span{font-size:12px;color:#b7cdca}
+.champ-view{display:flex;flex-direction:column;gap:14px}.champ-view>.ev2-content{min-width:0;margin:0}.champ-quick-links{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:950px){.champ-panel-nav{grid-template-columns:repeat(3,minmax(0,1fr))}.champ-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:500px){.champ-panel-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.champ-panel small{font-size:10px}.champ-team-bar{padding:10px}.champ-summary>div{padding:9px}.champ-entry{padding:14px}.champ-entry .button-primary{width:100%}}
