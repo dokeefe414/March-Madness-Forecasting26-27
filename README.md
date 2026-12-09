@@ -1,3 +1,7 @@
+## December 9 — expanded training context
+
+Multi-window opponent strength, shrunk residual variability and prior-meeting evidence, exact matched offsets for strong preseason and frozen calibration, chronological incremental tests. No inferred cross-provider joins or production changes. [Methodology](docs/expanded-context.md).
+
 ## December 8 — ML feature ablation and compact optimization
 
 Seven group-removal refits and 180 development-only boosted-tree subset/configuration/blend trials. Exact original boosting, calibration and strong matchup controls; no automatic promotion or production changes. [Methodology](docs/ml-feature-optimization.md).
