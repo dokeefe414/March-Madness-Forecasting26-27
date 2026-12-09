@@ -1,0 +1,50 @@
+name: Championship movement and capture validation
+on:
+  workflow_dispatch:
+  push:
+    branches: ['feat/championship-movement-*']
+  pull_request:
+    paths:
+      - 'research/forecast/championship_movement.py'
+      - 'research/forecast/championship_contenders.py'
+      - 'research/tests/test_championship_movement.py'
+      - '.github/workflows/championship-movement.yml'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      PYTHONPATH: research
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s research/tests -p 'test_championship_*.py' -v
+      - run: python -m forecast.live --out research/outputs/movement/ratings.json --games-out research/outputs/movement/games.json --research-box-out research/outputs/movement/boxes.json --skip-espn
+      - run: python -m forecast.championship_contenders --ratings research/outputs/movement/ratings.json --games research/outputs/movement/games.json --boxes research/outputs/movement/boxes.json --out research/outputs/movement/profile.json
+      - run: |
+          python -m forecast.championship_movement build --profile research/outputs/movement/profile.json --archive research/contender-captures --out research/outputs/movement/movement.json --capture research/outputs/movement/capture.json
+          python -m forecast.championship_movement verify --capture research/outputs/movement/capture.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path("research/outputs/movement/movement.json").read_text())
+          assert d["dailyComparison"] is not None
+          for k in ("dailyComparison","weeklyComparison","publishedComparison"):
+              if d[k] is None:continue
+              assert d[k]["from"]<d[k]["to"]==d["asOf"]
+              for m in d[k]["modes"].values():
+                  if m["status"]!="ready":continue
+                  added=sum(t["after"]=="matches" for t in m["newlyAssessed"])
+                  lost=sum(t["before"]=="matches" for t in m["lostAssessment"])
+                  assert m["newCount"]-m["oldCount"]==len(m["entered"])-len(m["exited"])+added-lost
+          PY
+          git diff --exit-code -- web/public/forecasts research/contender-captures
+      - uses: actions/upload-artifact@v4
+        with:
+          name: championship-movement-evidence
+          path: research/outputs/movement/*.json
+          if-no-files-found: error

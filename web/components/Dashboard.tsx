@@ -7,6 +7,7 @@ import { matchupProbability, type RatingsDataset } from "../lib/models";
 import FullBracketLab from "./FullBracketLab";
 import ResearchLab from "./ResearchLab";
 import LiveSeason from "./LiveSeason";
+import ChampionshipContenders from "./ChampionshipContenders";
 import GameCenter from "./GameCenter";
 import ModelLab from "./ModelLab";
 import SelectionLab from "./SelectionLab";
@@ -291,8 +292,8 @@ export default function Dashboard() {
         {tab === "games" && <GameCenter onOpenAccuracy={()=>changeTab("predictions")} onOpenModels={()=>changeTab("models")} onOpenSelection={()=>changeTab("selection")}/>}
         {tab === "teams" && <TeamIntelligence/>}
         {tab === "models" && <ModelLab onOpenGames={()=>changeTab("games")} onOpenAccuracy={()=>changeTab("predictions")}/>}
-        {tab === "current" && <LiveSeason onOpenTeam={openTeam}/>}
-        {tab === "selection" && <SelectionLab/>}
+        {tab === "current" && <><ChampionshipContenders/><LiveSeason onOpenTeam={openTeam}/></>}
+        {tab === "selection" && <><ChampionshipContenders/><SelectionLab/></>}
         {tab === "predictions" && <ForecastTracker/>}
         {tab === "research" && <ResearchLab/>}
 

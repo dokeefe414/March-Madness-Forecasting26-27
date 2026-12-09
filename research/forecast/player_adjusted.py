@@ -15,15 +15,15 @@ VERSION="player-adjusted-strength-v1"
 TRAIN=(2022,2023)
 SELECT=2024
 TEST=(2025,2026)
-# Asset ID, provider byte count and SHA-256 when published. Older assets
-# lack provider digest; record observed digest, never claim immutable pin.
+# Asset ID, byte count, and pinned SHA-256. Older assets use observed
+# digests from the successful December 7 benchmark, not provider claims.
 PLAYER={
  2021:(530377389,2332195,"5fab65cc7be24e8c6b07672c8f661bbf14fe5a93f256d2ca4a1a9a7b63bb006f"),
  2022:(530379464,3259472,"86e3b24159222f27e150085aa91935de549ff4f45b3f5823d130595cf83a3ff4"),
- 2023:(136827998,4300755,None),2024:(203075479,4293818,None),
+ 2023:(136827998,4300755,"5ab4586a8bcb7822a5cff94de3b97355d1d77a727d0320b44904a846b2474e05"),2024:(203075479,4293818,"5a0953a8199af746873f9a5cb48d31d327f489e220e65f9c6878830bf550de2a"),
  2025:(530382386,3497463,ASSETS[2025][0]),2026:(540047372,3397951,ASSETS[2026][0])}
-SCHEDULE={2021:(103093437,465503,None),2022:(103094603,621024,None),
- 2023:(136828039,1039184,None),2024:(203075540,1024630,None),
+SCHEDULE={2021:(103093437,465503,"26b26e9fd035a567ca66e65fadd8a3df9482e25e4a1c63ff40466e0d99c9cc76"),2022:(103094603,621024,"75a702d5c8db85bfd7ad30bc046a801742b88ac3f7a900d7e05450a6a4c10276"),
+ 2023:(136828039,1039184,"1a75500bd669a2e0f01b39623a1aa28d8d4cc1b8658f8adbabfc5319c73c496c"),2024:(203075540,1024630,"27889ecf392a9a6281e7898dc39d51a2f4a4576f689533dda0d67c4d57d52602"),
  2025:(476258610,1433410,"e01bf54b51c8d71b00cd8144e9a022ed170af2c2e57787b1cef672340891c45b"),
  2026:(540063494,1761833,"480896940f9502e537513386efa1ece6ed9cac0bcd8bd30f3493aa6254912aec")}
 SCHED_BASE="https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules/"
@@ -48,7 +48,7 @@ def download(year,kind,folder):
     folder.mkdir(parents=True,exist_ok=True);path=folder/name;path.write_bytes(raw)
     table=pq.ParquetFile(path);fields=FIELDS if kind=="player" else SCHED_FIELDS
     if not set(fields)<=set(table.schema_arrow.names):raise ValueError("Missing source fields "+name)
-    return table.read(columns=list(fields)).to_pylist(),{"assetId":aid,"bytes":size,"sha256":digest,"providerPinned":expected is not None,"url":url}
+    return table.read(columns=list(fields)).to_pylist(),{"assetId":aid,"bytes":size,"sha256":digest,"digestPinned":expected is not None,"providerPinned":bool(meta.get("digest")),"url":url}
 
 def schedule_index(rows,year):
     result={};bad=set()

@@ -1,0 +1,50 @@
+name: Championship confidence historical validation
+on:
+  workflow_dispatch:
+  push:
+    branches: ['feat/championship-confidence-*']
+  pull_request:
+    paths:
+      - 'research/forecast/championship_confidence.py'
+      - 'research/tests/test_championship_confidence.py'
+      - '.github/workflows/championship-confidence.yml'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    env:
+      PYTHONPATH: research
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s research/tests -p 'test_championship_confidence.py' -v
+      - run: |
+          python -m forecast.live --out research/outputs/confidence/ratings.json --games-out research/outputs/confidence/games.json --research-box-out research/outputs/confidence/boxes.json --skip-espn
+          python -m forecast.championship_contenders --ratings research/outputs/confidence/ratings.json --games research/outputs/confidence/games.json --boxes research/outputs/confidence/boxes.json --out research/outputs/confidence/profile.json
+          python -m forecast.championship_confidence --profile research/outputs/confidence/profile.json --ratings research/outputs/confidence/ratings.json --games research/outputs/confidence/games.json --out research/outputs/confidence/report.json
+      - run: |
+          python - <<'PY'
+          import json,math
+          from pathlib import Path
+          d=json.loads(Path("research/outputs/confidence/report.json").read_text())
+          m=d["model"]
+          assert d["automaticPromotion"] is False
+          assert len(d["teams"])>=300
+          assert len(d["teams"])==len({t["teamId"] for t in d["teams"]})
+          assert len(d["holdoutSeasons"])==12
+          if not m["historicalGate"]:assert m["effectiveWeights"]==[1,0,0,0,0,0]
+          for t in d["teams"]:
+              assert 0<=t["index"]<=100.0000001
+              assert math.isclose(sum(v["contribution"] for v in t["components"]),t["index"],abs_tol=1e-9)
+              assert math.isclose(sum(v["weight"] for v in t["components"]),1,abs_tol=1e-9)
+          PY
+          git diff --exit-code -- web/public/forecasts research/contender-captures
+      - uses: actions/upload-artifact@v4
+        with:
+          name: championship-confidence-evidence
+          path: research/outputs/confidence/report.json
+          if-no-files-found: error

@@ -22,3 +22,5 @@ Historical screen only, no promotion, live receipt or production changes.
 Run `PYTHONPATH=research python -m forecast.player_adjusted --out research/outputs/player-adjusted.json` with pinned pyarrow from requirements-player.txt.
 Dedicated CI publishes actual source evidence; Model Lab shows the benchmark
 when present. Older source hashes need pinning after the first run.
+
+Reconciliation (December 8): older assets without publisher digests now require the exact SHA-256 observed during the successful December 7 benchmark. The report distinguishes pinned bytes from provider-published digest metadata. Historical gain .000250 Brier, below the incremental gate; no promotion.
