@@ -1,6 +1,10 @@
 ## December 8 — regime-aware calibration research
 
-Rolling-origin, monotone piecewise confidence calibration, venue shrinkage and recency weighting versus exact temperature V1 control. Nested earlier-date checks, read-only replay and matched-cohort evidence; no forecast changes. [Methodology](docs/live-calibration.md).
+Rolling-origin calibration challenger evaluated on 328 original settled picks: V1 Brier .206614, V2 .207337; incremental gate not met, retain V1. No forecast changes. [Methodology](docs/live-calibration.md).
+
+## December 8 — preseason priors research reconciliation
+
+Preserve all current championship and forecast functionality; add historical preseason strength/uncertainty evidence to Model Lab. 24 prior settings tested against exact frozen matchup control; no active forecast changes. [Methodology](docs/preseason-priors.md).
 
 ## December 8 — championship probability research
 
