@@ -1133,7 +1133,7 @@ test("Championship Center deep links, shared team selection and lazy panel mount
   const center=page.locator("#championship-center");
   await expect(center.getByRole("heading",{name:"Championship Center"})).toBeVisible();
   await expect(center.getByLabel("Selected championship team")).toHaveValue("beta");
-  await expect(center.getByText("Beta University",{exact:true}).first()).toBeVisible();
+  await expect(center.locator(".champ-summary")).toContainText("Beta University");
   await expect(center.getByRole("heading",{name:"Who can historically win?"})).toBeVisible();
   await expect(center.getByRole("button",{name:/Historical fit Rules, tiers and checklist/})).toHaveAttribute("aria-pressed","true");
   expect(requests.some(u=>u.endsWith("championship-dna.json"))).toBeFalsy();
