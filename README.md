@@ -1,3 +1,7 @@
+## December 9 — verified historical data integration
+
+Pinned ESPN-derived schedules, player boxes, season conference memberships and two roster snapshots; exact game/team/score joins, earlier conference strength and observed rotations, venue transition coverage, deterministic compressed training artifact. [Methodology](docs/historical-integration.md). No production changes.
+
 ## December 9 — expanded training context
 
 Multi-window opponent strength, shrunk residual variability and prior-meeting evidence, exact matched offsets for strong preseason and frozen calibration, chronological incremental tests. No inferred cross-provider joins or production changes. [Methodology](docs/expanded-context.md).
