@@ -121,6 +121,12 @@ jobs:
         env:
           PYTHONPATH: research
         run: python -m forecast.preseason_priors --out web/public/research/preseason-priors.json
+      - name: Optional sustained team regime research
+        continue-on-error: true
+        timeout-minutes: 6
+        env:
+          PYTHONPATH: research
+        run: python -m forecast.team_regime --ratings web/public/current/2027.json --games web/public/current/2027-games.json --boxes web/public/current/2027-native-box-games.json --priors web/public/current/march-priors.json --out web/public/research/team-regime.json
       - name: Optional matchup context historical research
         continue-on-error: true
         timeout-minutes: 12

@@ -1,3 +1,7 @@
+## December 8 — sustained team regime detection
+
+Opponent-adjusted residual trend watch with paired three-point deviation sensitivity, stronger preseason + matchup historical control, development-only parameter grid and held-out forecast ablation. Live descriptive team form, no rating or first-pick changes. [Methodology](docs/team-regime.md).
+
 ## December 8 — regime-aware calibration research
 
 Rolling-origin calibration challenger evaluated on 328 original settled picks: V1 Brier .206614, V2 .207337; incremental gate not met, retain V1. No forecast changes. [Methodology](docs/live-calibration.md).
