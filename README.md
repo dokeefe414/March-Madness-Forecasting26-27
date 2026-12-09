@@ -1,3 +1,7 @@
+## December 8 — sustained team regime detection
+
+Opponent-adjusted residual trend watch with paired three-point deviation sensitivity, stronger preseason + matchup historical control, development-only parameter grid and held-out forecast ablation. Live descriptive team form, no rating or first-pick changes. [Methodology](docs/team-regime.md).
+
 ## December 8 — preseason priors research reconciliation
 
 Preserve all current championship and forecast functionality; add historical preseason strength/uncertainty evidence to Model Lab. 24 prior settings tested against exact frozen matchup control; no active forecast changes. [Methodology](docs/preseason-priors.md).

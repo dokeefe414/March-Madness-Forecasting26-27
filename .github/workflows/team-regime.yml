@@ -1,0 +1,49 @@
+name: Sustained team regime detection research
+on:
+  workflow_dispatch:
+  push:
+    branches: ['feat/team-regime-detection-*']
+  pull_request:
+    paths:
+      - 'research/forecast/team_regime.py'
+      - 'research/tests/test_team_regime.py'
+      - '.github/workflows/team-regime.yml'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONPATH: research
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s research/tests -p 'test_team_regime.py' -v
+      - run: |
+          python -m forecast.live --out research/outputs/team-regime/ratings.json --games-out research/outputs/team-regime/games.json --research-box-out research/outputs/team-regime/boxes.json --skip-espn
+          python -m forecast.march_identity --ratings research/outputs/team-regime/ratings.json --out research/outputs/team-regime/priors.json
+          python -m forecast.team_regime --ratings research/outputs/team-regime/ratings.json --games research/outputs/team-regime/games.json --boxes research/outputs/team-regime/boxes.json --priors research/outputs/team-regime/priors.json --out research/outputs/team-regime/report.json
+      - run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path("research/outputs/team-regime/report.json").read_text())
+          h=d["historical"];c=d["current"]
+          assert d["automaticPromotion"] is False
+          assert h["holdout"]["raw"]["baseline"]["games"]==h["holdout"]["shootingAdjusted"]["baseline"]["games"]>=25000
+          assert 0<=h["triggeredHoldoutGames"]<=h["eligibleHoldoutGames"]<=h["holdout"]["raw"]["baseline"]["games"]
+          assert sum(c["statusCounts"].values())==len(c["teams"])>=300
+          assert len(c["teams"])==len({t["teamId"] for t in c["teams"]})
+          for t in c["teams"]:
+              if t["status"]=="unassessed":assert t["adjusted"] is None
+              else:assert t["adjusted"]["window"] in (4,6) and t["verifiedPrior"]
+          PY
+          git diff --exit-code -- web/public/forecasts research/contender-captures
+      - uses: actions/upload-artifact@v4
+        with:
+          name: team-regime-evidence
+          path: research/outputs/team-regime/report.json
+          if-no-files-found: error
