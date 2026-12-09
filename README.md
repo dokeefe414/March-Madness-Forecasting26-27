@@ -1,3 +1,7 @@
+## December 9 — verified historical data integration
+
+Pinned ESPN-derived schedules, player boxes, season conference memberships and two roster snapshots; exact game/team/score joins, earlier conference strength and observed rotations, venue transition coverage, deterministic compressed training artifact. [Methodology](docs/historical-integration.md). No production changes.
+
 ## December 8 — ML feature ablation and compact optimization
 
 Seven group-removal refits and 180 development-only boosted-tree subset/configuration/blend trials. Exact original boosting, calibration and strong matchup controls; no automatic promotion or production changes. [Methodology](docs/ml-feature-optimization.md).

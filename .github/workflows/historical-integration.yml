@@ -1,0 +1,45 @@
+name: Verified historical data integration
+on:
+  workflow_dispatch:
+  push:
+    branches: ['feat/verified-historical-integration-*']
+  pull_request:
+    paths:
+      - 'research/forecast/historical_integration.py'
+      - 'research/tests/test_historical_integration.py'
+      - '.github/workflows/historical-integration.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYTHONPATH: research
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r research/requirements-player.txt
+      - run: python -m unittest discover -s research/tests -p 'test_historical_integration.py' -v
+      - run: |
+          python -m forecast.historical_integration --out research/outputs/historical-integration/manifest.json --dataset research/outputs/historical-integration/games.jsonl.gz
+          python - <<'PY'
+          import gzip,hashlib,json
+          from pathlib import Path
+          p=Path("research/outputs/historical-integration");d=json.loads((p/"manifest.json").read_text());raw=(p/"games.jsonl.gz").read_bytes();payload=gzip.decompress(raw)
+          assert hashlib.sha256(raw).hexdigest()==d["dataset"]["sha256Gzip"]
+          assert hashlib.sha256(payload).hexdigest()==d["dataset"]["sha256Uncompressed"]
+          rows=[json.loads(l) for l in payload.splitlines()]
+          assert len(rows)==d["dataset"]["rows"]==sum(s["diGames"] for s in d["seasons"])
+          assert len(rows)>=15000 and len({(r["season"],r["gameId"]) for r in rows})==len(rows)
+          assert d["automaticPromotion"] is False and all(not r["pregameEligible"] for r in d["rosterAudit"].values())
+          assert all(set(r["labels"])=={"homeScore","awayScore","homeWin"} for r in rows)
+          PY
+          git diff --exit-code -- web/public/forecasts research/contender-captures
+      - uses: actions/upload-artifact@v4
+        with:
+          name: historical-integration-dataset
+          path: research/outputs/historical-integration/
+          if-no-files-found: error

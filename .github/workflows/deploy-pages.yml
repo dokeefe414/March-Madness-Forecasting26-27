@@ -332,6 +332,12 @@ jobs:
         env:
           PYTHONPATH: research
         run: python -m forecast.player_adjusted --out web/public/research/player-adjusted.json
+      - name: Optional historical integration coverage
+        continue-on-error: true
+        timeout-minutes: 8
+        env:
+          PYTHONPATH: research
+        run: python -m forecast.historical_integration --out web/public/research/historical-integration.json
       - name: Publish read-only live probability calibration audit
         continue-on-error: true
         timeout-minutes: 3
