@@ -1,0 +1,180 @@
+{
+  "bySeason": [
+    {
+      "season": 2023,
+      "trainingGames": 67,
+      "models": {
+        "baseline": {
+          "games": 67,
+          "covered": 67,
+          "brier": 0.23717476,
+          "logLoss": 0.666468524
+        },
+        "conference": {
+          "games": 67,
+          "covered": 67,
+          "brier": 0.220254421,
+          "logLoss": 0.635347576
+        },
+        "venue": {
+          "games": 67,
+          "covered": 67,
+          "brier": 0.23390217,
+          "logLoss": 0.658716294
+        },
+        "rotation": {
+          "games": 67,
+          "covered": 67,
+          "brier": 0.237474086,
+          "logLoss": 0.667967112
+        },
+        "combined": {
+          "games": 67,
+          "covered": 67,
+          "brier": 0.220164542,
+          "logLoss": 0.633161949
+        }
+      }
+    },
+    {
+      "season": 2024,
+      "trainingGames": 134,
+      "models": {
+        "baseline": {
+          "games": 67,
+          "covered": 67,
+          "brier": 0.225417838,
+          "logLoss": 0.640233901
+        },
+        "conference": {
+          "games": 67,
+          "covered": 67,
+          "brier": 0.210481642,
+          "logLoss": 0.604980089
+        },
+        "venue": {
+          "games": 67,
+          "covered": 67,
+          "brier": 0.215045579,
+          "logLoss": 0.619493301
+        },
+        "rotation": {
+          "games": 67,
+          "covered": 67,
+          "brier": 0.226506701,
+          "logLoss": 0.641676474
+        },
+        "combined": {
+          "games": 67,
+          "covered": 67,
+          "brier": 0.202741418,
+          "logLoss": 0.589749085
+        }
+      }
+    },
+    {
+      "season": 2025,
+      "trainingGames": 201,
+      "models": {
+        "baseline": {
+          "games": 67,
+          "covered": 67,
+          "brier": 0.206407514,
+          "logLoss": 0.601406824
+        },
+        "conference": {
+          "games": 67,
+          "covered": 67,
+          "brier": 0.165977159,
+          "logLoss": 0.509884495
+        },
+        "venue": {
+          "games": 67,
+          "covered": 67,
+          "brier": 0.216555372,
+          "logLoss": 0.623515641
+        },
+        "rotation": {
+          "games": 67,
+          "covered": 67,
+          "brier": 0.206221627,
+          "logLoss": 0.601069462
+        },
+        "combined": {
+          "games": 67,
+          "covered": 67,
+          "brier": 0.177644468,
+          "logLoss": 0.534507489
+        }
+      }
+    },
+    {
+      "season": 2026,
+      "trainingGames": 268,
+      "models": {
+        "baseline": {
+          "games": 67,
+          "covered": 67,
+          "brier": 0.211358034,
+          "logLoss": 0.611860799
+        },
+        "conference": {
+          "games": 67,
+          "covered": 67,
+          "brier": 0.180120983,
+          "logLoss": 0.534130377
+        },
+        "venue": {
+          "games": 67,
+          "covered": 67,
+          "brier": 0.209786778,
+          "logLoss": 0.609146066
+        },
+        "rotation": {
+          "games": 67,
+          "covered": 67,
+          "brier": 0.208695813,
+          "logLoss": 0.605533766
+        },
+        "combined": {
+          "games": 67,
+          "covered": 67,
+          "brier": 0.182813054,
+          "logLoss": 0.538478485
+        }
+      }
+    }
+  ],
+  "pooled": {
+    "baseline": {
+      "games": 268,
+      "covered": 268,
+      "brier": 0.220089536,
+      "logLoss": 0.629992512
+    },
+    "conference": {
+      "games": 268,
+      "covered": 268,
+      "brier": 0.194208551,
+      "logLoss": 0.571085634
+    },
+    "venue": {
+      "games": 268,
+      "covered": 268,
+      "brier": 0.218822475,
+      "logLoss": 0.627717826
+    },
+    "rotation": {
+      "games": 268,
+      "covered": 268,
+      "brier": 0.219724557,
+      "logLoss": 0.629061703
+    },
+    "combined": {
+      "games": 268,
+      "covered": 268,
+      "brier": 0.19584087,
+      "logLoss": 0.573974252
+    }
+  }
+}

@@ -86,12 +86,12 @@ def side(rows):
             sum(p["points"] for p in players.values())==own):raise ValueError("Incomplete rotation or points")
     return {"team":next(iter(team_ids)),"opponent":next(iter(opps)),"score":own,"opponentScore":opp,"minutes":minutes,"players":players}
 
-def parse(rows,year,cutoff):
+def parse(rows,year,cutoff, *, season_types=(2,)):
     groups=defaultdict(list);bad=Counter();rejected=set();raw_events=set()
     for r in rows:
         gid=None
         try:
-            if integer(r["season"])!=year or integer(r["season_type"])!=2:continue
+            if integer(r["season"])!=year or integer(r["season_type"]) not in season_types:continue
             gid=ident(r["game_id"]);day=date.fromisoformat(str(r["game_date"])[:10])
             if not date(year-1,10,1)<=day<=date(year,4,30) or day>=cutoff:continue
             raw_events.add(gid)

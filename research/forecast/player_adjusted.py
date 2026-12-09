@@ -50,11 +50,11 @@ def download(year,kind,folder):
     if not set(fields)<=set(table.schema_arrow.names):raise ValueError("Missing source fields "+name)
     return table.read(columns=list(fields)).to_pylist(),{"assetId":aid,"bytes":size,"sha256":digest,"digestPinned":expected is not None,"providerPinned":bool(meta.get("digest")),"url":url}
 
-def schedule_index(rows,year):
+def schedule_index(rows,year, *, season_types=(2,)):
     result={};bad=set()
     for r in rows:
         try:
-            if integer(r["season"])!=year or integer(r["season_type"])!=2 or r["status_type_name"]!="STATUS_FINAL" or r["status_type_completed"] is not True:continue
+            if integer(r["season"])!=year or integer(r["season_type"]) not in season_types or r["status_type_name"]!="STATUS_FINAL" or r["status_type_completed"] is not True:continue
             gid=ident(r["game_id"]);h,a=ident(r["home_id"]),ident(r["away_id"]);hs,as_=integer(r["home_score"]),integer(r["away_score"])
             day=date.fromisoformat(str(r["game_date"])[:10])
             if type(r["neutral_site"]) is not bool or h==a or min(hs,as_)<=0 or hs==as_ or not date(year-1,10,1)<=day<=date(year,4,30):continue

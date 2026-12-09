@@ -1,3 +1,7 @@
+## December 9 — NCAA tournament backtest
+
+Across 268 held-out games in the 2023–26 tournaments, adding prior conference strength to Elo lowered Brier from 0.22009 to 0.19421. Model Lab includes all four yearly comparisons and feature coverage. [Results and reproduction](docs/tournament-context.md).
+
 ## December 9 — verified historical data integration
 
 Pinned ESPN-derived schedules, player boxes, season conference memberships and two roster snapshots; exact game/team/score joins, earlier conference strength and observed rotations, venue transition coverage, deterministic compressed training artifact. [Methodology](docs/historical-integration.md). No production changes.
