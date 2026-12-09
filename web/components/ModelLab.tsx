@@ -22,6 +22,7 @@ import MatchupContextEvidence from "./MatchupContextEvidence";
 import PreseasonPriorsEvidence from "./PreseasonPriorsEvidence";
 import AdaptiveSelectionEvidence from "./AdaptiveSelectionEvidence";
 import NonlinearMLEvidence from "./NonlinearMLEvidence";
+import MLFeatureEvidence from "./MLFeatureEvidence";
 import PlayerIntelligenceEvidence from "./PlayerIntelligenceEvidence";
 import PlayerAdjustedEvidence from "./PlayerAdjustedEvidence";
 import TeamRegimeEvidence from "./TeamRegimeEvidence";
@@ -132,6 +133,7 @@ export default function ModelLab({onOpenGames,onOpenAccuracy}:{onOpenGames?:()=>
    <PreseasonPriorsEvidence/>
    <AdaptiveSelectionEvidence/>
    <NonlinearMLEvidence/>
+   <MLFeatureEvidence/>
    <PlayerIntelligenceEvidence/>
    <PlayerAdjustedEvidence/>
    <TeamRegimeEvidence/>

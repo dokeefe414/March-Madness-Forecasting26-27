@@ -138,6 +138,15 @@ jobs:
         run: |
           python -m pip install -r research/requirements-ml.txt
           python -m forecast.nonlinear_ml --out web/public/research/nonlinear-ml.json
+      - name: Optional ML feature ablation research
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          PYTHONPATH: research
+          OMP_NUM_THREADS: "2"
+          OPENBLAS_NUM_THREADS: "2"
+          MKL_NUM_THREADS: "2"
+        run: python -m forecast.ml_feature_optimization --out web/public/research/ml-feature-optimization.json
       - name: Optional sustained team regime research
         continue-on-error: true
         timeout-minutes: 6
