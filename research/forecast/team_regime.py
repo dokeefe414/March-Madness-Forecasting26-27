@@ -104,7 +104,7 @@ def replay_year(games,pairs,model,context=None):
                 luck=3*((hs[0]-hs[1]*x.shot_rate(y))-(as_[0]-as_[1]*y.shot_rate(x)))
                 adjusted=clip(raw-luck/MARGIN_SCALE)
             updates[h].append((raw,adjusted,luck,hs,as_))
-            updates[a].append((-raw,-adjusted,-luck if luck is not None else None,as_,hs))
+            updates[a].append((-raw,-adjusted if adjusted is not None else None,-luck if luck is not None else None,as_,hs))
             observations.append((h,a,margin,"unknown"))
         for team,obs in updates.items():
             t=states[team];n=len(obs);paired=[o for o in obs if o[1] is not None]
