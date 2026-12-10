@@ -18,6 +18,7 @@ type Report={schemaVersion:number;mode:"first-pick-forward-research";
  observedScheduleChanges:Array<{eventId:string;home:string;away:string;originalListedStartUtc:string;revisedListedStartUtc:string}>};
  overall:RecordMetric;daily:Array<RecordMetric&{period:string}>;
  weekly:Array<RecordMetric&{period:string}>;pairedComparisons:Comparison[];
+ conferenceShadow?: Array<{cohort:string;frozen:number;elo:RecordMetric;conference:RecordMetric}>;
  frozenScoreResults:Score;reviewOnly:true;autoPromoted:false};
 const metric=(n:number|null|undefined,d=4)=>n==null?"—":n.toFixed(d);
 const pct=(n:number|null|undefined)=>n==null?"—":(100*n).toFixed(1)+"%";
@@ -81,6 +82,15 @@ export default function AccuracyDashboard(){
        {x.dateBlockGain95&&<small className="v19-interval">95% date-block interval: {x.dateBlockGain95.map(v=>metric(v,5)).join(" to ")}</small>}</td>
      </tr>)}</tbody></table></div>
     <p className="v12-subtle">All candidate comparisons use their original frozen probabilities against original Elo on the same independently verified events. A smaller sample, or an interval spanning zero, does not justify promotion; model updates require explicit review.</p>
+    {report.conferenceShadow && <section><h4>Prospective conference strength</h4>
+      <p>Fitted on 335 historical tournament games. Only the earliest pregame forecast counts.
+        The tournament row requires an NCAA championship designation in the scheduled fixture.</p>
+      <div className="v15-score-table-wrap"><table className="v15-score-table">
+        <thead><tr>{["Fixtures","Frozen","Verified finals","Elo Brier","Conference Brier","Elo log loss","Conference log loss"].map(h=><th key={h}>{h}</th>)}</tr></thead>
+        <tbody>{report.conferenceShadow.map(x=><tr key={x.cohort}><th scope="row">{x.cohort}</th>
+          <td>{x.frozen}</td><td>{x.elo.games}</td><td>{metric(x.elo.brier)}</td><td>{metric(x.conference.brier)}</td>
+          <td>{metric(x.elo.logLoss)}</td><td>{metric(x.conference.logLoss)}</td></tr>)}</tbody>
+      </table></div></section>}
     <div className="v19-group-head"><h4>Actual experimental score prediction error</h4></div>
     <div className="v19-score">
       <div><small>FROZEN PREGAME SCORE FORECASTS SCORED</small><strong>{report.frozenScoreResults.games}</strong></div>

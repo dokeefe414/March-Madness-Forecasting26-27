@@ -176,5 +176,18 @@
       "brier": 0.19584087,
       "logLoss": 0.573974252
     }
+  },
+  "conferenceFit": {
+    "version": "conference-shadow-v1",
+    "trainingSeasons": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "games": 335,
+    "ridge": 0.04,
+    "weight": 0.824785524
   }
 }

@@ -21,6 +21,7 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
+from .conference_shadow import ConferenceShadow
 from .core import matchup_probability
 from .reference import canonical
 from .live import SOURCE_URL, final_games, fetch_csv, build_current
@@ -163,7 +164,8 @@ def forecast_scheduled(scoreboards: list[dict], ratings: dict,
                        ensemble_model: dict | None = None,
                        scored_games: list[dict] | None = None,
                        elo3_shadow: Elo3Pregame | None = None,
-                       march_shadow: MarchPregame | None = None) -> dict:
+                       march_shadow: MarchPregame | None = None,
+                       conference_shadow: ConferenceShadow | None = None) -> dict:
     """Strict as-of future-start verification and source identity matching."""
     generated_at = generated_at.astimezone(timezone.utc)
     retrieved = parse_time(ratings["retrievedAtUtc"])
@@ -321,7 +323,20 @@ def forecast_scheduled(scoreboards: list[dict], ratings: dict,
                 except (ValueError,KeyError,TypeError,ArithmeticError) as exc:
                     # Research failure never withholds a valid production pick.
                     print("Optional March shadow withheld:",event_id,type(exc).__name__)
+            conference = None
+            if conference_shadow and type(competitions[0].get("neutralSite")) is bool:
+                conference = conference_shadow.predict(home["name"], away["name"],
+                    home_sides[0]["team"].get("id"), away_sides[0]["team"].get("id"),
+                    future_eastern_day, round(baseline, 7))
+                if conference:
+                    notes = competitions[0].get("notes") or []
+                    conference["ncaaTournament"] = ((event.get("season") or {}).get("type") == 3 and
+                        any((n.get("headline") or "").split(" - ")[0] in
+                            ("Men's Basketball Championship", "NCAA Men's Basketball Championship")
+                            for n in notes if isinstance(n, dict)))
             unique[event_id] = {
+                "conferenceResearch": conference,
+                "conferenceHomeWinProbability": conference["homeWinProbability"] if conference else None,
                 "eventId": event_id, "scheduledStartUtc": starts.isoformat().replace("+00:00", "Z"),
                 "scheduledEasternDate": starts.astimezone(LOCAL).date().isoformat(),
                 "home": home["name"], "away": away["name"],
@@ -717,6 +732,7 @@ def main() -> None:
     parser.add_argument("--march-priors",type=Path,help="Optional season-verified prior artifact")
     parser.add_argument("--state-space-v2-report",type=Path,help="Pinned State-Space 2.0 historical report")
     parser.add_argument("--team-home-report",type=Path,help="Pinned team-home historical report")
+    parser.add_argument("--conference-fit", type=Path, help="Frozen historical tournament conference fit")
     parser.add_argument("--march-optimization",type=Path,help="Pinned historical optimization report; optional research only")
     parser.add_argument("--games", type=Path, default=Path("web/public/current/2027-games.json"),
                         help="Exact accepted scored games from the same source retrieval as ratings")
@@ -738,6 +754,13 @@ def main() -> None:
     elo3_shadow = (Elo3Pregame(ratings,games_file,
                    json.loads(args.elo3_boxes.read_text(encoding="utf-8")))
                    if args.elo3_boxes else None)
+    conference_shadow = None
+    if args.conference_fit:
+        try:
+            fit = json.loads(args.conference_fit.read_text())["conferenceFit"]
+            conference_shadow = ConferenceShadow(ratings, games_file, fit)
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            print("Conference shadow unavailable:", exc)
     march_shadow=None
     if args.march_boxes and args.march_boxes.exists():
         try:
@@ -810,7 +833,7 @@ def main() -> None:
     forecast = forecast_scheduled(scoreboards, ratings, now, online_model=online_model,
                                   state_space=state_space, opponent_model=opponent_model,
                                   ensemble_model=ensemble_model, scored_games=scored_games,
-                                  elo3_shadow=elo3_shadow,march_shadow=march_shadow)
+                                  elo3_shadow=elo3_shadow,march_shadow=march_shadow,conference_shadow=conference_shadow)
     if args.finals_csv:
         finals_text = args.finals_csv.read_text(encoding="utf-8-sig")
     else:
