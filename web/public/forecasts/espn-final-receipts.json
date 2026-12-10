@@ -4750,6 +4750,19 @@
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
+      "away": "Lamar University",
+      "awayEspnTeamId": "2320",
+      "awayScore": 79,
+      "date": "2026-12-10",
+      "eventId": "401917565",
+      "firstObservedAtUtc": "2026-12-10T23:57:22.405677Z",
+      "home": "Portland",
+      "homeEspnTeamId": "2501",
+      "homeScore": 88,
+      "scheduledStartUtc": "2026-12-10T21:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
       "away": "San Francisco",
       "awayEspnTeamId": "2539",
       "awayScore": 73,
