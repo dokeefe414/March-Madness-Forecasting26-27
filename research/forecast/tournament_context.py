@@ -160,6 +160,11 @@ def main():
         if rows:
             seasons[year] = rows
     report = evaluate(seasons)
+    eligible = [{**r, "x": r["conference"]} for rows in seasons.values() for r in rows
+                if r["conference"] is not None]
+    report["conferenceFit"] = {"version": "conference-shadow-v1", "trainingSeasons": sorted(seasons),
+                               "games": len(eligible), "ridge": .04,
+                               "weight": round(player.fit(eligible, "x", "p", .04)[0], 9)}
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
 

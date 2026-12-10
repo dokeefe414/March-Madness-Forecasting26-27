@@ -104,6 +104,7 @@ def derive(folder:Path,now:datetime|None=None)->dict:
             if key in verified and verified[key]!=r:raise ValueError("Conflicting original settlement receipt")
             if r.get("espnFinalVerified") is True:
                 verified[key]=r
+    conference_counts = {"Tournament": 0, "Other fixtures": 0}
     outcomes=[]
     pending=[]
     for eid,(snap,pred) in first.items():
@@ -116,6 +117,20 @@ def derive(folder:Path,now:datetime|None=None)->dict:
             raise ValueError("Earliest prediction has missing rating source provenance")
         if rated>created or created+timedelta(minutes=15)>=start:
             raise ValueError("Earliest snapshot violates pretipoff source and time guards")
+        conf = pred.get("conferenceResearch")
+        conference_cohort = None
+        if conf is not None:
+            if (conf.get("modelVersion") != "conference-shadow-v1"
+                    or conf.get("ratingRetrievedAtUtc") != snap["ratingRetrievedAtUtc"]
+                    or conf.get("ratingCutoffExclusive") != pred["scheduledEasternDate"]
+                    or not conf.get("trainedThroughDate")
+                    or conf["trainedThroughDate"] >= pred["scheduledEasternDate"]
+                    or conf.get("baseline") != pred.get("baselineHomeWinProbability")
+                    or _valid_probability(conf.get("homeWinProbability")) is None
+                    or conf["homeWinProbability"] != pred.get("conferenceHomeWinProbability")):
+                raise ValueError("Invalid frozen conference forecast")
+            conference_cohort = "Tournament" if conf["ncaaTournament"] else "Other fixtures"
+            conference_counts[conference_cohort] += 1
         row=verified.get(key)
         if row is None:
             hrs=(now-start).total_seconds()/3600
@@ -155,6 +170,7 @@ def derive(folder:Path,now:datetime|None=None)->dict:
           "forecastAtUtc":snap["generatedAtUtc"],
           "official":official,"elo":baseline,**alternatives,
           "ratingMethodVersion":pred.get("ratingMethodVersion") or "pre-v2.1-unversioned",
+          "conferenceCohort":conference_cohort, "conferenceP":conf["homeWinProbability"] if conf else None,
           "scoreShadow":shadow})
     outcomes.sort(key=lambda o:(o["day"],o["eventId"]))
     def group(rows:list[dict],field:str):
@@ -258,6 +274,10 @@ def derive(folder:Path,now:datetime|None=None)->dict:
          for k in {r["ratingMethodVersion"] for r in outcomes}))],
       "daily":group(outcomes,"day"),
       "weekly":group(outcomes,"weekStart"),
+      "conferenceShadow":[{"cohort":cohort, "frozen":count,
+          "elo":_metrics(sample,"elo"), "conference":_metrics(sample,"conferenceP")}
+          for cohort,count in conference_counts.items()
+          for sample in [[r for r in outcomes if r["conferenceCohort"] == cohort]]],
       "pairedComparisons":comparisons,
       "prospectiveElo3":prospective_elo3,
       "frozenScoreResults":score_metrics,

@@ -33,3 +33,9 @@ PYTHONPATH=research python -m forecast.tournament_context
 ```
 
 The command verifies the pinned schedule, player, group and membership file digests. Use `--data-dir` for a verified local cache or `--out` for a different report path.
+
+## Prospective 2027 comparison
+
+The pregame archive applies the conference-only correction fitted on all 335 games from 2022–26. It records a separate probability alongside baseline Elo when both teams match verified current ESPN identities and D-I conference groups. Conference means exclude the two participants and require four other members with four earlier games each. The live skill filter uses the current accepted score ledger and updates only from dates strictly before the fixture's Eastern date. Its data coverage can differ from the historical ESPN extracts.
+
+Accuracy & Picks reports Brier and log loss on the same independently settled original predictions. Tournament games require an explicit championship headline and postseason designation at capture. Other fixtures measure transfer to a broader schedule. Later captures cannot add a missing model to an event's original pick.
