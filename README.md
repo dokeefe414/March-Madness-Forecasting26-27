@@ -1,3 +1,5 @@
+**[Open the March Madness Forecasting dashboard](https://dokeefe414.github.io/March-Madness-Forecasting26-27/)**
+
 ## December 9 — NCAA tournament backtest
 
 Across 268 held-out games in the 2023–26 tournaments, adding prior conference strength to Elo lowered Brier from 0.22009 to 0.19421. Model Lab includes all four yearly comparisons and feature coverage. [Results and reproduction](docs/tournament-context.md).
@@ -301,8 +303,6 @@ is deliberately disabled in that historical benchmark. See
 ![Python](https://img.shields.io/badge/Python-3.12-37709a)
 ![TypeScript](https://img.shields.io/badge/TypeScript-Next.js%2016-3178c6)
 ![Data](https://img.shields.io/badge/NCAA%20data-source%20verified-24bd89)
-
-### [OPEN GAME CENTER — FIND A REAL GAME](https://dokeefe414.github.io/March-Madness-Forecasting26-27/)
 
 [Find a Game](https://dokeefe414.github.io/March-Madness-Forecasting26-27/?view=games) · [Real Accuracy & Picks](https://dokeefe414.github.io/March-Madness-Forecasting26-27/?view=predictions) · [Model Lab](https://dokeefe414.github.io/March-Madness-Forecasting26-27/?view=models) · [v0.9 model science](docs/v09-model-validation.md) · [v0.9 operations](docs/v09-forecast-operations.md) · [Game Center](docs/game-center.md) · [Forward accuracy](docs/forward-performance.md) · [State-space research](docs/state-space.md) · [Research models](docs/model-zoo-v06.md) · [Nightly outcome retraining](docs/online-retraining.md) · [Per-game Elo mathematics](docs/game-aware-elo.md) · [v2.2 forecasting intelligence](docs/v22-forecast-intelligence.md) · [Automation recovery runbook](docs/nightly-recovery-2026-11-18.md) · [Daily ESPN finals and NCAA lag](docs/daily-games-2026-11-19.md) · [v2.5 daily Elo reconciliation](docs/daily-elo-2026-11-19.md) · [Weekly AP-vs-Elo method](docs/ap-poll-weekly.md) · [Elo 2.0 research methodology](docs/elo-v2-research.md) · [Data quality](docs/identity-and-conferences.md) · [Pregame audit + integrity checks](docs/forecast-audit.md) · [2027 field watchlist](docs/selection-watchlist.md) · [Architecture](docs/architecture.md)
 
