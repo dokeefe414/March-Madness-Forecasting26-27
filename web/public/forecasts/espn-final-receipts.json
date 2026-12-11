@@ -14175,6 +14175,19 @@
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
+      "away": "Denver",
+      "awayEspnTeamId": "2172",
+      "awayScore": 81,
+      "date": "2026-12-11",
+      "eventId": "401926231",
+      "firstObservedAtUtc": "2026-12-11T19:21:19.349174Z",
+      "home": "UTSA",
+      "homeEspnTeamId": "2636",
+      "homeScore": 73,
+      "scheduledStartUtc": "2026-12-11T17:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
       "away": "UT Martin",
       "awayEspnTeamId": "2630",
       "awayScore": 72,
