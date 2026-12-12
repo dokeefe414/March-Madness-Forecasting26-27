@@ -4867,6 +4867,19 @@
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
+      "away": "Prairie View",
+      "awayEspnTeamId": "2504",
+      "awayScore": 66,
+      "date": "2026-12-11",
+      "eventId": "401917566",
+      "firstObservedAtUtc": "2026-12-12T07:02:08.658466Z",
+      "home": "San Diego",
+      "homeEspnTeamId": "301",
+      "homeScore": 87,
+      "scheduledStartUtc": "2026-12-12T02:30:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
       "away": "San Francisco",
       "awayEspnTeamId": "2539",
       "awayScore": 73,
@@ -12901,6 +12914,19 @@
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
+      "away": "Lamar University",
+      "awayEspnTeamId": "2320",
+      "awayScore": 90,
+      "date": "2026-12-11",
+      "eventId": "401925016",
+      "firstObservedAtUtc": "2026-12-12T07:02:08.658466Z",
+      "home": "Oregon St.",
+      "homeEspnTeamId": "204",
+      "homeScore": 117,
+      "scheduledStartUtc": "2026-12-12T02:30:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
       "away": "McNeese",
       "awayEspnTeamId": "2377",
       "awayScore": 54,
@@ -13730,6 +13756,19 @@
       "homeEspnTeamId": "233",
       "homeScore": 72,
       "scheduledStartUtc": "2026-12-01T01:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
+      "away": "Montana St.",
+      "awayEspnTeamId": "147",
+      "awayScore": 60,
+      "date": "2026-12-11",
+      "eventId": "401925883",
+      "firstObservedAtUtc": "2026-12-12T07:02:08.658466Z",
+      "home": "San Diego St.",
+      "homeEspnTeamId": "21",
+      "homeScore": 81,
+      "scheduledStartUtc": "2026-12-12T03:00:00Z",
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
@@ -14900,6 +14939,19 @@
       "homeEspnTeamId": "2460",
       "homeScore": 71,
       "scheduledStartUtc": "2026-11-28T18:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
+      "away": "UNI",
+      "awayEspnTeamId": "2460",
+      "awayScore": 79,
+      "date": "2026-12-11",
+      "eventId": "401927391",
+      "firstObservedAtUtc": "2026-12-12T07:02:08.658466Z",
+      "home": "UC Irvine",
+      "homeEspnTeamId": "300",
+      "homeScore": 89,
+      "scheduledStartUtc": "2026-12-12T03:00:00Z",
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
