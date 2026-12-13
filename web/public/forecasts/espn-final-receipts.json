@@ -5257,6 +5257,19 @@
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
+      "away": "Santa Clara",
+      "awayEspnTeamId": "2541",
+      "awayScore": 65,
+      "date": "2026-12-12",
+      "eventId": "401917570",
+      "firstObservedAtUtc": "2026-12-13T09:04:10.107254Z",
+      "home": "Murray St.",
+      "homeEspnTeamId": "93",
+      "homeScore": 83,
+      "scheduledStartUtc": "2026-12-13T04:59:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
       "away": "San Francisco",
       "awayEspnTeamId": "2539",
       "awayScore": 73,
@@ -16629,6 +16642,19 @@
       "homeEspnTeamId": "62",
       "homeScore": 83,
       "scheduledStartUtc": "2026-11-26T04:59:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
+      "away": "Southeastern La.",
+      "awayEspnTeamId": "2545",
+      "awayScore": 55,
+      "date": "2026-12-12",
+      "eventId": "401929007",
+      "firstObservedAtUtc": "2026-12-13T09:04:10.107254Z",
+      "home": "Hawaii",
+      "homeEspnTeamId": "62",
+      "homeScore": 81,
+      "scheduledStartUtc": "2026-12-13T04:59:00Z",
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
