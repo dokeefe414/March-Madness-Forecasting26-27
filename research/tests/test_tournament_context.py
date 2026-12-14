@@ -33,3 +33,16 @@ class TournamentContextTests(unittest.TestCase):
             self.assertEqual(fold[name]["brier"], fold["baseline"]["brier"])
         seasons[2024] = [{**row, "y": 0}]
         self.assertEqual(result["bySeason"][0], evaluate(seasons)["bySeason"][0])
+
+class SeedControlTests(unittest.TestCase):
+    def test_held_season_labels_cannot_change_picks(self):
+        from forecast.tournament_context import seed_comparison
+        train = [{"p": .51, "seedGap": [0.], "conference": [1.], "y": 1}]
+        game = {"id": "g", "season": 2023, "home": "A", "away": "B", "homeSeed": 8,
+                "awaySeed": 8, "p": .49, "seedGap": [0.], "conference": [1.], "y": 0}
+        before = seed_comparison({2022: train, 2023: [game]})
+        after = seed_comparison({2022: train, 2023: [{**game, "y": 1}]})
+        self.assertEqual(len(before["flips"]), 1)
+        self.assertEqual(before["flips"][0]["bothP"], after["flips"][0]["bothP"])
+        self.assertEqual(before["flips"][0]["seedP"], after["flips"][0]["seedP"])
+        self.assertNotEqual(before["flips"][0]["winner"], after["flips"][0]["winner"])

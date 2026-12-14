@@ -1,5 +1,6 @@
 """Expanding-season NCAA tournament context benchmark on pinned ESPN data."""
 import argparse
+import csv
 import hashlib
 import json
 import math
@@ -92,6 +93,10 @@ def season_rows(year, folder, groups, previous):
     di_games = [player.game_record({**g, "neutral": False}, year) for g in schedule.values()
                 if all(members.get(g[k], {}).get("di") for k in ("home", "away"))]
     receipts = {r["contestId"]: r for r in GameAwareEloEngine().fit(di_games, {}).game_receipts}
+    field = seed_field(year)
+    participants = {r[key] for r in contexts for key in ("homeId", "awayId")}
+    if participants != set(field):
+        raise ValueError(f"{year}: bracket and schedule team IDs differ")
     rows = []
     for row in contexts:
         gid = row["gameId"]
@@ -106,9 +111,56 @@ def season_rows(year, folder, groups, previous):
         p = round(matchup_probability(round(ratings[row["homeId"]], 1),
                                       round(ratings[row["awayId"]], 1),
                                       0 if row["context"]["neutralSite"] else 65), 7)
-        rows.append({"season": year, "id": gid, "p": p, "y": row["labels"]["homeWin"],
+        home_name, home_seed = field[row["homeId"]]
+        away_name, away_seed = field[row["awayId"]]
+        rows.append({"home": home_name, "away": away_name, "homeSeed": home_seed, "awaySeed": away_seed,
+                     "seedGap": [(away_seed - home_seed) / 8], "season": year, "id": gid, "p": p, "y": row["labels"]["homeWin"],
                      "conference": conf, "rotation": rot, "venue": travel[gid]})
     return rows, aligned
+
+
+def seed_field(year):
+    source = Path(__file__).resolve().parents[1] / "reference" / "ncaa-tournament-seeds.csv"
+    teams = {}
+    with source.open(encoding="utf-8", newline="") as stream:
+        for row in csv.DictReader(stream):
+            if int(row["season"]) != year:
+                continue
+            team_id, seed = row["espnTeamId"], int(row["seed"])
+            if team_id in teams or not 1 <= seed <= 16:
+                raise ValueError(f"{year}: invalid bracket seed for {team_id}")
+            teams[team_id] = (row["name"], seed)
+    if len(teams) != 68:
+        raise ValueError(f"{year}: incomplete bracket")
+    return teams
+
+
+def seed_comparison(seasons):
+    totals = defaultdict(list)
+    yearly, flips = [], []
+    for year in sorted(seasons)[1:]:
+        train = [r for past in sorted(seasons) if past < year for r in seasons[past]]
+        seed_weight = player.fit(train, "seedGap", "p", .04)
+        def seeded(row):
+            return player.adjust(row, "seedGap", "p", seed_weight)
+        eligible = [{**r, "seedP": seeded(r)} for r in train if r["conference"] is not None]
+        conf_weight = player.fit(eligible, "conference", "seedP", .04)
+        fold = defaultdict(list)
+        for row in seasons[year]:
+            seed_p = seeded(row)
+            covered = row["conference"] is not None
+            both = player.adjust({**row, "seedP": seed_p}, "conference", "seedP", conf_weight) if covered else seed_p
+            for key, p in (("elo", row["p"]), ("seed", seed_p), ("seedConference", both)):
+                fold[key].append((p, row["y"], key != "seedConference" or covered))
+            if (seed_p - .5) * (both - .5) < 0:
+                flips.append({**{k: row[k] for k in ("season", "id", "home", "away", "homeSeed", "awaySeed")},
+                              "seedP": round(seed_p, 7), "bothP": round(both, 7),
+                              "winner": row["home"] if row["y"] else row["away"]})
+        yearly.append({"season": year, "models": {key: score(rows) for key, rows in fold.items()}})
+        for key, rows in fold.items():
+            totals[key].extend(rows)
+    return {"bySeason": yearly, "pooled": {key: score(rows) for key, rows in totals.items()},
+            "flips": sorted(flips, key=lambda r: -abs(r["bothP"] - r["seedP"]))}
 
 
 def vector(row, groups):
@@ -160,6 +212,7 @@ def main():
         if rows:
             seasons[year] = rows
     report = evaluate(seasons)
+    report["seedComparison"] = seed_comparison(seasons)
     eligible = [{**r, "x": r["conference"]} for rows in seasons.values() for r in rows
                 if r["conference"] is not None]
     report["conferenceFit"] = {"version": "conference-shadow-v1", "trainingSeasons": sorted(seasons),

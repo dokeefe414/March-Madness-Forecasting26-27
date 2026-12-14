@@ -1,0 +1,341 @@
+season,espnTeamId,name,seed
+2022,2,Auburn,2
+2022,5,UAB,12
+2022,8,Arkansas,4
+2022,12,Arizona,1
+2022,21,San Diego State,8
+2022,26,UCLA,4
+2022,30,USC,7
+2022,36,Colorado State,6
+2022,41,UConn,5
+2022,43,Yale,14
+2022,48,Delaware,15
+2022,55,Jacksonville State,15
+2022,66,Iowa State,11
+2022,68,Boise State,8
+2022,84,Indiana,12
+2022,87,Notre Dame,11
+2022,93,Murray State,7
+2022,96,Kentucky,2
+2022,99,LSU,6
+2022,127,Michigan State,7
+2022,130,Michigan,11
+2022,147,Montana State,14
+2022,150,Duke,2
+2022,153,North Carolina,8
+2022,156,Creighton,9
+2022,164,Rutgers,11
+2022,166,New Mexico State,12
+2022,194,Ohio State,7
+2022,222,Villanova,2
+2022,235,Memphis,9
+2022,236,Chattanooga,13
+2022,239,Baylor,1
+2022,248,Houston,5
+2022,251,Texas,6
+2022,257,Richmond,12
+2022,259,Virginia Tech,11
+2022,261,Vermont,13
+2022,269,Marquette,9
+2022,275,Wisconsin,3
+2022,333,Alabama,6
+2022,356,Illinois,4
+2022,357,Texas A&M-Corpus Christi,16
+2022,2006,Akron,13
+2022,2142,Colgate,14
+2022,2166,Davidson,10
+2022,2239,Cal State Fullerton,15
+2022,2247,Georgia State,16
+2022,2250,Gonzaga,1
+2022,2294,Iowa,5
+2022,2305,Kansas,1
+2022,2344,Longwood,14
+2022,2350,Loyola Chicago,10
+2022,2390,Miami,10
+2022,2450,Norfolk State,16
+2022,2507,Providence,4
+2022,2509,Purdue,3
+2022,2539,San Francisco,10
+2022,2550,Seton Hall,8
+2022,2571,South Dakota State,13
+2022,2608,Saint Mary's,5
+2022,2612,Saint Peter's,15
+2022,2628,TCU,9
+2022,2633,Tennessee,3
+2022,2640,Texas Southern,16
+2022,2641,Texas Tech,3
+2022,2750,Wright State,16
+2022,2751,Wyoming,12
+2022,2803,Bryant,16
+2023,2,Auburn,9
+2023,8,Arkansas,8
+2023,9,Arizona State,11
+2023,12,Arizona,2
+2023,21,San Diego State,5
+2023,26,UCLA,2
+2023,30,USC,10
+2023,41,UConn,4
+2023,47,Howard,16
+2023,66,Iowa State,6
+2023,68,Boise State,10
+2023,77,Northwestern,7
+2023,84,Indiana,4
+2023,94,Northern Kentucky,16
+2023,96,Kentucky,6
+2023,120,Maryland,8
+2023,127,Michigan State,7
+2023,142,Missouri,7
+2023,147,Montana State,14
+2023,150,Duke,5
+2023,152,NC State,11
+2023,156,Creighton,6
+2023,161,Fairleigh Dickinson,16
+2023,163,Princeton,15
+2023,198,Oral Roberts,12
+2023,213,Penn State,10
+2023,221,Pittsburgh,11
+2023,231,Furman,13
+2023,232,Charleston,12
+2023,235,Memphis,8
+2023,239,Baylor,3
+2023,245,Texas A&M,7
+2023,248,Houston,1
+2023,251,Texas,2
+2023,258,Virginia,4
+2023,261,Vermont,15
+2023,269,Marquette,2
+2023,277,West Virginia,9
+2023,309,Louisiana,13
+2023,314,Iona,13
+2023,328,Utah State,10
+2023,333,Alabama,1
+2023,338,Kennesaw State,14
+2023,344,Mississippi State,11
+2023,356,Illinois,9
+2023,357,Texas A&M-Corpus Christi,16
+2023,2142,Colgate,15
+2023,2181,Drake,12
+2023,2226,Florida Atlantic,9
+2023,2250,Gonzaga,3
+2023,2253,Grand Canyon,14
+2023,2294,Iowa,8
+2023,2305,Kansas,1
+2023,2306,Kansas State,3
+2023,2309,Kent State,13
+2023,2390,Miami,5
+2023,2427,UNC Asheville,15
+2023,2440,Nevada,11
+2023,2507,Providence,11
+2023,2509,Purdue,1
+2023,2540,UC Santa Barbara,14
+2023,2546,Southeast Missouri State,16
+2023,2608,Saint Mary's,5
+2023,2628,TCU,6
+2023,2633,Tennessee,4
+2023,2640,Texas Southern,16
+2023,2670,VCU,12
+2023,2752,Xavier,3
+2024,2,Auburn,4
+2024,5,UAB,12
+2024,12,Arizona,2
+2024,21,San Diego State,5
+2024,36,Colorado State,10
+2024,38,Colorado,10
+2024,41,UConn,1
+2024,43,Yale,13
+2024,47,Howard,16
+2024,56,Stetson,16
+2024,57,Florida,7
+2024,66,Iowa State,2
+2024,68,Boise State,10
+2024,77,Northwestern,9
+2024,96,Kentucky,3
+2024,98,Western Kentucky,15
+2024,127,Michigan State,9
+2024,147,Montana State,16
+2024,150,Duke,4
+2024,152,NC State,11
+2024,153,North Carolina,1
+2024,156,Creighton,3
+2024,158,Nebraska,8
+2024,167,New Mexico,11
+2024,228,Clemson,6
+2024,232,Charleston,13
+2024,239,Baylor,3
+2024,245,Texas A&M,9
+2024,248,Houston,1
+2024,251,Texas,7
+2024,252,BYU,6
+2024,256,James Madison,12
+2024,258,Virginia,10
+2024,261,Vermont,13
+2024,265,Washington State,7
+2024,269,Marquette,2
+2024,275,Wisconsin,5
+2024,299,Long Beach State,15
+2024,328,Utah State,8
+2024,333,Alabama,4
+2024,344,Mississippi State,8
+2024,356,Illinois,3
+2024,2006,Akron,14
+2024,2142,Colgate,14
+2024,2168,Dayton,7
+2024,2181,Drake,10
+2024,2184,Duquesne,11
+2024,2226,Florida Atlantic,8
+2024,2250,Gonzaga,5
+2024,2253,Grand Canyon,12
+2024,2305,Kansas,4
+2024,2344,Longwood,16
+2024,2377,McNeese,12
+2024,2413,Morehead State,14
+2024,2440,Nevada,10
+2024,2473,Oakland,14
+2024,2483,Oregon,11
+2024,2509,Purdue,1
+2024,2535,Samford,13
+2024,2571,South Dakota State,15
+2024,2579,South Carolina,6
+2024,2608,Saint Mary's,5
+2024,2612,Saint Peter's,15
+2024,2628,TCU,9
+2024,2633,Tennessee,2
+2024,2641,Texas Tech,6
+2024,2681,Wagner,16
+2024,2755,Grambling,16
+2025,2,Auburn,1
+2025,8,Arkansas,10
+2025,12,Arizona,4
+2025,21,San Diego State,11
+2025,26,UCLA,7
+2025,28,UC San Diego,12
+2025,36,Colorado State,12
+2025,41,UConn,8
+2025,43,Yale,13
+2025,44,American University,16
+2025,57,Florida,1
+2025,61,Georgia,9
+2025,66,Iowa State,3
+2025,96,Kentucky,3
+2025,97,Louisville,8
+2025,116,Mount St. Mary's,16
+2025,120,Maryland,4
+2025,127,Michigan State,2
+2025,130,Michigan,5
+2025,142,Missouri,6
+2025,145,Ole Miss,6
+2025,149,Montana,14
+2025,150,Duke,1
+2025,153,North Carolina,11
+2025,156,Creighton,9
+2025,167,New Mexico,10
+2025,201,Oklahoma,9
+2025,228,Clemson,5
+2025,235,Memphis,5
+2025,238,Vanderbilt,10
+2025,239,Baylor,9
+2025,245,Texas A&M,4
+2025,248,Houston,1
+2025,251,Texas,11
+2025,252,BYU,6
+2025,269,Marquette,7
+2025,275,Wisconsin,3
+2025,288,Lipscomb,14
+2025,328,Utah State,10
+2025,333,Alabama,2
+2025,344,Mississippi State,8
+2025,350,UNC Wilmington,14
+2025,356,Illinois,6
+2025,2006,Akron,13
+2025,2011,Alabama State,16
+2025,2181,Drake,11
+2025,2250,Gonzaga,8
+2025,2253,Grand Canyon,13
+2025,2272,High Point,13
+2025,2305,Kansas,7
+2025,2335,Liberty,12
+2025,2377,McNeese,12
+2025,2437,Omaha,15
+2025,2450,Norfolk State,16
+2025,2483,Oregon,5
+2025,2509,Purdue,4
+2025,2523,Robert Morris,15
+2025,2565,SIU Edwardsville,16
+2025,2598,Saint Francis,16
+2025,2599,St. John's,2
+2025,2608,Saint Mary's,7
+2025,2633,Tennessee,2
+2025,2641,Texas Tech,3
+2025,2653,Troy,14
+2025,2670,VCU,11
+2025,2747,Wofford,15
+2025,2752,Xavier,11
+2025,2803,Bryant,15
+2026,8,Arkansas,4
+2026,12,Arizona,1
+2026,26,UCLA,7
+2026,41,UConn,2
+2026,47,Howard,16
+2026,57,Florida,1
+2026,58,South Florida,11
+2026,61,Georgia,8
+2026,62,Hawai'i,13
+2026,66,Iowa State,2
+2026,70,Idaho,15
+2026,96,Kentucky,7
+2026,97,Louisville,6
+2026,127,Michigan State,3
+2026,130,Michigan,1
+2026,139,Saint Louis,9
+2026,142,Missouri,10
+2026,150,Duke,1
+2026,152,NC State,11
+2026,153,North Carolina,6
+2026,158,Nebraska,4
+2026,193,Miami (OH),11
+2026,194,Ohio State,8
+2026,219,Pennsylvania,14
+2026,222,Villanova,8
+2026,228,Clemson,8
+2026,231,Furman,15
+2026,238,Vanderbilt,5
+2026,245,Texas A&M,10
+2026,248,Houston,2
+2026,251,Texas,11
+2026,252,BYU,6
+2026,258,Virginia,3
+2026,275,Wisconsin,5
+2026,328,Utah State,9
+2026,333,Alabama,4
+2026,338,Kennesaw State,14
+2026,356,Illinois,3
+2026,2006,Akron,12
+2026,2116,UCF,10
+2026,2250,Gonzaga,3
+2026,2272,High Point,12
+2026,2275,Hofstra,13
+2026,2294,Iowa,9
+2026,2305,Kansas,4
+2026,2329,Lehigh,16
+2026,2377,McNeese,12
+2026,2378,UMBC,16
+2026,2390,Miami,7
+2026,2449,North Dakota State,14
+2026,2460,Northern Iowa,12
+2026,2504,Prairie View A&M,16
+2026,2509,Purdue,2
+2026,2511,Queens University,15
+2026,2541,Santa Clara,10
+2026,2561,Siena,16
+2026,2567,SMU,11
+2026,2599,St. John's,5
+2026,2608,Saint Mary's,7
+2026,2628,TCU,9
+2026,2633,Tennessee,6
+2026,2634,Tennessee State,15
+2026,2641,Texas Tech,5
+2026,2653,Troy,13
+2026,2670,VCU,11
+2026,2750,Wright State,14
+2026,2856,California Baptist,13
+2026,112358,Long Island University,16

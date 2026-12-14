@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
   pull_request:
     paths:
+      - 'research/reference/ncaa-tournament-seeds.csv'
       - 'research/forecast/tournament_context.py'
       - 'research/forecast/historical_integration.py'
       - 'research/forecast/player_adjusted.py'

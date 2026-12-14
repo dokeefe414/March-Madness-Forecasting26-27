@@ -177,6 +177,256 @@
       "logLoss": 0.573974252
     }
   },
+  "seedComparison": {
+    "bySeason": [
+      {
+        "season": 2023,
+        "models": {
+          "elo": {
+            "games": 67,
+            "covered": 67,
+            "brier": 0.23717476,
+            "logLoss": 0.666468524
+          },
+          "seed": {
+            "games": 67,
+            "covered": 67,
+            "brier": 0.215657599,
+            "logLoss": 0.623948917
+          },
+          "seedConference": {
+            "games": 67,
+            "covered": 67,
+            "brier": 0.210581332,
+            "logLoss": 0.617145239
+          }
+        }
+      },
+      {
+        "season": 2024,
+        "models": {
+          "elo": {
+            "games": 67,
+            "covered": 67,
+            "brier": 0.225417838,
+            "logLoss": 0.640233901
+          },
+          "seed": {
+            "games": 67,
+            "covered": 67,
+            "brier": 0.200726234,
+            "logLoss": 0.581403481
+          },
+          "seedConference": {
+            "games": 67,
+            "covered": 67,
+            "brier": 0.198551849,
+            "logLoss": 0.575013157
+          }
+        }
+      },
+      {
+        "season": 2025,
+        "models": {
+          "elo": {
+            "games": 67,
+            "covered": 67,
+            "brier": 0.206407514,
+            "logLoss": 0.601406824
+          },
+          "seed": {
+            "games": 67,
+            "covered": 67,
+            "brier": 0.161917359,
+            "logLoss": 0.500948471
+          },
+          "seedConference": {
+            "games": 67,
+            "covered": 67,
+            "brier": 0.152076682,
+            "logLoss": 0.475287389
+          }
+        }
+      },
+      {
+        "season": 2026,
+        "models": {
+          "elo": {
+            "games": 67,
+            "covered": 67,
+            "brier": 0.211358034,
+            "logLoss": 0.611860799
+          },
+          "seed": {
+            "games": 67,
+            "covered": 67,
+            "brier": 0.178484639,
+            "logLoss": 0.531413912
+          },
+          "seedConference": {
+            "games": 67,
+            "covered": 67,
+            "brier": 0.172650809,
+            "logLoss": 0.511077572
+          }
+        }
+      }
+    ],
+    "pooled": {
+      "elo": {
+        "games": 268,
+        "covered": 268,
+        "brier": 0.220089536,
+        "logLoss": 0.629992512
+      },
+      "seed": {
+        "games": 268,
+        "covered": 268,
+        "brier": 0.189196458,
+        "logLoss": 0.559428695
+      },
+      "seedConference": {
+        "games": 268,
+        "covered": 268,
+        "brier": 0.183465168,
+        "logLoss": 0.544630839
+      }
+    },
+    "flips": [
+      {
+        "season": 2026,
+        "id": "401856527",
+        "home": "Tennessee",
+        "away": "Miami (OH)",
+        "homeSeed": 6,
+        "awaySeed": 11,
+        "seedP": 0.43048,
+        "bothP": 0.5179931,
+        "winner": "Tennessee"
+      },
+      {
+        "season": 2024,
+        "id": "401638610",
+        "home": "Wisconsin",
+        "away": "James Madison",
+        "homeSeed": 5,
+        "awaySeed": 12,
+        "seedP": 0.4602049,
+        "bothP": 0.5397732,
+        "winner": "James Madison"
+      },
+      {
+        "season": 2026,
+        "id": "401856525",
+        "home": "Kentucky",
+        "away": "Santa Clara",
+        "homeSeed": 7,
+        "awaySeed": 10,
+        "seedP": 0.4459667,
+        "bothP": 0.5135597,
+        "winner": "Kentucky"
+      },
+      {
+        "season": 2024,
+        "id": "401638581",
+        "home": "Montana State",
+        "away": "Grambling",
+        "homeSeed": 16,
+        "awaySeed": 16,
+        "seedP": 0.4602207,
+        "bothP": 0.5207103,
+        "winner": "Grambling"
+      },
+      {
+        "season": 2024,
+        "id": "401638588",
+        "home": "Texas",
+        "away": "Colorado State",
+        "homeSeed": 7,
+        "awaySeed": 10,
+        "seedP": 0.4665325,
+        "bothP": 0.5049679,
+        "winner": "Texas"
+      },
+      {
+        "season": 2023,
+        "id": "401522142",
+        "home": "Michigan State",
+        "away": "USC",
+        "homeSeed": 7,
+        "awaySeed": 10,
+        "seedP": 0.4985276,
+        "bothP": 0.5348555,
+        "winner": "Michigan State"
+      },
+      {
+        "season": 2023,
+        "id": "401522116",
+        "home": "Mississippi State",
+        "away": "Pittsburgh",
+        "homeSeed": 11,
+        "awaySeed": 11,
+        "seedP": 0.4989926,
+        "bothP": 0.5284111,
+        "winner": "Pittsburgh"
+      },
+      {
+        "season": 2025,
+        "id": "401745999",
+        "home": "Marquette",
+        "away": "New Mexico",
+        "homeSeed": 7,
+        "awaySeed": 10,
+        "seedP": 0.4981686,
+        "bothP": 0.5239321,
+        "winner": "New Mexico"
+      },
+      {
+        "season": 2025,
+        "id": "401746082",
+        "home": "Houston",
+        "away": "Florida",
+        "homeSeed": 1,
+        "awaySeed": 1,
+        "seedP": 0.5092093,
+        "bothP": 0.4875379,
+        "winner": "Florida"
+      },
+      {
+        "season": 2023,
+        "id": "401522122",
+        "home": "Maryland",
+        "away": "West Virginia",
+        "homeSeed": 8,
+        "awaySeed": 9,
+        "seedP": 0.5113559,
+        "bothP": 0.4965909,
+        "winner": "Maryland"
+      },
+      {
+        "season": 2023,
+        "id": "401522120",
+        "home": "Iowa",
+        "away": "Auburn",
+        "homeSeed": 8,
+        "awaySeed": 9,
+        "seedP": 0.4968229,
+        "bothP": 0.5076276,
+        "winner": "Auburn"
+      },
+      {
+        "season": 2026,
+        "id": "401856479",
+        "home": "Ohio State",
+        "away": "TCU",
+        "homeSeed": 8,
+        "awaySeed": 9,
+        "seedP": 0.5046561,
+        "bothP": 0.499768,
+        "winner": "TCU"
+      }
+    ]
+  },
   "conferenceFit": {
     "version": "conference-shadow-v1",
     "trainingSeasons": [
