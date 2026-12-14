@@ -1,6 +1,7 @@
 """Expanding-season NCAA tournament context benchmark on pinned ESPN data."""
 import argparse
 import csv
+import gzip
 import hashlib
 import json
 import math
@@ -113,7 +114,7 @@ def season_rows(year, folder, groups, previous):
                                       0 if row["context"]["neutralSite"] else 65), 7)
         home_name, home_seed = field[row["homeId"]]
         away_name, away_seed = field[row["awayId"]]
-        rows.append({"home": home_name, "away": away_name, "homeSeed": home_seed, "awaySeed": away_seed,
+        rows.append({"homeId": row["homeId"], "awayId": row["awayId"], "home": home_name, "away": away_name, "homeSeed": home_seed, "awaySeed": away_seed,
                      "seedGap": [(away_seed - home_seed) / 8], "season": year, "id": gid, "p": p, "y": row["labels"]["homeWin"],
                      "conference": conf, "rotation": rot, "venue": travel[gid]})
     return rows, aligned
@@ -202,15 +203,37 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, default=Path("research/data/tournament-context"))
     parser.add_argument("--out", type=Path, default=Path("web/public/research/tournament-context.json"))
+    parser.add_argument("--inputs", type=Path, help="Replay frozen per-game inputs from a verified full-source run")
+    parser.add_argument("--save-inputs", type=Path, help="Save derived inputs during a full-source replay")
     args = parser.parse_args()
-    groups = history.csv_rows(asset(args.data_dir, history.ROOT + history.GROUP_TAG + "/mbb_group_seasons.csv",
-                                    history.GROUP), ("group_id", "league", "season"))
-    seasons = {}
-    previous = None
-    for year in history.YEARS:
-        rows, previous = season_rows(year, args.data_dir, groups, previous)
-        if rows:
-            seasons[year] = rows
+    if args.inputs and args.save_inputs:
+        parser.error("--save-inputs requires a full-source replay")
+    if args.inputs:
+        with gzip.open(args.inputs, "rt", encoding="utf-8") as stream:
+            seasons = {int(year): rows for year, rows in json.load(stream).items()}
+        if sorted(seasons) != list(history.YEARS[1:]):
+            raise ValueError("Incomplete frozen tournament seasons")
+        for year, rows in seasons.items():
+            field = seed_field(year)
+            if len(rows) != 67 or len({r["id"] for r in rows}) != 67:
+                raise ValueError("Incomplete frozen tournament fold")
+            for row in rows:
+                if (row["season"] != year or (row["home"], row["homeSeed"]) != field[row["homeId"]]
+                        or (row["away"], row["awaySeed"]) != field[row["awayId"]]
+                        or row["seedGap"] != [(row["awaySeed"] - row["homeSeed"]) / 8]):
+                    raise ValueError("Frozen seed inputs differ from bracket")
+    else:
+        groups = history.csv_rows(asset(args.data_dir, history.ROOT + history.GROUP_TAG + "/mbb_group_seasons.csv",
+                                        history.GROUP), ("group_id", "league", "season"))
+        seasons = {}
+        previous = None
+        for year in history.YEARS:
+            rows, previous = season_rows(year, args.data_dir, groups, previous)
+            if rows:
+                seasons[year] = rows
+        if args.save_inputs:
+            payload = json.dumps(seasons, separators=(",", ":"), allow_nan=False).encode()
+            args.save_inputs.write_bytes(gzip.compress(payload, mtime=0))
     report = evaluate(seasons)
     report["seedComparison"] = seed_comparison(seasons)
     eligible = [{**r, "x": r["conference"]} for rows in seasons.values() for r in rows

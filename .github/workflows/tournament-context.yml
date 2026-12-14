@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
   pull_request:
     paths:
+      - 'research/reference/tournament-context-inputs.json.gz'
       - 'research/reference/ncaa-tournament-seeds.csv'
       - 'research/forecast/tournament_context.py'
       - 'research/forecast/historical_integration.py'
@@ -22,6 +23,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install -r research/requirements-player.txt
-      - run: PYTHONPATH=research python -m forecast.tournament_context
+      - run: PYTHONPATH=research python -m forecast.tournament_context --inputs research/reference/tournament-context-inputs.json.gz
       - run: git diff --exit-code -- web/public/research/tournament-context.json

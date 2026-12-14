@@ -45,3 +45,13 @@ Accuracy & Picks reports Brier and log loss on the same independently settled or
 The frozen selection seeds and team labels in `research/reference/ncaa-tournament-seeds.csv` come from ESPN's men's NCAA tournament brackets for [2022](https://www.espn.com/mens-college-basketball/bracket/_/season/2022), [2023](https://www.espn.com/mens-college-basketball/bracket/_/season/2023), [2024](https://www.espn.com/mens-college-basketball/bracket/_/season/2024), [2025](https://www.espn.com/mens-college-basketball/bracket/_/season/2025), and [2026](https://www.espn.com/mens-college-basketball/bracket/_/season/2026). We extracted the explicit competitor seed from all 67 bracket games in each season and verified that each ESPN team ID has one consistent seed. The replay requires the 68 bracket teams to match the schedule field exactly.
 
 For each held-out year, fit a ridge correction to Elo log odds using the away seed minus home seed, scaled by eight. Freeze the seed-adjusted model, then fit a conference correction on those same earlier seasons using the seed forecast as the offset. Both penalties are 0.04, with no tuning on the held-out year. All three variants score the original games including the First Four. A strict crossing of 50% qualifies as a pick change. The table includes every such crossing, sorted by absolute probability movement.
+
+### Replay from frozen game inputs
+
+The upstream 2021 player-box release changed after the original backtest. The full-source command still checks every pinned digest. A replay from the previously verified raw files produced the tracked 335-row input snapshot. It contains the model inputs, team labels, seeds and outcome for each scored game. The small snapshot allows CI to rerun the expanding-season fits and compare the entire generated report byte for byte.
+
+```sh
+PYTHONPATH=research python -m forecast.tournament_context --inputs research/reference/tournament-context-inputs.json.gz
+```
+
+To rebuild the snapshot from the original verified raw cache, pass `--data-dir PATH --save-inputs research/reference/tournament-context-inputs.json.gz` instead.
