@@ -1,5 +1,9 @@
 **[Open the March Madness Forecasting dashboard](https://dokeefe414.github.io/March-Madness-Forecasting26-27/)**
 
+## Tournament seeds and conference strength
+
+Across 268 held-out games in 2023–26, conference strength lowered seed-adjusted Elo Brier from 0.18920 to 0.18347. Model Lab shows all 12 pick changes and their outcomes. [Methodology](docs/tournament-context.md#seed-controlled-comparison).
+
 ## December 9 — NCAA tournament backtest
 
 Across 268 held-out games in the 2023–26 tournaments, adding prior conference strength to Elo lowered Brier from 0.22009 to 0.19421. Model Lab includes all four yearly comparisons and feature coverage. [Results and reproduction](docs/tournament-context.md).
