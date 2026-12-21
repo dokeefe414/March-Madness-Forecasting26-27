@@ -14318,6 +14318,19 @@
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
+      "away": "USC Upstate",
+      "awayEspnTeamId": "2908",
+      "awayScore": 69,
+      "date": "2026-12-21",
+      "eventId": "401921726",
+      "firstObservedAtUtc": "2026-12-21T20:11:04.973874Z",
+      "home": "Miami (FL)",
+      "homeEspnTeamId": "2390",
+      "homeScore": 97,
+      "scheduledStartUtc": "2026-12-21T18:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
       "away": "Stanford",
       "awayEspnTeamId": "24",
       "awayScore": 68,
@@ -16980,6 +16993,19 @@
       "homeEspnTeamId": "2916",
       "homeScore": 62,
       "scheduledStartUtc": "2026-12-19T22:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
+      "away": "LSU New Orleans",
+      "awayEspnTeamId": "2443",
+      "awayScore": 62,
+      "date": "2026-12-21",
+      "eventId": "401924996",
+      "firstObservedAtUtc": "2026-12-21T20:11:04.973874Z",
+      "home": "UIW",
+      "homeEspnTeamId": "2916",
+      "homeScore": 68,
+      "scheduledStartUtc": "2026-12-21T17:00:00Z",
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
