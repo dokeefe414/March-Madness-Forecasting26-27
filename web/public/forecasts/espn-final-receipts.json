@@ -7883,6 +7883,19 @@
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
+      "away": "UNC Asheville",
+      "awayEspnTeamId": "2427",
+      "awayScore": 55,
+      "date": "2026-12-21",
+      "eventId": "401919027",
+      "firstObservedAtUtc": "2026-12-21T22:00:28.614829Z",
+      "home": "UAB",
+      "homeEspnTeamId": "5",
+      "homeScore": 65,
+      "scheduledStartUtc": "2026-12-21T20:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
       "away": "New Mexico",
       "awayEspnTeamId": "167",
       "awayScore": 60,
@@ -8491,6 +8504,19 @@
       "homeEspnTeamId": "2612",
       "homeScore": 67,
       "scheduledStartUtc": "2026-12-19T00:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
+      "away": "Le Moyne",
+      "awayEspnTeamId": "2330",
+      "awayScore": 66,
+      "date": "2026-12-21",
+      "eventId": "401919791",
+      "firstObservedAtUtc": "2026-12-21T22:00:28.614829Z",
+      "home": "Notre Dame",
+      "homeEspnTeamId": "87",
+      "homeScore": 81,
+      "scheduledStartUtc": "2026-12-21T19:00:00Z",
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
@@ -11455,6 +11481,19 @@
       "homeEspnTeamId": "245",
       "homeScore": 86,
       "scheduledStartUtc": "2026-12-18T00:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
+      "away": "North Florida",
+      "awayEspnTeamId": "2454",
+      "awayScore": 73,
+      "date": "2026-12-21",
+      "eventId": "401920814",
+      "firstObservedAtUtc": "2026-12-21T22:00:28.614829Z",
+      "home": "Texas A&M",
+      "homeEspnTeamId": "245",
+      "homeScore": 95,
+      "scheduledStartUtc": "2026-12-21T19:00:00Z",
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
@@ -15969,6 +16008,19 @@
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
+      "away": "Merrimack",
+      "awayEspnTeamId": "2771",
+      "awayScore": 72,
+      "date": "2026-12-21",
+      "eventId": "401923310",
+      "firstObservedAtUtc": "2026-12-21T22:00:28.614829Z",
+      "home": "Maine",
+      "homeEspnTeamId": "311",
+      "homeScore": 56,
+      "scheduledStartUtc": "2026-12-21T19:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
       "away": "New Hampshire",
       "awayEspnTeamId": "160",
       "awayScore": 47,
@@ -19804,6 +19856,19 @@
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
+      "away": "App State",
+      "awayEspnTeamId": "2026",
+      "awayScore": 62,
+      "date": "2026-12-21",
+      "eventId": "401928392",
+      "firstObservedAtUtc": "2026-12-21T22:00:28.614829Z",
+      "home": "Grambling",
+      "homeEspnTeamId": "2755",
+      "homeScore": 68,
+      "scheduledStartUtc": "2026-12-21T19:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
       "away": "Ark.-Pine Bluff",
       "awayEspnTeamId": "2029",
       "awayScore": 69,
@@ -19892,6 +19957,19 @@
       "homeEspnTeamId": "2627",
       "homeScore": 66,
       "scheduledStartUtc": "2026-12-12T18:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
+      "away": "UIC",
+      "awayEspnTeamId": "82",
+      "awayScore": 71,
+      "date": "2026-12-21",
+      "eventId": "401928628",
+      "firstObservedAtUtc": "2026-12-21T22:00:28.614829Z",
+      "home": "Missouri St.",
+      "homeEspnTeamId": "2623",
+      "homeScore": 49,
+      "scheduledStartUtc": "2026-12-21T20:00:00Z",
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
