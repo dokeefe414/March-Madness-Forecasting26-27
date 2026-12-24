@@ -3229,6 +3229,19 @@
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
+      "away": "Southeastern La.",
+      "awayEspnTeamId": "2545",
+      "awayScore": 54,
+      "date": "2026-12-23",
+      "eventId": "401911194",
+      "firstObservedAtUtc": "2026-12-24T10:08:27.302436Z",
+      "home": "Dayton",
+      "homeEspnTeamId": "2168",
+      "homeScore": 71,
+      "scheduledStartUtc": "2026-12-24T00:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
       "away": "LIU",
       "awayEspnTeamId": "112358",
       "awayScore": 58,
@@ -11510,6 +11523,19 @@
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
+      "away": "St. John's (NY)",
+      "awayEspnTeamId": "2599",
+      "awayScore": 75,
+      "date": "2026-12-23",
+      "eventId": "401920577",
+      "firstObservedAtUtc": "2026-12-24T10:08:27.302436Z",
+      "home": "Seton Hall",
+      "homeEspnTeamId": "2550",
+      "homeScore": 68,
+      "scheduledStartUtc": "2026-12-24T01:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
       "away": "Georgetown",
       "awayEspnTeamId": "46",
       "awayScore": 63,
@@ -15524,6 +15550,19 @@
       "homeEspnTeamId": "204",
       "homeScore": 83,
       "scheduledStartUtc": "2026-12-15T03:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
+      "away": "Idaho",
+      "awayEspnTeamId": "70",
+      "awayScore": 60,
+      "date": "2026-12-23",
+      "eventId": "401921738",
+      "firstObservedAtUtc": "2026-12-24T10:08:27.302436Z",
+      "home": "Arizona St.",
+      "homeEspnTeamId": "9",
+      "homeScore": 72,
+      "scheduledStartUtc": "2026-12-24T01:00:00Z",
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
