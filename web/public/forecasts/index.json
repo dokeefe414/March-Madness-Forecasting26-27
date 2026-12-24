@@ -11,7 +11,7 @@
       "unmatchedOrAmbiguous": 0,
       "unsafeSameDateRatings": 0
     },
-    "generatedAtUtc": "2026-12-24T14:46:38.481915Z",
+    "generatedAtUtc": "2026-12-24T17:39:28.178215Z",
     "independentFinalVerification": true,
     "newPredictions": 0,
     "observedScheduleChanges": [
@@ -587,9 +587,9 @@
     "sourceWarnings": [],
     "status": "recording",
     "verifiedFixtureRun": true,
-    "verifiedNewSettlements": 457
+    "verifiedNewSettlements": 0
   },
-  "generatedAtUtc": "2026-12-24T14:46:38.481915Z",
+  "generatedAtUtc": "2026-12-24T17:39:28.178215Z",
   "schemaVersion": 1,
   "scores": {
     "brier": 0.194622,
