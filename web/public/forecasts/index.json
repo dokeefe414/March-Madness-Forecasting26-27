@@ -1,6 +1,6 @@
 {
   "archiveHealth": {
-    "completedEspnEventsChecked": 733,
+    "completedEspnEventsChecked": 893,
     "everArchivedPredictions": 21386,
     "fixtureCoverage": {
       "duplicateIds": 0,
@@ -11,71 +11,125 @@
       "unmatchedOrAmbiguous": 0,
       "unsafeSameDateRatings": 0
     },
-    "generatedAtUtc": "2026-12-24T19:55:44.827028Z",
+    "generatedAtUtc": "2026-12-25T01:14:12.564783Z",
     "independentFinalVerification": true,
     "newPredictions": 0,
     "observedScheduleChanges": [
       {
-        "away": "Nebraska",
-        "eventId": "401902281",
-        "home": "Butler",
+        "away": "Baylor",
+        "eventId": "401906762",
+        "home": "Alabama",
         "note": "Reschedule detected only where the same ESPN event ID was observed on fetched scoreboards. Earlier pregame forecast remains immutable; settlement keeps its original verification rules.",
-        "originalListedStartUtc": "2026-11-22T18:00:00+00:00",
-        "revisedListedStartUtc": "2026-11-22T17:00:00+00:00",
+        "originalListedStartUtc": "2026-11-25T03:00:00+00:00",
+        "revisedListedStartUtc": "2026-11-25T03:05:00+00:00",
         "status": "source-time-changed-review"
       },
       {
-        "away": "Notre Dame",
-        "eventId": "401906773",
-        "home": "Florida",
+        "away": "Miami (FL)",
+        "eventId": "401906872",
+        "home": "Texas",
         "note": "Reschedule detected only where the same ESPN event ID was observed on fetched scoreboards. Earlier pregame forecast remains immutable; settlement keeps its original verification rules.",
-        "originalListedStartUtc": "2026-11-17T21:30:00+00:00",
-        "revisedListedStartUtc": "2026-11-17T21:51:00+00:00",
+        "originalListedStartUtc": "2026-12-12T22:30:00+00:00",
+        "revisedListedStartUtc": "2026-12-12T22:50:00+00:00",
         "status": "source-time-changed-review"
       },
       {
-        "away": "West Virginia",
-        "eventId": "401909735",
-        "home": "Wake Forest",
+        "away": "Creighton",
+        "eventId": "401909495",
+        "home": "Michigan",
         "note": "Reschedule detected only where the same ESPN event ID was observed on fetched scoreboards. Earlier pregame forecast remains immutable; settlement keeps its original verification rules.",
-        "originalListedStartUtc": "2026-12-19T20:30:00+00:00",
-        "revisedListedStartUtc": "2026-12-19T20:45:00+00:00",
+        "originalListedStartUtc": "2026-11-24T22:30:00+00:00",
+        "revisedListedStartUtc": "2026-11-24T22:55:00+00:00",
         "status": "source-time-changed-review"
       },
       {
-        "away": "Colorado St.",
-        "eventId": "401909743",
-        "home": "Arizona",
+        "away": "Colorado",
+        "eventId": "401909763",
+        "home": "Stanford",
         "note": "Reschedule detected only where the same ESPN event ID was observed on fetched scoreboards. Earlier pregame forecast remains immutable; settlement keeps its original verification rules.",
-        "originalListedStartUtc": "2026-11-24T04:30:00+00:00",
-        "revisedListedStartUtc": "2026-11-24T04:55:00+00:00",
+        "originalListedStartUtc": "2026-11-25T04:59:00+00:00",
+        "revisedListedStartUtc": "2026-11-25T06:00:00+00:00",
         "status": "source-time-changed-review"
       },
       {
-        "away": "Old Dominion",
-        "eventId": "401911956",
-        "home": "South Alabama",
+        "away": "Gonzaga",
+        "eventId": "401909800",
+        "home": "Kansas St.",
         "note": "Reschedule detected only where the same ESPN event ID was observed on fetched scoreboards. Earlier pregame forecast remains immutable; settlement keeps its original verification rules.",
-        "originalListedStartUtc": "2026-12-19T21:30:00+00:00",
-        "revisedListedStartUtc": "2026-12-19T22:30:00+00:00",
+        "originalListedStartUtc": "2026-11-25T05:30:00+00:00",
+        "revisedListedStartUtc": "2026-11-25T05:49:00+00:00",
         "status": "source-time-changed-review"
       },
       {
-        "away": "North Carolina",
-        "eventId": "401912714",
-        "home": "Kentucky",
+        "away": "Grand Canyon",
+        "eventId": "401911253",
+        "home": "Saint Louis",
         "note": "Reschedule detected only where the same ESPN event ID was observed on fetched scoreboards. Earlier pregame forecast remains immutable; settlement keeps its original verification rules.",
-        "originalListedStartUtc": "2026-12-19T19:30:00+00:00",
-        "revisedListedStartUtc": "2026-12-19T19:45:00+00:00",
+        "originalListedStartUtc": "2026-11-25T02:30:00+00:00",
+        "revisedListedStartUtc": "2026-11-25T02:55:00+00:00",
         "status": "source-time-changed-review"
       },
       {
-        "away": "Seattle U",
-        "eventId": "401917542",
-        "home": "UC San Diego",
+        "away": "South Fla.",
+        "eventId": "401911255",
+        "home": "Saint Louis",
         "note": "Reschedule detected only where the same ESPN event ID was observed on fetched scoreboards. Earlier pregame forecast remains immutable; settlement keeps its original verification rules.",
-        "originalListedStartUtc": "2026-11-23T02:30:00+00:00",
-        "revisedListedStartUtc": "2026-11-23T02:45:00+00:00",
+        "originalListedStartUtc": "2026-11-29T20:30:00+00:00",
+        "revisedListedStartUtc": "2026-11-29T21:00:00+00:00",
+        "status": "source-time-changed-review"
+      },
+      {
+        "away": "UTEP",
+        "eventId": "401911535",
+        "home": "Col. of Charleston",
+        "note": "Reschedule detected only where the same ESPN event ID was observed on fetched scoreboards. Earlier pregame forecast remains immutable; settlement keeps its original verification rules.",
+        "originalListedStartUtc": "2026-11-25T01:30:00+00:00",
+        "revisedListedStartUtc": "2026-11-25T02:00:00+00:00",
+        "status": "source-time-changed-review"
+      },
+      {
+        "away": "Texas Tech",
+        "eventId": "401915942",
+        "home": "Louisville",
+        "note": "Reschedule detected only where the same ESPN event ID was observed on fetched scoreboards. Earlier pregame forecast remains immutable; settlement keeps its original verification rules.",
+        "originalListedStartUtc": "2026-11-25T01:00:00+00:00",
+        "revisedListedStartUtc": "2026-11-25T01:37:00+00:00",
+        "status": "source-time-changed-review"
+      },
+      {
+        "away": "Oregon",
+        "eventId": "401915943",
+        "home": "St. John's (NY)",
+        "note": "Reschedule detected only where the same ESPN event ID was observed on fetched scoreboards. Earlier pregame forecast remains immutable; settlement keeps its original verification rules.",
+        "originalListedStartUtc": "2026-11-25T03:30:00+00:00",
+        "revisedListedStartUtc": "2026-11-25T04:18:00+00:00",
+        "status": "source-time-changed-review"
+      },
+      {
+        "away": "Memphis",
+        "eventId": "401917182",
+        "home": "Penn St.",
+        "note": "Reschedule detected only where the same ESPN event ID was observed on fetched scoreboards. Earlier pregame forecast remains immutable; settlement keeps its original verification rules.",
+        "originalListedStartUtc": "2026-11-25T23:35:00+00:00",
+        "revisedListedStartUtc": "2026-11-26T00:00:00+00:00",
+        "status": "source-time-changed-review"
+      },
+      {
+        "away": "Pacific",
+        "eventId": "401917544",
+        "home": "Jacksonville St.",
+        "note": "Reschedule detected only where the same ESPN event ID was observed on fetched scoreboards. Earlier pregame forecast remains immutable; settlement keeps its original verification rules.",
+        "originalListedStartUtc": "2026-11-26T03:30:00+00:00",
+        "revisedListedStartUtc": "2026-11-26T03:55:00+00:00",
+        "status": "source-time-changed-review"
+      },
+      {
+        "away": "Santa Clara",
+        "eventId": "401917570",
+        "home": "Murray St.",
+        "note": "Reschedule detected only where the same ESPN event ID was observed on fetched scoreboards. Earlier pregame forecast remains immutable; settlement keeps its original verification rules.",
+        "originalListedStartUtc": "2026-12-13T00:00:00+00:00",
+        "revisedListedStartUtc": "2026-12-13T04:59:00+00:00",
         "status": "source-time-changed-review"
       },
       {
@@ -88,162 +142,281 @@
         "status": "source-time-changed-review"
       },
       {
-        "away": "Rhode Island",
-        "eventId": "401919020",
-        "home": "UAB",
+        "away": "SMU",
+        "eventId": "401918971",
+        "home": "Utah St.",
         "note": "Reschedule detected only where the same ESPN event ID was observed on fetched scoreboards. Earlier pregame forecast remains immutable; settlement keeps its original verification rules.",
-        "originalListedStartUtc": "2026-11-23T00:00:00+00:00",
-        "revisedListedStartUtc": "2026-11-23T00:40:00+00:00",
+        "originalListedStartUtc": "2026-11-26T00:00:00+00:00",
+        "revisedListedStartUtc": "2026-11-26T00:50:00+00:00",
         "status": "source-time-changed-review"
       },
       {
-        "away": "Chicago St.",
-        "eventId": "401919741",
-        "home": "South Dakota",
+        "away": "UAB",
+        "eventId": "401919023",
+        "home": "Troy",
         "note": "Reschedule detected only where the same ESPN event ID was observed on fetched scoreboards. Earlier pregame forecast remains immutable; settlement keeps its original verification rules.",
-        "originalListedStartUtc": "2026-12-19T19:00:00+00:00",
-        "revisedListedStartUtc": "2026-12-19T17:00:00+00:00",
+        "originalListedStartUtc": "2026-12-05T22:15:00+00:00",
+        "revisedListedStartUtc": "2026-12-05T22:47:00+00:00",
         "status": "source-time-changed-review"
       },
       {
-        "away": "Alabama A&M",
-        "eventId": "401920768",
-        "home": "Tennessee St.",
+        "away": "Duquesne",
+        "eventId": "401920414",
+        "home": "High Point",
         "note": "Reschedule detected only where the same ESPN event ID was observed on fetched scoreboards. Earlier pregame forecast remains immutable; settlement keeps its original verification rules.",
-        "originalListedStartUtc": "2026-12-19T20:30:00+00:00",
-        "revisedListedStartUtc": "2026-12-19T21:30:00+00:00",
+        "originalListedStartUtc": "2026-11-25T00:30:00+00:00",
+        "revisedListedStartUtc": "2026-11-25T01:45:00+00:00",
         "status": "source-time-changed-review"
       },
       {
-        "away": "UT Martin",
-        "eventId": "401921206",
-        "home": "Utah Valley",
+        "away": "Texas Tech",
+        "eventId": "401920531",
+        "home": "Oregon",
         "note": "Reschedule detected only where the same ESPN event ID was observed on fetched scoreboards. Earlier pregame forecast remains immutable; settlement keeps its original verification rules.",
-        "originalListedStartUtc": "2026-11-23T01:00:00+00:00",
-        "revisedListedStartUtc": "2026-11-23T01:10:00+00:00",
+        "originalListedStartUtc": "2026-11-27T04:30:00+00:00",
+        "revisedListedStartUtc": "2026-11-27T04:57:00+00:00",
         "status": "source-time-changed-review"
       },
       {
-        "away": "Middle Tenn.",
-        "eventId": "401921207",
-        "home": "Southern Ill.",
+        "away": "Baylor",
+        "eventId": "401920540",
+        "home": "Gonzaga",
         "note": "Reschedule detected only where the same ESPN event ID was observed on fetched scoreboards. Earlier pregame forecast remains immutable; settlement keeps its original verification rules.",
-        "originalListedStartUtc": "2026-11-23T20:00:00+00:00",
-        "revisedListedStartUtc": "2026-11-23T20:20:00+00:00",
+        "originalListedStartUtc": "2026-11-27T04:30:00+00:00",
+        "revisedListedStartUtc": "2026-11-27T04:53:00+00:00",
         "status": "source-time-changed-review"
       },
       {
-        "away": "Temple",
-        "eventId": "401921210",
-        "home": "UT Martin",
+        "away": "Michigan",
+        "eventId": "401920541",
+        "home": "Kansas St.",
         "note": "Reschedule detected only where the same ESPN event ID was observed on fetched scoreboards. Earlier pregame forecast remains immutable; settlement keeps its original verification rules.",
-        "originalListedStartUtc": "2026-11-23T22:30:00+00:00",
-        "revisedListedStartUtc": "2026-11-23T23:00:00+00:00",
+        "originalListedStartUtc": "2026-11-27T22:30:00+00:00",
+        "revisedListedStartUtc": "2026-11-27T22:41:00+00:00",
         "status": "source-time-changed-review"
       },
       {
-        "away": "Utah St.",
-        "eventId": "401925870",
-        "home": "Tulsa",
+        "away": "Creighton",
+        "eventId": "401920544",
+        "home": "Gonzaga",
         "note": "Reschedule detected only where the same ESPN event ID was observed on fetched scoreboards. Earlier pregame forecast remains immutable; settlement keeps its original verification rules.",
-        "originalListedStartUtc": "2026-12-20T01:30:00+00:00",
-        "revisedListedStartUtc": "2026-12-20T02:00:00+00:00",
+        "originalListedStartUtc": "2026-11-28T04:00:00+00:00",
+        "revisedListedStartUtc": "2026-11-28T04:15:00+00:00",
         "status": "source-time-changed-review"
       },
       {
-        "away": "Southern Miss.",
-        "eventId": "401928388",
-        "home": "Grambling",
+        "away": "Eastern Mich.",
+        "eventId": "401920550",
+        "home": "UTEP",
         "note": "Reschedule detected only where the same ESPN event ID was observed on fetched scoreboards. Earlier pregame forecast remains immutable; settlement keeps its original verification rules.",
-        "originalListedStartUtc": "2026-11-20T00:00:00+00:00",
-        "revisedListedStartUtc": "2026-11-20T02:00:00+00:00",
+        "originalListedStartUtc": "2026-11-26T01:30:00+00:00",
+        "revisedListedStartUtc": "2026-11-26T01:45:00+00:00",
         "status": "source-time-changed-review"
       },
       {
-        "away": "Ecclesia",
-        "eventId": "401928389",
-        "home": "Grambling",
+        "away": "Texas A&M",
+        "eventId": "401920809",
+        "home": "Xavier",
         "note": "Reschedule detected only where the same ESPN event ID was observed on fetched scoreboards. Earlier pregame forecast remains immutable; settlement keeps its original verification rules.",
-        "originalListedStartUtc": "2026-11-23T16:00:00+00:00",
-        "revisedListedStartUtc": "2026-11-23T20:00:00+00:00",
+        "originalListedStartUtc": "2026-11-25T19:30:00+00:00",
+        "revisedListedStartUtc": "2026-11-25T21:13:00+00:00",
         "status": "source-time-changed-review"
       },
       {
-        "away": "Yale",
-        "eventId": "401929286",
-        "home": "Belmont",
+        "away": "East Texas A&M",
+        "eventId": "401920859",
+        "home": "Marshall",
         "note": "Reschedule detected only where the same ESPN event ID was observed on fetched scoreboards. Earlier pregame forecast remains immutable; settlement keeps its original verification rules.",
-        "originalListedStartUtc": "2026-11-23T21:00:00+00:00",
-        "revisedListedStartUtc": "2026-11-23T21:15:00+00:00",
+        "originalListedStartUtc": "2026-11-28T21:00:00+00:00",
+        "revisedListedStartUtc": "2026-11-28T19:00:00+00:00",
+        "status": "source-time-changed-review"
+      },
+      {
+        "away": "Bellarmine",
+        "eventId": "401921030",
+        "home": "Ga. Southern",
+        "note": "Reschedule detected only where the same ESPN event ID was observed on fetched scoreboards. Earlier pregame forecast remains immutable; settlement keeps its original verification rules.",
+        "originalListedStartUtc": "2026-11-24T05:00:00+00:00",
+        "revisedListedStartUtc": "2026-11-25T00:00:00+00:00",
+        "status": "source-time-changed-review"
+      },
+      {
+        "away": "Towson",
+        "eventId": "401921185",
+        "home": "Penn",
+        "note": "Reschedule detected only where the same ESPN event ID was observed on fetched scoreboards. Earlier pregame forecast remains immutable; settlement keeps its original verification rules.",
+        "originalListedStartUtc": "2026-11-27T23:00:00+00:00",
+        "revisedListedStartUtc": "2026-11-27T23:40:00+00:00",
+        "status": "source-time-changed-review"
+      },
+      {
+        "away": "South Carolina",
+        "eventId": "401921670",
+        "home": "Southern California",
+        "note": "Reschedule detected only where the same ESPN event ID was observed on fetched scoreboards. Earlier pregame forecast remains immutable; settlement keeps its original verification rules.",
+        "originalListedStartUtc": "2026-11-25T21:30:00+00:00",
+        "revisedListedStartUtc": "2026-11-25T22:17:00+00:00",
+        "status": "source-time-changed-review"
+      },
+      {
+        "away": "Grand Canyon",
+        "eventId": "401921671",
+        "home": "Colorado",
+        "note": "Reschedule detected only where the same ESPN event ID was observed on fetched scoreboards. Earlier pregame forecast remains immutable; settlement keeps its original verification rules.",
+        "originalListedStartUtc": "2026-11-26T02:30:00+00:00",
+        "revisedListedStartUtc": "2026-11-26T03:30:00+00:00",
+        "status": "source-time-changed-review"
+      },
+      {
+        "away": "Stanford",
+        "eventId": "401921672",
+        "home": "Saint Louis",
+        "note": "Reschedule detected only where the same ESPN event ID was observed on fetched scoreboards. Earlier pregame forecast remains immutable; settlement keeps its original verification rules.",
+        "originalListedStartUtc": "2026-11-26T04:59:00+00:00",
+        "revisedListedStartUtc": "2026-11-26T06:08:00+00:00",
+        "status": "source-time-changed-review"
+      },
+      {
+        "away": "Michigan St.",
+        "eventId": "401921886",
+        "home": "Maryland",
+        "note": "Reschedule detected only where the same ESPN event ID was observed on fetched scoreboards. Earlier pregame forecast remains immutable; settlement keeps its original verification rules.",
+        "originalListedStartUtc": "2026-12-10T01:30:00+00:00",
+        "revisedListedStartUtc": "2026-12-10T01:42:00+00:00",
         "status": "source-time-changed-review"
       },
       {
         "away": "Arkansas St.",
-        "eventId": "401929445",
-        "home": "Southern Utah",
+        "eventId": "401924267",
+        "home": "Long Beach St.",
         "note": "Reschedule detected only where the same ESPN event ID was observed on fetched scoreboards. Earlier pregame forecast remains immutable; settlement keeps its original verification rules.",
-        "originalListedStartUtc": "2026-11-23T20:30:00+00:00",
-        "revisedListedStartUtc": "2026-11-23T20:45:00+00:00",
+        "originalListedStartUtc": "2026-11-24T20:30:00+00:00",
+        "revisedListedStartUtc": "2026-11-24T20:45:00+00:00",
         "status": "source-time-changed-review"
       },
       {
-        "away": "Howard",
-        "eventId": "401930158",
-        "home": "UTEP",
+        "away": "Bucknell",
+        "eventId": "401924723",
+        "home": "Cornell",
         "note": "Reschedule detected only where the same ESPN event ID was observed on fetched scoreboards. Earlier pregame forecast remains immutable; settlement keeps its original verification rules.",
-        "originalListedStartUtc": "2026-12-21T02:00:00+00:00",
-        "revisedListedStartUtc": "2026-12-21T02:30:00+00:00",
+        "originalListedStartUtc": "2026-11-25T01:00:00+00:00",
+        "revisedListedStartUtc": "2026-11-25T01:30:00+00:00",
         "status": "source-time-changed-review"
       },
       {
-        "away": "Kent St.",
-        "eventId": "401932059",
-        "home": "UTEP",
+        "away": "Drake",
+        "eventId": "401925830",
+        "home": "North Texas",
         "note": "Reschedule detected only where the same ESPN event ID was observed on fetched scoreboards. Earlier pregame forecast remains immutable; settlement keeps its original verification rules.",
-        "originalListedStartUtc": "2026-12-22T02:00:00+00:00",
-        "revisedListedStartUtc": "2026-12-22T02:30:00+00:00",
+        "originalListedStartUtc": "2026-11-29T21:30:00+00:00",
+        "revisedListedStartUtc": "2026-11-29T23:30:00+00:00",
+        "status": "source-time-changed-review"
+      },
+      {
+        "away": "Milwaukee",
+        "eventId": "401926869",
+        "home": "Oregon St.",
+        "note": "Reschedule detected only where the same ESPN event ID was observed on fetched scoreboards. Earlier pregame forecast remains immutable; settlement keeps its original verification rules.",
+        "originalListedStartUtc": "2026-11-29T19:00:00+00:00",
+        "revisedListedStartUtc": "2026-11-29T19:30:00+00:00",
+        "status": "source-time-changed-review"
+      },
+      {
+        "away": "Southern U.",
+        "eventId": "401928362",
+        "home": "Fresno St.",
+        "note": "Reschedule detected only where the same ESPN event ID was observed on fetched scoreboards. Earlier pregame forecast remains immutable; settlement keeps its original verification rules.",
+        "originalListedStartUtc": "2026-12-05T19:30:00+00:00",
+        "revisedListedStartUtc": "2026-12-05T19:35:00+00:00",
+        "status": "source-time-changed-review"
+      },
+      {
+        "away": "Yale",
+        "eventId": "401928831",
+        "home": "Wright St.",
+        "note": "Reschedule detected only where the same ESPN event ID was observed on fetched scoreboards. Earlier pregame forecast remains immutable; settlement keeps its original verification rules.",
+        "originalListedStartUtc": "2026-11-25T17:30:00+00:00",
+        "revisedListedStartUtc": "2026-11-25T17:31:00+00:00",
+        "status": "source-time-changed-review"
+      },
+      {
+        "away": "Malone",
+        "eventId": "401928842",
+        "home": "Kent St.",
+        "note": "Reschedule detected only where the same ESPN event ID was observed on fetched scoreboards. Earlier pregame forecast remains immutable; settlement keeps its original verification rules.",
+        "originalListedStartUtc": "2026-11-29T20:00:00+00:00",
+        "revisedListedStartUtc": "2026-11-29T20:45:00+00:00",
+        "status": "source-time-changed-review"
+      },
+      {
+        "away": "Temple",
+        "eventId": "401929279",
+        "home": "Penn",
+        "note": "Reschedule detected only where the same ESPN event ID was observed on fetched scoreboards. Earlier pregame forecast remains immutable; settlement keeps its original verification rules.",
+        "originalListedStartUtc": "2026-12-05T21:30:00+00:00",
+        "revisedListedStartUtc": "2026-12-05T21:45:00+00:00",
+        "status": "source-time-changed-review"
+      },
+      {
+        "away": "Saint Joseph's",
+        "eventId": "401929280",
+        "home": "Villanova",
+        "note": "Reschedule detected only where the same ESPN event ID was observed on fetched scoreboards. Earlier pregame forecast remains immutable; settlement keeps its original verification rules.",
+        "originalListedStartUtc": "2026-12-06T00:00:00+00:00",
+        "revisedListedStartUtc": "2026-12-06T00:30:00+00:00",
+        "status": "source-time-changed-review"
+      },
+      {
+        "away": "Wake Forest",
+        "eventId": "401929287",
+        "home": "Mississippi St.",
+        "note": "Reschedule detected only where the same ESPN event ID was observed on fetched scoreboards. Earlier pregame forecast remains immutable; settlement keeps its original verification rules.",
+        "originalListedStartUtc": "2026-11-26T00:30:00+00:00",
+        "revisedListedStartUtc": "2026-11-26T02:29:00+00:00",
         "status": "source-time-changed-review"
       }
     ],
     "policy": "No final settlement without completed ESPN and same-score NCAA evidence",
     "settlementSourceReview": {
       "checkedEspnDays": [
-        "2026-11-17",
-        "2026-11-19",
-        "2026-11-20",
-        "2026-11-21",
-        "2026-11-22",
-        "2026-11-23",
+        "2026-11-24",
+        "2026-11-25",
+        "2026-11-26",
+        "2026-11-27",
+        "2026-11-28",
+        "2026-11-29",
+        "2026-12-05",
+        "2026-12-09",
+        "2026-12-12",
         "2026-12-13",
         "2026-12-14",
         "2026-12-15",
-        "2026-12-18",
-        "2026-12-19",
-        "2026-12-20",
         "2026-12-21",
         "2026-12-22",
         "2026-12-23"
       ],
       "counts": {
-        "crossSourceTeamScoreConflict": 28,
-        "espnDayNotRechecked": 32,
+        "ambiguousNCAAResult": 1,
+        "crossSourceTeamScoreConflict": 30,
+        "espnDayNotRechecked": 27,
         "espnFinalAbsentOrNotComplete": 1,
+        "espnNCAAOrScheduledDateMismatch": 2,
         "missingNCAAResult": 4
       },
       "examples": [
         {
-          "away": "Butler",
-          "eventId": "401902286",
-          "home": "Georgia Tech",
+          "away": "Arizona St.",
+          "eventId": "401906809",
+          "home": "Oklahoma",
           "issue": "crossSourceTeamScoreConflict",
-          "originalGameDate": "2026-12-19"
+          "originalGameDate": "2026-12-05"
         },
         {
-          "away": "Syracuse",
-          "eventId": "401909540",
-          "home": "Providence",
+          "away": "UConn",
+          "eventId": "401909568",
+          "home": "Duke",
           "issue": "crossSourceTeamScoreConflict",
-          "originalGameDate": "2026-12-19"
+          "originalGameDate": "2026-11-25"
         },
         {
           "away": "Texas Tech",
@@ -253,95 +426,53 @@
           "originalGameDate": "2026-12-21"
         },
         {
-          "away": "Iowa St.",
-          "eventId": "401909780",
-          "home": "Missouri St.",
-          "issue": "crossSourceTeamScoreConflict",
-          "originalGameDate": "2026-12-18"
+          "away": "Stanford",
+          "eventId": "401909763",
+          "home": "Colorado",
+          "issue": "espnNCAAOrScheduledDateMismatch",
+          "originalGameDate": "2026-11-24"
         },
         {
-          "away": "San Diego",
-          "eventId": "401911200",
-          "home": "Fordham",
+          "away": "Grand Canyon",
+          "eventId": "401911253",
+          "home": "Saint Louis",
           "issue": "crossSourceTeamScoreConflict",
-          "originalGameDate": "2026-11-22"
+          "originalGameDate": "2026-11-24"
         },
         {
-          "away": "San Jose St.",
-          "eventId": "401911233",
-          "home": "Loyola Chicago",
+          "away": "South Fla.",
+          "eventId": "401911255",
+          "home": "Saint Louis",
+          "issue": "crossSourceTeamScoreConflict",
+          "originalGameDate": "2026-11-29"
+        },
+        {
+          "away": "Jacksonville St.",
+          "eventId": "401911523",
+          "home": "UC Davis",
+          "issue": "crossSourceTeamScoreConflict",
+          "originalGameDate": "2026-11-26"
+        },
+        {
+          "away": "Minnesota",
+          "eventId": "401916309",
+          "home": "SMU",
+          "issue": "crossSourceTeamScoreConflict",
+          "originalGameDate": "2026-12-12"
+        },
+        {
+          "away": "Saint Mary's (CA)",
+          "eventId": "401917547",
+          "home": "UCLA",
+          "issue": "crossSourceTeamScoreConflict",
+          "originalGameDate": "2026-11-26"
+        },
+        {
+          "away": "Santa Clara",
+          "eventId": "401917570",
+          "home": "Murray St.",
           "issue": "missingNCAAResult",
-          "originalGameDate": "2026-11-22"
-        },
-        {
-          "away": "Fla. Atlantic",
-          "eventId": "401911235",
-          "home": "Loyola Chicago",
-          "issue": "crossSourceTeamScoreConflict",
-          "originalGameDate": "2026-12-18"
-        },
-        {
-          "away": "Nevada",
-          "eventId": "401911457",
-          "home": "San Francisco",
-          "issue": "crossSourceTeamScoreConflict",
-          "originalGameDate": "2026-11-23"
-        },
-        {
-          "away": "North Carolina",
-          "eventId": "401912714",
-          "home": "Kentucky",
-          "issue": "crossSourceTeamScoreConflict",
-          "originalGameDate": "2026-12-19"
-        },
-        {
-          "away": "Utah Valley",
-          "eventId": "401916125",
-          "home": "East Carolina",
-          "issue": "crossSourceTeamScoreConflict",
-          "originalGameDate": "2026-11-20"
-        },
-        {
-          "away": "UC Irvine",
-          "eventId": "401917538",
-          "home": "San Diego",
-          "issue": "crossSourceTeamScoreConflict",
-          "originalGameDate": "2026-11-21"
-        },
-        {
-          "away": "California Baptist",
-          "eventId": "401917539",
-          "home": "LMU (CA)",
-          "issue": "crossSourceTeamScoreConflict",
-          "originalGameDate": "2026-11-21"
-        },
-        {
-          "away": "UC Irvine",
-          "eventId": "401917540",
-          "home": "LMU (CA)",
-          "issue": "crossSourceTeamScoreConflict",
-          "originalGameDate": "2026-11-22"
-        },
-        {
-          "away": "California Baptist",
-          "eventId": "401917541",
-          "home": "Portland",
-          "issue": "crossSourceTeamScoreConflict",
-          "originalGameDate": "2026-11-22"
-        },
-        {
-          "away": "Seattle U",
-          "eventId": "401917542",
-          "home": "UC San Diego",
-          "issue": "crossSourceTeamScoreConflict",
-          "originalGameDate": "2026-11-22"
-        },
-        {
-          "away": "Illinois St.",
-          "eventId": "401917543",
-          "home": "Santa Clara",
-          "issue": "crossSourceTeamScoreConflict",
-          "originalGameDate": "2026-11-23"
+          "originalGameDate": "2026-12-12"
         },
         {
           "away": "LMU (CA)",
@@ -358,32 +489,25 @@
           "originalGameDate": "2026-12-14"
         },
         {
-          "away": "NC State",
-          "eventId": "401918959",
-          "home": "Murray St.",
+          "away": "Oregon St.",
+          "eventId": "401917676",
+          "home": "San Francisco",
           "issue": "crossSourceTeamScoreConflict",
-          "originalGameDate": "2026-11-19"
+          "originalGameDate": "2026-11-24"
         },
         {
-          "away": "Western Ill.",
-          "eventId": "401919826",
-          "home": "UAlbany",
+          "away": "SMU",
+          "eventId": "401918972",
+          "home": "LSU",
           "issue": "crossSourceTeamScoreConflict",
-          "originalGameDate": "2026-11-20"
+          "originalGameDate": "2026-11-26"
         },
         {
-          "away": "Towson",
-          "eventId": "401920081",
-          "home": "George Mason",
+          "away": "San Diego St.",
+          "eventId": "401920528",
+          "home": "Maryland",
           "issue": "crossSourceTeamScoreConflict",
-          "originalGameDate": "2026-12-19"
-        },
-        {
-          "away": "West Virginia",
-          "eventId": "401920512",
-          "home": "Auburn",
-          "issue": "missingNCAAResult",
-          "originalGameDate": "2026-11-17"
+          "originalGameDate": "2026-11-26"
         },
         {
           "away": "Middle Tenn.",
@@ -393,18 +517,67 @@
           "originalGameDate": "2026-12-15"
         },
         {
-          "away": "San Jose St.",
-          "eventId": "401921664",
-          "home": "UC San Diego",
-          "issue": "missingNCAAResult",
-          "originalGameDate": "2026-11-23"
+          "away": "Marquette",
+          "eventId": "401920810",
+          "home": "Texas A&M",
+          "issue": "crossSourceTeamScoreConflict",
+          "originalGameDate": "2026-11-27"
         },
         {
-          "away": "BYU",
-          "eventId": "401921677",
-          "home": "San Diego St.",
+          "away": "Liberty",
+          "eventId": "401920848",
+          "home": "St. Thomas (MN)",
           "issue": "crossSourceTeamScoreConflict",
-          "originalGameDate": "2026-12-19"
+          "originalGameDate": "2026-11-27"
+        },
+        {
+          "away": "Princeton",
+          "eventId": "401920849",
+          "home": "St. Thomas (MN)",
+          "issue": "crossSourceTeamScoreConflict",
+          "originalGameDate": "2026-11-28"
+        },
+        {
+          "away": "Villanova",
+          "eventId": "401920897",
+          "home": "Wisconsin",
+          "issue": "crossSourceTeamScoreConflict",
+          "originalGameDate": "2026-12-12"
+        },
+        {
+          "away": "Central Conn. St.",
+          "eventId": "401921245",
+          "home": "Navy",
+          "issue": "crossSourceTeamScoreConflict",
+          "originalGameDate": "2026-11-28"
+        },
+        {
+          "away": "Hampton",
+          "eventId": "401921416",
+          "home": "UMass Lowell",
+          "issue": "crossSourceTeamScoreConflict",
+          "originalGameDate": "2026-11-27"
+        },
+        {
+          "away": "La Salle",
+          "eventId": "401921417",
+          "home": "Bucknell",
+          "issue": "crossSourceTeamScoreConflict",
+          "originalGameDate": "2026-11-27"
+        },
+        {
+          "away": "Stanford",
+          "eventId": "401921672",
+          "home": "Saint Louis",
+          "issue": "espnNCAAOrScheduledDateMismatch",
+          "originalGameDate": "2026-11-25"
+        },
+        {
+          "away": "Utah St.",
+          "eventId": "401921673",
+          "home": "Southern California",
+          "issue": "crossSourceTeamScoreConflict",
+          "originalGameDate": "2026-11-26"
         }
       ],
       "policy": "All counts are unresolved unique first-published ESPN events with listed start >=5 hours ago. Absence of a final in a checked day is not proof no game occurred. Cross-source score conflict is quarantined, not a loss or an inferred winner.",
@@ -416,7 +589,7 @@
     "verifiedFixtureRun": true,
     "verifiedNewSettlements": 0
   },
-  "generatedAtUtc": "2026-12-24T19:55:44.827028Z",
+  "generatedAtUtc": "2026-12-25T01:14:12.564783Z",
   "schemaVersion": 1,
   "scores": {
     "brier": 0.194622,
