@@ -17854,6 +17854,19 @@
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
+      "away": "Cornell",
+      "awayEspnTeamId": "172",
+      "awayScore": 64,
+      "date": "2026-12-28",
+      "eventId": "401924726",
+      "firstObservedAtUtc": "2026-12-29T10:46:15.427148Z",
+      "home": "Washington",
+      "homeEspnTeamId": "264",
+      "homeScore": 85,
+      "scheduledStartUtc": "2026-12-29T03:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
       "away": "Monmouth",
       "awayEspnTeamId": "2405",
       "awayScore": 64,
