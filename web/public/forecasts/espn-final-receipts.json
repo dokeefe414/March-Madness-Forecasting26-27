@@ -5218,6 +5218,19 @@
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
+      "away": "Chattanooga",
+      "awayEspnTeamId": "236",
+      "awayScore": 72,
+      "date": "2026-12-30",
+      "eventId": "401911837",
+      "firstObservedAtUtc": "2026-12-30T20:41:40.791679Z",
+      "home": "Western Caro.",
+      "homeEspnTeamId": "2717",
+      "homeScore": 73,
+      "scheduledStartUtc": "2026-12-30T18:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
       "away": "Georgia St.",
       "awayEspnTeamId": "2247",
       "awayScore": 80,
@@ -19882,6 +19895,19 @@
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
+      "away": "Toledo",
+      "awayEspnTeamId": "2649",
+      "awayScore": 61,
+      "date": "2026-12-30",
+      "eventId": "401925736",
+      "firstObservedAtUtc": "2026-12-30T20:41:40.791679Z",
+      "home": "Michigan",
+      "homeEspnTeamId": "130",
+      "homeScore": 86,
+      "scheduledStartUtc": "2026-12-30T17:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
       "away": "Mississippi Val.",
       "awayEspnTeamId": "2400",
       "awayScore": 65,
@@ -20802,6 +20828,19 @@
       "homeEspnTeamId": "158",
       "homeScore": 101,
       "scheduledStartUtc": "2026-11-25T22:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
+      "away": "New Haven",
+      "awayEspnTeamId": "2441",
+      "awayScore": 53,
+      "date": "2026-12-30",
+      "eventId": "401926066",
+      "firstObservedAtUtc": "2026-12-30T20:41:40.791679Z",
+      "home": "Nebraska",
+      "homeEspnTeamId": "158",
+      "homeScore": 93,
+      "scheduledStartUtc": "2026-12-30T19:00:00Z",
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
