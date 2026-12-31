@@ -3,13 +3,13 @@ import { useEffect,useMemo,useState } from "react";
 import ForwardScorecard from "./ForwardScorecard";
 import SettlementHealth from "./SettlementHealth";
 import OperationsCenter from "./OperationsCenter";
-import PickResults from "./PickResults";
+import PickResults, {type PickResultsReport} from "./PickResults";
+import {loadDashboardLedger} from "../lib/dashboardLedger";
 import AccuracyDashboard from "./AccuracyDashboard";
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 type Pick = {eventId:string;scheduledStartUtc:string;scheduledEasternDate:string;home:string;away:string;homeTeamId:string;awayTeamId:string;homeWinProbability:number;neutralSite:boolean;model:string;modelId?:string|null;modelTrainingThroughDate?:string|null};
 type Snapshot = {id:string;generatedAtUtc:string;count:number;predictions:Pick[]};
 type Settled = {predictionKey:string;snapshotId:string;eventId:string;forecastAtUtc:string;scheduledStartUtc:string;home:string;away:string;homeScore:number;awayScore:number;predictedHome:number;observedHome:number;brier:number;winnerCorrect:number;logLoss:number};
-type Ledger = {schemaVersion:number;generatedAtUtc:string;snapshots:Snapshot[];settlements:Settled[];scores:{settledPredictions:number;brier:number|null;logLoss:number|null;winnerAccuracy:number|null};uniqueGames?:React.ComponentProps<typeof ForwardScorecard>["report"];warning:string};
+type Ledger = PickResultsReport & {schemaVersion:number;generatedAtUtc:string;snapshots:Snapshot[];settlements:Settled[];scores:{settledPredictions:number;brier:number|null;logLoss:number|null;winnerAccuracy:number|null};uniqueGames?:React.ComponentProps<typeof ForwardScorecard>["report"];warning:string};
 type Mode = "all"|"scheduled"|"settled";
 const pct = (n:number)=>(100*n).toFixed(1)+"%";
 function DateDisplay({iso}:{iso:string}){return <time dateTime={iso}>{new Date(iso).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZone:"America/New_York"})} ET</time>}
@@ -20,10 +20,7 @@ export default function ForecastTracker(){
   const [search,setSearch] = useState("");
   useEffect(()=>{
     let alive = true;
-    fetch(basePath+"/forecasts/index.json").then(r=>{
-      if(!r.ok) throw new Error("No independently archived, pre-tipoff predictions have been published yet.");
-      return r.json();
-    }).then((r:Ledger)=>{
+    loadDashboardLedger<Ledger>().then(r=>{
       if(!alive)return;
       if(r.schemaVersion!==1||!Array.isArray(r.snapshots)||!Array.isArray(r.settlements)) throw new Error("Ledger integrity checks failed.");
       setLedger(r);
@@ -47,6 +44,7 @@ export default function ForecastTracker(){
     <div className="feature-banner picks-banner"><div className="banner-copy"><span className="feature-kicker">MAKE THE CALL BEFORE THE GAME.</span>
       <h3>NO BACKFILL.<br/><em>NO HINDSIGHT.</em></h3><p>Actual future fixtures, exact team matching, 15-minute pre-tipoff buffer, independent NCAA result settlement and an open Git history. If no verified matchups exist, we show no picks.</p></div>
       <div className="picks-watermark" aria-hidden="true">PRE<br/>GAME<span>●</span></div></div>
+    <AccuracyDashboard/>
     {!ledger ? <div className="premium-empty" role={missing?"alert":"status"}><span className="empty-spark">◎</span>
       <h3>{missing?"NO AUDITED FORECAST ARCHIVE YET":"LOADING SOURCE-TIMESTAMPED PICKS"}</h3>
       <p>{missing||"Reading the committed pre-tipoff prediction ledger…"}</p>
@@ -55,8 +53,7 @@ export default function ForecastTracker(){
       <>
         <div className="source-status"><span className="status-bullet"/><div><strong>PUBLIC GITHUB AUDIT TRAIL</strong><span>Latest index <DateDisplay iso={ledger.generatedAtUtc}/> · {ledger.snapshots.length} saved capture runs · exact-time provenance</span></div><a href="https://github.com/dokeefe414/March-Madness-Forecasting26-27/tree/main/web/public/forecasts" target="_blank" rel="noreferrer">VERIFY SOURCE FILES ↗</a></div>
         <ForwardScorecard report={ledger.uniqueGames}/>
-        <AccuracyDashboard/>
-        <PickResults/>
+        <PickResults data={ledger}/>
         <SettlementHealth/>
         <OperationsCenter/>
         <div className="mini-metrics"><div><small>PRE-TIPOFF PICKS</small><strong>{all.length}</strong><span>Latest archived runs shown</span></div>

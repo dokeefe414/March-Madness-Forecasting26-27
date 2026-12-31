@@ -1,5 +1,6 @@
 "use client";
 import {useEffect,useState} from "react";
+import FirstPickBaseline, {type BaselineEvidence} from "./FirstPickBaseline";
 const base=process.env.NEXT_PUBLIC_BASE_PATH||"";
 type RecordMetric={games:number;accuracy:number|null;brier:number|null;logLoss:number|null;upsets?:number};
 type Comparison={model:string;pairedGames:number;pairedDays:number;eloBrier:number|null;
@@ -16,7 +17,7 @@ type Report={schemaVersion:number;mode:"first-pick-forward-research";
  verification:{independentESPNFinalRequired:boolean;matchingNCAAScoreRequired:boolean;
  esponFinalsInspectedInLastArchive:number|null;sourceWarnings:string[];
  observedScheduleChanges:Array<{eventId:string;home:string;away:string;originalListedStartUtc:string;revisedListedStartUtc:string}>};
- overall:RecordMetric;daily:Array<RecordMetric&{period:string}>;
+ baselineEvidence?:BaselineEvidence;overall:RecordMetric;daily:Array<RecordMetric&{period:string}>;
  weekly:Array<RecordMetric&{period:string}>;pairedComparisons:Comparison[];
  conferenceShadow?: Array<{cohort:string;frozen:number;elo:RecordMetric;conference:RecordMetric}>;
  frozenScoreResults:Score;reviewOnly:true;autoPromoted:false};
@@ -53,6 +54,7 @@ export default function AccuracyDashboard(){
      <div><small>CORRECT WINNER RATE</small><strong>{pct(report.overall.accuracy)}</strong></div>
      <div><small>ACTUAL BRIER ↓</small><strong>{metric(report.overall.brier)}</strong></div>
     </div>
+    {report.baselineEvidence && <FirstPickBaseline data={report.baselineEvidence} cutoff={report.generatedAtUtc}/>}
     <div className="v19-status">
      <div><strong>{report.pendingByStatus.upcoming}</strong><span>Upcoming</span></div>
      <div><strong>{report.pendingByStatus["recent-start"]}</strong><span>Recently started</span></div>

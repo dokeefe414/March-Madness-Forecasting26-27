@@ -7,6 +7,7 @@ import MatchupIntelligence from "./MatchupIntelligence";
 import DailyDesk from "./DailyDesk";
 import RecentFinals,{type RecentFinalsReport} from "./RecentFinals";
 import ScoreProjection from "./ScoreProjection";
+import {loadDashboardLedger, type ConferencePick, type ConferencePeers} from "../lib/dashboardLedger";
 
 const basePath=process.env.NEXT_PUBLIC_BASE_PATH||"";
 type Past={id:string;date:string;opponent:string;home:boolean;for:number;against:number;outcome:"W"|"L"};
@@ -32,7 +33,7 @@ type Schedule={schemaVersion:number;generatedAtUtc:string;ratingRetrievedAtUtc:s
 type Forward={score:{games:number;accuracy:number|null;brier:number|null};
   settledUniqueGames:number;forecastedUniqueGames:number;
   shadowComparison?:{pairedGames:number;eloBrier:number|null;challengerBrier:number|null}};
-type Ledger={uniqueGames?:Forward;snapshots?:ArchivedSnapshot[];settlements?:ArchivedSettlement[]};
+type Ledger={conferenceFirst?:Record<string,ConferencePick>;conferencePeers?:Record<string,Record<string,ConferencePeers>>;uniqueGames?:Forward;snapshots?:ArchivedSnapshot[];settlements?:ArchivedSettlement[]};
 const percent=(v:number)=>(v*100).toFixed(1)+"%";
 const when=(v:string)=>new Date(v).toLocaleString("en-US",{timeZone:"America/New_York",
   weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})+" ET";
@@ -128,7 +129,7 @@ export default function GameCenter({onOpenAccuracy,onOpenModels,onOpenSelection}
     Promise.all([
       fetch(basePath+"/current/upcoming.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("Upcoming-game snapshot is not published.");return r.json() as Promise<Schedule>}),
       fetch(basePath+"/current/2027.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("Current NCAA-source ratings unavailable.");return r.json() as Promise<RatingsDataset>}),
-      fetch(basePath+"/forecasts/index.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null) as Promise<Ledger|null>,
+      loadDashboardLedger<Ledger>().catch(()=>null),
       fetch(basePath+"/current/archive-health.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null),
       fetch(basePath+"/current/recent-finals.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null) as Promise<RecentFinalsReport|null>,
     ]).then(([s,r,l,h,latestFinals])=>{
@@ -192,6 +193,10 @@ export default function GameCenter({onOpenAccuracy,onOpenModels,onOpenSelection}
   const archivedGame=settledGames.find(x=>x.eventId===selectedId);
   const selected=rows.find(x=>x.eventId===selectedId)||
                  (archivedGame?undefined:rows[0]);
+  const original = selected && ledger?.conferenceFirst?.[selected.eventId];
+  const conference = original && selected && original.home===selected.home && original.away===selected.away &&
+    Date.parse(original.start)===Date.parse(selected.scheduledStartUtc) ? original : null;
+  const peers = conference && ledger?.conferencePeers?.[conference.cohort]?.[conference.change];
   const alreadyStarted=Boolean(selected&&now&&new Date(selected.scheduledStartUtc).getTime()<=now);
   const availableShadows=selected?([
     ["Online logistic",selected.challengerHomeWinProbability],
@@ -359,6 +364,15 @@ export default function GameCenter({onOpenAccuracy,onOpenModels,onOpenSelection}
             <div className="gc-odds-bar" role="img" aria-label={selected.away+" "+percent(1-selected.homeWinProbability)+", "+selected.home+" "+percent(selected.homeWinProbability)}>
               <div style={{width:percent(1-selected.homeWinProbability)}}/></div>
             <p className="gc-model-name">{selected.model} · {selected.neutralSite?"No home advantage (neutral venue)":"65 Elo-point home adjustment"} · <strong>{selected.homeWinProbability>.5?selected.home:selected.away} favored</strong></p>
+            {conference && <details className="v18-model-guide">
+              <summary>Conference strength in the original pregame forecast</summary>
+              <p>At {when(conference.captured)}, Elo gave {conference.home} a {percent(conference.elo)} win chance.
+                The conference adjustment gave {percent(conference.adjusted)} ({plus(100*(conference.adjusted-conference.elo))} percentage points).
+                The model used scores through {conference.through}.</p>
+              <p>{conference.change==="changed"?"The adjustment switched the favorite.":conference.change==="even"?"One estimate gave both teams even odds.":"Both estimates favored the same team."}
+                {peers && <> In the latest report, {peers.games} verified {conference.cohort==="Tournament"?"NCAA tournament games":"other fixtures"} had this favorite pattern. Brier was {peers.eloBrier.toFixed(4)} for Elo and {peers.adjustedBrier.toFixed(4)} with conference strength.</>}</p>
+              <a href={basePath+"/forecasts/snapshots/"+encodeURIComponent(conference.snapshotId)+".json"}>Original forecast receipt</a>
+            </details>}
             <details className="v18-model-guide">
               <summary>What is this prediction based on? How does it differ from the score?</summary>
               <p><strong>Active game favorite:</strong> The displayed {selected.model||"Elo"} win probability is the model's probability of a win, not its projected score or a sportsbook spread.</p>

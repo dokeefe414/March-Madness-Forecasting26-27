@@ -16,6 +16,7 @@ from datetime import datetime,timezone,timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from .dashboard_ledger import write_dashboard
 from .ledger_time import first_picks, recorded
 from .snapshot import parse_time
 from .performance import _rate
@@ -90,7 +91,79 @@ def _calibration(rows:list[dict],field:str)->dict:
       "bins":bins,
       "policy":"Descriptive confidence-band frequency for unique source-verified original first picks only; at least 50 needed for monitoring, not for an accuracy guarantee."}
 
-def derive(folder:Path,now:datetime|None=None)->dict:
+def _baseline_intervals(rows):
+    """Percentile intervals for game-weighted means, sampled in result-date blocks."""
+    fields = ("accuracy", "brier", "logLoss")
+    totals = defaultdict(lambda: [0, 0., 0., 0.])
+    for row in rows:
+        block = totals[row["day"]]
+        score = _rate(row["official"], row["observedHome"])
+        block[0] += 1
+        for i, field in enumerate(("correct", "brier", "logLoss"), start=1):
+            block[i] += score[field]
+    if len(rows) < MIN_INTERVAL_GAMES or len(totals) < MIN_INTERVAL_DATES:
+        return dict.fromkeys(fields)
+    blocks = [totals[d] for d in sorted(totals)]
+    draws = {field: [] for field in fields}
+    rng = random.Random(20261221)
+    for _ in range(2000):
+        n, *sums = map(sum, zip(*rng.choices(blocks, k=len(blocks))))
+        for field, value in zip(fields, sums):
+            draws[field].append(value / n)
+    for values in draws.values():
+        values.sort()
+    return {field: [round(values[49], 6), round(values[1949], 6)] for field, values in draws.items()}
+
+
+def _baseline_evidence(rows):
+    seasons = defaultdict(list)
+    stages = {"November–December": [], "January–February": [], "March–April": [], "Other months": []}
+    venues = {"Listed home": [], "Listed neutral": [], "Venue unavailable": []}
+    matchups = {"Same conference": [], "Different conferences": [], "Membership unavailable": []}
+    for r in rows:
+        day = datetime.fromisoformat(r["day"]).date()
+        end_year = day.year + int(day.month >= 7)
+        seasons[f"{end_year-1}–{str(end_year)[2:]}"].append(r)
+        stage = {11:"November–December", 12:"November–December", 1:"January–February", 2:"January–February",
+                 3:"March–April", 4:"March–April"}.get(day.month, "Other months")
+        stages[stage].append(r)
+        venue = "Venue unavailable"
+        if type(r["neutralSite"]) is bool:
+            venue = "Listed neutral" if r["neutralSite"] else "Listed home"
+        venues[venue].append(r)
+        matchup = "Membership unavailable"
+        if r["homeConference"] and r["awayConference"]:
+            matchup = "Same conference" if r["homeConference"] == r["awayConference"] else "Different conferences"
+        matchups[matchup].append(r)
+    controls = (("Production", "official"), ("Original Elo", "elo"), ("Elo 3.0", "Elo 3.0 prospective"),
+                ("Fixed State-Space", "Fixed state-space"), ("Adaptive State-Space", "Adaptive state-space"),
+                ("Conference-adjusted Elo", "conferenceP"))
+    panels = []
+    for cohort in ("Other fixtures", "Tournament"):
+        paired = [r for r in rows if r["conferenceCohort"] == cohort and all(r[f] is not None for _, f in controls)]
+        scores = []
+        for name, field in controls:
+            compared = [dict(r, elo=r["Fixed state-space"], candidate=r[field]) for r in paired]
+            gain = sum((r["elo"]-r["observedHome"])**2 - (r["candidate"]-r["observedHome"])**2 for r in compared)
+            scores.append({"model":name, **_metrics(paired, field),
+                           "brierGainVsFixed":round(gain/len(paired), 6) if paired else None,
+                           "dateBlockGain95":_interval(compared)})
+        panels.append({"cohort":cohort, "games":len(paired), "dates":len({r["day"] for r in paired}), "models":scores})
+    decisive = [r for r in rows if r["official"] != .5]
+    missed = [r for r in decisive if (r["official"] > .5) != bool(r["observedHome"])]
+    dates = sorted({r["day"] for r in rows})
+    return {"dateRange":[dates[0], dates[-1]] if dates else None, "dates":len(dates),
+            "intervals95":_baseline_intervals(rows), "commonCohorts":panels,
+            "strata":{key:[{"label":label, "dates":len({r["day"] for r in group}), **_metrics(group,"official")}
+                           for label, group in groups.items()]
+                      for key, groups in (("season",seasons), ("stage",stages), ("venue",venues), ("matchup",matchups))},
+            "upsets":{"decisivePicks":len(decisive), "observed":len(missed),
+                      "expected":round(sum(min(r["official"],1-r["official"]) for r in decisive), 3),
+                      "highConfidencePicks":sum(max(r["official"],1-r["official"])>=.8 for r in decisive),
+                      "highConfidenceMisses":sum(max(r["official"],1-r["official"])>=.8 for r in missed)}}
+
+
+def derive(folder:Path,now:datetime|None=None,*,dashboard_out:Path|None=None)->dict:
     now = now or datetime.now(timezone.utc)
     captures = list(recorded(folder / "snapshots", now))
     first = first_picks(captures)
@@ -262,6 +335,8 @@ def derive(folder:Path,now:datetime|None=None)->dict:
     archive=json.loads(archive_file.read_text(encoding="utf-8")) if archive_file.exists() else {}
     if archive and parse_time(archive["generatedAtUtc"]) > now:
         archive = {}
+    if dashboard_out is not None:
+        write_dashboard(dashboard_out, archive, snapshots, first, verified, outcomes)
     health=archive.get("archiveHealth") or {}
     return {"schemaVersion":1,"mode":"first-pick-forward-research",
       "generatedAtUtc":now.isoformat().replace("+00:00","Z"),
@@ -275,6 +350,7 @@ def derive(folder:Path,now:datetime|None=None)->dict:
         "sourceWarnings":health.get("sourceWarnings",[]),
         "observedScheduleChanges":health.get("observedScheduleChanges",[])},
       "overall":_metrics(outcomes,"official"),
+      "baselineEvidence":_baseline_evidence(outcomes),
       "calibrationDiagnostics":_calibration(outcomes,"official"),
       "eloCalibrationDiagnostics":_calibration(outcomes,"elo"),
       "byRatingVersion":[{
@@ -306,8 +382,9 @@ def main():
     parser.add_argument("--ledger",type=Path,default=Path("web/public/forecasts"))
     parser.add_argument("--out",type=Path,default=Path("web/public/current/accuracy-research.json"))
     parser.add_argument("--as-of", type=parse_time, help="Inclusive archive generation cutoff with timezone")
+    parser.add_argument("--dashboard-out",type=Path,help="Export compact browser ledger for the current index")
     args=parser.parse_args()
-    report=derive(args.ledger, args.as_of)
+    report=derive(args.ledger, args.as_of, dashboard_out=args.dashboard_out)
     args.out.parent.mkdir(parents=True,exist_ok=True)
     args.out.write_text(json.dumps(report,indent=2,sort_keys=True)+"\n",encoding="utf-8")
     print(json.dumps({"originalPicks":report["immutableFirstPicks"],"verifiedFinals":report["verifiedUniqueFinals"],

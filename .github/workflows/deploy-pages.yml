@@ -220,7 +220,7 @@ jobs:
       - name: Publish immutable-first-pick daily, weekly and experimental score accuracy research
         env:
           PYTHONPATH: research
-        run: python -m forecast.accuracy_research --ledger web/public/forecasts --out web/public/current/accuracy-research.json
+        run: python -m forecast.accuracy_research --ledger web/public/forecasts --out web/public/current/accuracy-research.json --dashboard-out web/public/current/dashboard-ledger.json
       - name: Publish responsive Elo research comparison (not primary ranking)
         continue-on-error: true
         timeout-minutes: 6

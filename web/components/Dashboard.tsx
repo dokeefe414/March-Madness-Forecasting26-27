@@ -290,7 +290,7 @@ export default function Dashboard() {
             {loadStatus === "error" && <span className="year-status error" role="alert">Could not load historical season. {historicalError}</span>}
           </div>
         )}
-        {tab === "games" && <GameCenter onOpenAccuracy={()=>changeTab("predictions")} onOpenModels={()=>changeTab("models")} onOpenSelection={()=>changeTab("selection")}/>}
+        {hydrated && tab === "games" && <GameCenter onOpenAccuracy={()=>changeTab("predictions")} onOpenModels={()=>changeTab("models")} onOpenSelection={()=>changeTab("selection")}/>}
         {tab === "teams" && <TeamIntelligence/>}
         {tab === "models" && <ModelLab onOpenGames={()=>changeTab("games")} onOpenAccuracy={()=>changeTab("predictions")}/>}
         {tab === "current" && <><ChampionshipEntry onOpen={()=>changeTab("championship")}/><LiveSeason onOpenTeam={openTeam}/></>}

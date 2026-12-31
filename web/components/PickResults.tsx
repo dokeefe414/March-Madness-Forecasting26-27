@@ -1,26 +1,18 @@
 "use client";
-import {useEffect,useMemo,useState} from "react";
-const base=process.env.NEXT_PUBLIC_BASE_PATH||"";
+import {useMemo,useState} from "react";
 type Outcome={eventId:string;date:string;scheduledStartUtc:string;forecastAtUtc:string;
   home:string;away:string;homeScore:number|null;awayScore:number|null;predictedHome:number;
   observedHome:number;predictedWinner:string|null;actualWinner:string;correct:boolean|null;
   brier:number;model:string};
 type Unique={forecastedUniqueGames:number;settledUniqueGames:number;verifiedOutcomes?:Outcome[]};
-type Report={schemaVersion:number;generatedAtUtc:string;uniqueGames?:Unique};
+export type PickResultsReport={schemaVersion:number;generatedAtUtc:string;uniqueGames?:Unique};
 type Filter="all"|"correct"|"missed"|"even";
 const pct=(p:number)=>(p*100).toFixed(1)+"%";
 const eastern=(s:string)=>new Date(s).toLocaleString("en-US",{timeZone:"America/New_York",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})+" ET";
-export default function PickResults(){
- const [data,setData]=useState<Report|null>(null);
- const [error,setError]=useState("");
+export default function PickResults({data}:{data:PickResultsReport}){
  const [filter,setFilter]=useState<Filter>("all");
  const [search,setSearch]=useState("");
  const [limit,setLimit]=useState(24);
- useEffect(()=>{let active=true;fetch(base+"/forecasts/index.json",{cache:"no-store"}).then(r=>{
-    if(!r.ok)throw new Error("The source-verified ledger is not yet published.");
-    return r.json();
-  }).then(report=>{if(!active)return;if(report.schemaVersion!==1||!report.uniqueGames)throw new Error("Unknown archive schema");
-   setData(report);}).catch(e=>{if(active)setError(e.message)});return()=>{active=false}},[]);
  const original=data?.uniqueGames;
  const outcomes=useMemo(()=>original?.verifiedOutcomes||[],[original]);
  const correct=outcomes.filter(x=>x.correct===true).length;
@@ -32,7 +24,7 @@ export default function PickResults(){
   <div className="v13-feature-head"><span className="section-kicker">REAL RESULTS / PUBLIC FIRST-PICK RECEIPTS</span>
    <h3>RIGHT. <em>WRONG.</em> VERIFIED.</h3>
    <p>See exactly which original pregame favorite won and which was upset. Every result is the earliest archived prediction for a unique ESPN game, scored only after matching independent final-score evidence.</p></div>
-  {!data?<p role={error?"alert":"status"} className="v12-subtle">{error||"Loading independently verified game results…"}</p>:<>
+  {!original?<p role="status" className="v12-subtle">Verified first-pick results are unavailable in this archive.</p>:<>
    <div className="v14-result-metrics">
     <div><small>ORIGINAL FIRST PICKS</small><strong>{original?.forecastedUniqueGames??0}</strong></div>
     <div><small>VERIFIED FINALS</small><strong>{original?.settledUniqueGames??0}</strong></div>

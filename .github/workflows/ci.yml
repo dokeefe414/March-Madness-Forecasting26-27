@@ -137,7 +137,7 @@ jobs:
       - name: Verify forward first-pick research report derives solely from immutable files
         env:
           PYTHONPATH: research
-        run: python -m forecast.accuracy_research --ledger web/public/forecasts --out research/outputs/accuracy-research.json
+        run: python -m forecast.accuracy_research --ledger web/public/forecasts --out research/outputs/accuracy-research.json --dashboard-out research/outputs/dashboard-ledger.json
       - name: Audit any committed pregame forecast ledger
         env:
           PYTHONPATH: research
