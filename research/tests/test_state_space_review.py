@@ -9,7 +9,7 @@ class StateSpaceReviewTests(unittest.TestCase):
             at=FRESH_START-timedelta(days=21-d)
             for i in range(10):
                 y=i%2
-                out.append({"id":f"{d}-{i}","date":at.date().isoformat(),"at":at,"neutral":False,
+                out.append({"id":f"{d}-{i}","date":at.date().isoformat(),"at":at,"settled":at+timedelta(hours=18),"listedHome":True,"neutral":False,
                             "home":f"H{i}","away":f"A{i}","y":y,"p":{BASE:.55 if y else .45,ADAPTIVE:.8 if y else .2,FIXED:.8 if y else .2}})
         return out
     def test_historical_pass_not_fresh(self):
@@ -31,9 +31,9 @@ class StateSpaceReviewTests(unittest.TestCase):
         self.assertEqual(d["availability"]["listedHomeVerified"],201)
     def test_fresh_confirmation_can_be_reviewable_without_promotion(self):
         r=self.rows()
-        fresh=[{**x,"id":"fresh-"+x["id"],"at":x["at"]+timedelta(days=30),"date":(x["at"]+timedelta(days=30)).date().isoformat()} for x in r]
+        fresh=[{**x,"id":"fresh-"+x["id"],"at":x["at"]+timedelta(days=30),"settled":x["settled"]+timedelta(days=30),"date":(x["at"]+timedelta(days=30)).date().isoformat()} for x in r]
         # all dates of this new cohort must be beyond the lock
-        fresh=[{**x,"at":x["at"]+timedelta(days=30),"date":(x["at"]+timedelta(days=30)).date().isoformat()} for x in fresh]
+        fresh=[{**x,"at":x["at"]+timedelta(days=30),"settled":x["settled"]+timedelta(days=30),"date":(x["at"]+timedelta(days=30)).date().isoformat()} for x in fresh]
         d=evaluate(r+fresh,{},400,FRESH_START+timedelta(days=60))
         self.assertTrue(d["manualReviewEligible"])
         self.assertFalse(d["automaticPromotion"])

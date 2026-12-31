@@ -4,6 +4,7 @@ import argparse,json,math,random
 from collections import defaultdict
 from datetime import datetime,timedelta,timezone
 from pathlib import Path
+from .ledger_time import first_picks, recorded, stamp
 from .march_strength import metrics
 from .march_score_v2 import validate_receipt
 from .march_readiness import readiness
@@ -21,11 +22,6 @@ LEGACY={"baselineHomeWinProbability":"Original Elo","elo3HomeWinProbability":"El
         "challengerHomeWinProbability":"Online logistic","stateSpaceHomeWinProbability":"State-space",
         "adaptiveStateSpaceHomeWinProbability":"Adaptive state-space",
         "opponentAdjustedHomeWinProbability":"Opponent-adjusted","ensembleHomeWinProbability":"Original ensemble"}
-
-def stamp(v):
-    t=datetime.fromisoformat(v.replace("Z","+00:00"))
-    if t.tzinfo is None:raise ValueError("Naive source time")
-    return t
 
 def valid(p):
     return type(p) in (int,float) and math.isfinite(p) and 0<p<1
@@ -92,28 +88,17 @@ def validate_research(item,pred,snap):
 
 def read_first(ledger,now=None):
     now=now or datetime.now(timezone.utc)
-    first={}
-    for path in sorted((ledger/"snapshots").glob("*.json")):
-        snap=json.loads(path.read_text())
-        created=stamp(snap["generatedAtUtc"])
-        if created>now:continue
-        for pred in snap["predictions"]:
-            eid=str(pred["eventId"])
-            key=(created,snap["snapshotId"])
-            if eid not in first or key<first[eid][0]:
-                first[eid]=(key,snap,pred)
+    first = first_picks(recorded(ledger / "snapshots", now))
     finals={}
-    for path in sorted((ledger/"settlements").glob("*.json")):
-        group=json.loads(path.read_text())
-        at=stamp(group["generatedAtUtc"])
-        if at>now:continue
+    for at, group in recorded(ledger / "settlements", now):
         for row in group["results"]:
             if row.get("espnFinalVerified") is not True:continue
             k=row["predictionKey"]
             if k in finals and finals[k][1]!=row:raise ValueError("Conflicting independent settlement")
             if k not in finals or at<finals[k][0]:finals[k]=(at,row)
     rows=[]; coverage=defaultdict(int)
-    for eid,((created,_),snap,pred) in first.items():
+    for eid,(snap,pred) in first.items():
+        created=stamp(snap["generatedAtUtc"])
         start=stamp(pred["scheduledStartUtc"])
         if stamp(snap["ratingRetrievedAtUtc"])>created or created+timedelta(minutes=15)>=start:
             raise ValueError("Invalid original capture")
@@ -146,7 +131,7 @@ def read_first(ledger,now=None):
         y=int(h>a)
         if min(h,a)<=0 or h==a or y!=row["observedHome"]:raise ValueError("Invalid verified final")
         rows.append({"id":eid,"date":row["actualResultDate"],"at":created,"settled":settled,
-                     "home":pred["home"],"away":pred["away"],"scheduledDay":pred["scheduledEasternDate"],"sourceStamp":snap["ratingRetrievedAtUtc"],"neutral":pred.get("neutralSite") is True,
+                     "home":pred["home"],"away":pred["away"],"scheduledDay":pred["scheduledEasternDate"],"sourceStamp":snap["ratingRetrievedAtUtc"],"neutral":pred.get("neutralSite") is True,"listedHome":pred.get("neutralSite") is False,
                      "y":y,"h":h,"a":a,"p":probabilities,"research":item})
     return sorted(rows,key=lambda r:(r["date"],r["id"])),dict(coverage),len(first)
 

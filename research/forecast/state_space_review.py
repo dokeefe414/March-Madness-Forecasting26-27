@@ -5,6 +5,7 @@ from collections import Counter
 from datetime import datetime,timezone
 from pathlib import Path
 from .march_forward import read_first,_metrics,ci
+from .ledger_time import stamp
 
 VERSION="state-space-promotion-review-v1"
 FIXED="State-space"
@@ -15,6 +16,9 @@ BASE="Production"
 FRESH_START=datetime(2026,12,8,5,tzinfo=timezone.utc)
 MIN_GAMES=150
 MIN_DATES=20
+INCREMENT_START=datetime(2027,1,1,5,tzinfo=timezone.utc)
+INCREMENT_END=datetime(2027,3,1,5,tzinfo=timezone.utc)
+INCREMENT_CLOSE=datetime(2027,3,8,5,tzinfo=timezone.utc)
 
 def pair(rows,candidate=ADAPTIVE,baseline=BASE):
     cohort=[r for r in rows if candidate in r["p"] and baseline in r["p"]]
@@ -23,12 +27,12 @@ def pair(rows,candidate=ADAPTIVE,baseline=BASE):
             "baseline":a,"candidate":b,
             "gain":a["brier"]-b["brier"] if cohort else None,
             "interval95":ci(cohort,candidate,baseline),
-            "winnerDisagreements":sum((r["p"][baseline]>.5)!=(r["p"][candidate]>.5) for r in cohort)}
+            "winnerDisagreements":sum((r["p"][baseline]-.5)*(r["p"][candidate]-.5)<0 for r in cohort)}
 
-def sensitivity(rows):
+def sensitivity(rows, baseline=BASE):
     by_date=sorted({r["date"] for r in rows})
-    per_day=[{"date":d,**pair([r for r in rows if r["date"]==d])} for d in by_date]
-    deltas=[(r["p"][BASE]-r["y"])**2-(r["p"][ADAPTIVE]-r["y"])**2 for r in rows]
+    per_day=[{"date":d,**pair([r for r in rows if r["date"]==d], baseline=baseline)} for d in by_date]
+    deltas=[(r["p"][baseline]-r["y"])**2-(r["p"][ADAPTIVE]-r["y"])**2 for r in rows]
     n=len(rows);total=sum(deltas)
     date_sums=Counter();date_n=Counter();team_sums=Counter();team_n=Counter()
     for r,d in zip(rows,deltas):
@@ -51,7 +55,7 @@ def segments(rows):
         ("50–60% favorite",lambda r:max(r["p"][BASE],1-r["p"][BASE])<.6),
         ("60–75% favorite",lambda r:.6<=max(r["p"][BASE],1-r["p"][BASE])<.75),
         ("75–100% favorite",lambda r:max(r["p"][BASE],1-r["p"][BASE])>=.75),
-        ("Models disagree on winner",lambda r:(r["p"][BASE]>.5)!=(r["p"][ADAPTIVE]>.5)),
+        ("Models disagree on winner",lambda r:(r["p"][BASE]-.5)*(r["p"][ADAPTIVE]-.5)<0),
     ]
     return [{"segment":name,**pair([r for r in rows if f(r)])} for name,f in defs]
 
@@ -70,11 +74,32 @@ def fresh_eligible(r):
     # must occur after the frozen boundary.
     return r["at"]>=FRESH_START and r["date"]>="2026-12-08"
 
+def incremental_confirmation(eligible, now):
+    """Score once after the registered cutoff, using receipts known by that instant."""
+    sample = [r for r in eligible if FIXED in r["p"] and r.get("listedHome") is True
+              and INCREMENT_START <= r["at"] < INCREMENT_END and "2027-01-01" <= r["date"] < "2027-03-01"
+              and r["settled"] <= min(now, INCREMENT_CLOSE)]
+    comparison = checks = None
+    status = "scheduled" if now < INCREMENT_START else "collecting"
+    if now >= INCREMENT_CLOSE:
+        comparison = pair(sample, ADAPTIVE, FIXED)
+        checks = gates(comparison, sensitivity(sample, FIXED))
+        if checks["games"] and checks["dates"]:
+            status = "passed" if all(checks.values()) else "did-not-pass"
+        else:
+            status = "insufficient-evidence"
+    return {"status": status, "captureStartUtc": INCREMENT_START.isoformat(),
+            "captureEndExclusiveUtc": INCREMENT_END.isoformat(), "settlementDeadlineUtc": INCREMENT_CLOSE.isoformat(),
+            "games": len(sample), "dates": len({r["date"] for r in sample}),
+            "comparison": comparison, "gates": checks}
+
+
 def evaluate(rows,coverage,first,now):
     available=[r for r in rows if ADAPTIVE in r["p"]]
     eligible=[r for r in available if not r["neutral"]]
     old=[r for r in eligible if not fresh_eligible(r)]
     fresh=[r for r in eligible if fresh_eligible(r)]
+    fresh_common = [r for r in fresh if FIXED in r["p"]]
     historical=pair(old);hs=sensitivity(old);hg=gates(historical,hs)
     new=pair(fresh);ns=sensitivity(fresh);ng=gates(new,ns)
     common=[r for r in old if FIXED in r["p"]]
@@ -91,7 +116,10 @@ def evaluate(rows,coverage,first,now):
             "historicalReview":{"comparison":historical,"gates":hg,"allPassed":all(hg.values()),"sensitivity":hs,
                                 "segments":segments(old),"chronologicalHalves":phases,
                                 "fixedControl":fixed,"adaptiveSameCohort":adaptive,"adaptiveVsFixed":adaptation},
-            "freshConfirmation":{"comparison":new,"gates":ng,"allPassed":all(ng.values()),"sensitivity":ns,
+            "incrementalConfirmation":incremental_confirmation(eligible, now),
+            "freshConfirmation":{"fixedControl":pair(fresh_common, FIXED),
+                                "adaptiveSameCohort":pair(fresh_common), "adaptiveVsFixed":pair(fresh_common, ADAPTIVE, FIXED),
+                                "comparison":new,"gates":ng,"allPassed":all(ng.values()),"sensitivity":ns,
                                 "remainingGames":max(0,MIN_GAMES-new["games"]),"remainingDates":max(0,MIN_DATES-new["dates"])},
             "manualReviewEligible":all(hg.values()) and all(ng.values()),"automaticPromotion":False,
             "policy":"Historical review uses previously inspected archived first picks; candidate chosen after observing this cohort. Fresh confirmation is predeclared and includes only original captures on/after December 8 Eastern, listed-home games with frozen adaptive predictions and independent finals. Neutral games are excluded; missing forecasts are not backfilled. Date blocks do not eliminate all dependence. Fixed state-space is a matched control; improvement over production does not establish adaptive-specific benefit. No live selector change; manual review only."}
@@ -102,8 +130,8 @@ def report(ledger,now=None):
     return evaluate(rows,coverage,first,now)
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--ledger",type=Path,default=Path("web/public/forecasts"));p.add_argument("--out",type=Path,required=True);a=p.parse_args()
-    d=report(a.ledger);a.out.parent.mkdir(parents=True,exist_ok=True);a.out.write_text(json.dumps(d,indent=2,allow_nan=False)+"\n")
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--ledger",type=Path,default=Path("web/public/forecasts"));p.add_argument("--out",type=Path,required=True);p.add_argument("--as-of",type=stamp,help="Inclusive archive cutoff with timezone");a=p.parse_args()
+    d=report(a.ledger,a.as_of);a.out.parent.mkdir(parents=True,exist_ok=True);a.out.write_text(json.dumps(d,indent=2,allow_nan=False)+"\n")
     h=d["historicalReview"]
     print("State-space promotion review:",json.dumps({"historical":h["comparison"],"gates":h["gates"],"availability":d["availability"],
         "fixedControl":h["fixedControl"],"adaptiveVsFixed":h["adaptiveVsFixed"],"segments":h["segments"],"halves":h["chronologicalHalves"],

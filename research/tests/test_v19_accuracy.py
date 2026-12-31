@@ -33,7 +33,7 @@ def write(root,day="2026-11-18",frozen=True,results=True):
          "predictions":[{**snapshot["predictions"][0],"homeWinProbability":.09}]}
     (root/"snapshots"/"late.json").write_text(json.dumps(late))
     if results:
-        (root/"settlements"/"verified.json").write_text(json.dumps({"results":[
+        (root/"settlements"/"verified.json").write_text(json.dumps({"generatedAtUtc":day+"T23:59:00Z","results":[
             {"predictionKey":"early:one","eventId":"one","home":"Home","away":"Away",
              "actualResultDate":day,"homeScore":72,"awayScore":68,"observedHome":1,
              "espnFinalVerified":True},

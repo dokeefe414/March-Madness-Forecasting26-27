@@ -16,6 +16,7 @@ from datetime import datetime,timezone,timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from .ledger_time import first_picks, recorded
 from .snapshot import parse_time
 from .performance import _rate
 from .elo_v3_forward_diagnostics import derive as elo3_diagnostics
@@ -67,7 +68,7 @@ def _calibration(rows:list[dict],field:str)->dict:
     valid=[r for r in rows if r.get(field) is not None]
     bins=[]
     for i in range(5):
-        lo=.5+.1*i;hi=.5+.1*(i+1)
+        lo=(5+i)/10;hi=(6+i)/10
         group=[r for r in valid
                if lo<=max(r[field],1-r[field])<
                   (hi if i<4 else 1.000001)]
@@ -90,20 +91,19 @@ def _calibration(rows:list[dict],field:str)->dict:
       "policy":"Descriptive confidence-band frequency for unique source-verified original first picks only; at least 50 needed for monitoring, not for an accuracy guarantee."}
 
 def derive(folder:Path,now:datetime|None=None)->dict:
-    now=(now or datetime.now(timezone.utc)).astimezone(timezone.utc)
-    snapshots=[json.loads(p.read_text(encoding="utf-8")) for p in sorted((folder/"snapshots").glob("*.json"))]
-    settlement_groups=[json.loads(p.read_text(encoding="utf-8")) for p in sorted((folder/"settlements").glob("*.json"))]
-    first={}
-    for snap in sorted(snapshots,key=lambda s:(s["generatedAtUtc"],s["snapshotId"])):
-        for pred in snap.get("predictions",[]):
-            first.setdefault(str(pred["eventId"]),(snap,pred))
+    now = now or datetime.now(timezone.utc)
+    captures = list(recorded(folder / "snapshots", now))
+    first = first_picks(captures)
+    snapshots = [snap for _, snap in captures]
     verified={}
-    for group in settlement_groups:
+    for settled_at, group in recorded(folder / "settlements", now):
         for r in group.get("results",[]):
             key=str(r["predictionKey"])
-            if key in verified and verified[key]!=r:raise ValueError("Conflicting original settlement receipt")
             if r.get("espnFinalVerified") is True:
-                verified[key]=r
+                if key in verified and verified[key][1] != r:
+                    raise ValueError("Conflicting original settlement receipt")
+                if key not in verified or settled_at < verified[key][0]:
+                    verified[key] = (settled_at, r)
     conference_counts = {"Tournament": 0, "Other fixtures": 0}
     outcomes=[]
     pending=[]
@@ -125,14 +125,16 @@ def derive(folder:Path,now:datetime|None=None)->dict:
                     or conf.get("ratingCutoffExclusive") != pred["scheduledEasternDate"]
                     or not conf.get("trainedThroughDate")
                     or conf["trainedThroughDate"] >= pred["scheduledEasternDate"]
+                    or _valid_probability(conf.get("baseline")) is None
+                    or type(conf.get("ncaaTournament")) is not bool
                     or conf.get("baseline") != pred.get("baselineHomeWinProbability")
                     or _valid_probability(conf.get("homeWinProbability")) is None
                     or conf["homeWinProbability"] != pred.get("conferenceHomeWinProbability")):
                 raise ValueError("Invalid frozen conference forecast")
             conference_cohort = "Tournament" if conf["ncaaTournament"] else "Other fixtures"
             conference_counts[conference_cohort] += 1
-        row=verified.get(key)
-        if row is None:
+        receipt=verified.get(key)
+        if receipt is None:
             hrs=(now-start).total_seconds()/3600
             status=("upcoming" if hrs<0 else "recent-start" if hrs<5 else
                     "awaiting-final" if hrs<=48 else "delayed-review")
@@ -140,6 +142,13 @@ def derive(folder:Path,now:datetime|None=None)->dict:
                 "home":pred["home"],"away":pred["away"],"listedStartUtc":pred["scheduledStartUtc"],
                 "status":status,"hoursSinceListedStart":round(max(0,hrs),1)})
             continue
+        settled_at, row = receipt
+        if (settled_at <= start or row["actualResultDate"] != pred["scheduledEasternDate"]
+                or ("forecastAtUtc" in row and parse_time(row["forecastAtUtc"]) != created)
+                or ("scheduledStartUtc" in row and parse_time(row["scheduledStartUtc"]) != start)
+                or ("snapshotId" in row and row["snapshotId"] != snap["snapshotId"])
+                or ("predictedHome" in row and row["predictedHome"] != pred["homeWinProbability"])):
+            raise ValueError("Verified settlement does not match original pick or timing")
         if row.get("eventId")!=eid or row.get("home")!=pred["home"] or row.get("away")!=pred["away"]:
             raise ValueError("Verified result's original matchup identity changed")
         h,a=int(row["homeScore"]),int(row["awayScore"])
@@ -166,7 +175,9 @@ def derive(folder:Path,now:datetime|None=None)->dict:
                 "homeScoreError":round(abs(sh-h),5),"awayScoreError":round(abs(sa-a),5)}
         outcomes.append({"eventId":eid,"day":day,"weekStart":datetime.fromisoformat(day).date().strftime("%G-W%V"),
           "home":pred["home"],"away":pred["away"],"observedHome":y,
-          "homeScore":h,"awayScore":a,
+          "homeScore":h,"awayScore":a,"neutralSite":pred.get("neutralSite"),
+          "homeConference":(conf.get("home") or {}).get("conferenceId") if conf else None,
+          "awayConference":(conf.get("away") or {}).get("conferenceId") if conf else None,
           "forecastAtUtc":snap["generatedAtUtc"],
           "official":official,"elo":baseline,**alternatives,
           "ratingMethodVersion":pred.get("ratingMethodVersion") or "pre-v2.1-unversioned",
@@ -249,6 +260,8 @@ def derive(folder:Path,now:datetime|None=None)->dict:
             ("upcoming","recent-start","awaiting-final","delayed-review")}
     archive_file=folder/"index.json"
     archive=json.loads(archive_file.read_text(encoding="utf-8")) if archive_file.exists() else {}
+    if archive and parse_time(archive["generatedAtUtc"]) > now:
+        archive = {}
     health=archive.get("archiveHealth") or {}
     return {"schemaVersion":1,"mode":"first-pick-forward-research",
       "generatedAtUtc":now.isoformat().replace("+00:00","Z"),
@@ -292,8 +305,9 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ledger",type=Path,default=Path("web/public/forecasts"))
     parser.add_argument("--out",type=Path,default=Path("web/public/current/accuracy-research.json"))
+    parser.add_argument("--as-of", type=parse_time, help="Inclusive archive generation cutoff with timezone")
     args=parser.parse_args()
-    report=derive(args.ledger)
+    report=derive(args.ledger, args.as_of)
     args.out.parent.mkdir(parents=True,exist_ok=True)
     args.out.write_text(json.dumps(report,indent=2,sort_keys=True)+"\n",encoding="utf-8")
     print(json.dumps({"originalPicks":report["immutableFirstPicks"],"verifiedFinals":report["verifiedUniqueFinals"],
