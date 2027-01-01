@@ -11302,6 +11302,19 @@
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
+      "away": "Canisius",
+      "awayEspnTeamId": "2099",
+      "awayScore": 54,
+      "date": "2027-01-01",
+      "eventId": "401920284",
+      "firstObservedAtUtc": "2027-01-01T21:16:37.288369Z",
+      "home": "Marist",
+      "homeEspnTeamId": "2368",
+      "homeScore": 82,
+      "scheduledStartUtc": "2027-01-01T19:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
       "away": "CSUN",
       "awayEspnTeamId": "2463",
       "awayScore": 74,
@@ -19128,6 +19141,19 @@
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
+      "away": "UNC Asheville",
+      "awayEspnTeamId": "2427",
+      "awayScore": 68,
+      "date": "2027-01-01",
+      "eventId": "401924034",
+      "firstObservedAtUtc": "2027-01-01T21:16:37.288369Z",
+      "home": "USC Upstate",
+      "homeEspnTeamId": "2908",
+      "homeScore": 76,
+      "scheduledStartUtc": "2027-01-01T19:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
       "away": "Long Beach St.",
       "awayEspnTeamId": "299",
       "awayScore": 66,
@@ -19505,6 +19531,19 @@
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
+      "away": "Merrimack",
+      "awayEspnTeamId": "2771",
+      "awayScore": 72,
+      "date": "2027-01-01",
+      "eventId": "401924783",
+      "firstObservedAtUtc": "2027-01-01T21:16:37.288369Z",
+      "home": "Manhattan",
+      "homeEspnTeamId": "2363",
+      "homeScore": 68,
+      "scheduledStartUtc": "2027-01-01T19:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
       "away": "Marist",
       "awayEspnTeamId": "2368",
       "awayScore": 60,
@@ -19648,6 +19687,19 @@
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
+      "away": "Niagara",
+      "awayEspnTeamId": "315",
+      "awayScore": 72,
+      "date": "2027-01-01",
+      "eventId": "401924849",
+      "firstObservedAtUtc": "2027-01-01T21:16:37.288369Z",
+      "home": "Sacred Heart",
+      "homeEspnTeamId": "2529",
+      "homeScore": 89,
+      "scheduledStartUtc": "2027-01-01T19:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
       "away": "Quinnipiac",
       "awayEspnTeamId": "2514",
       "awayScore": 67,
@@ -19723,6 +19775,19 @@
       "homeEspnTeamId": "2520",
       "homeScore": 61,
       "scheduledStartUtc": "2026-12-30T00:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
+      "away": "Saint Peter's",
+      "awayEspnTeamId": "2612",
+      "awayScore": 60,
+      "date": "2027-01-01",
+      "eventId": "401924865",
+      "firstObservedAtUtc": "2027-01-01T21:16:37.288369Z",
+      "home": "Quinnipiac",
+      "homeEspnTeamId": "2514",
+      "homeScore": 61,
+      "scheduledStartUtc": "2027-01-01T19:00:00Z",
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
