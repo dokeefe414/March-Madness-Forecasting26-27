@@ -15943,6 +15943,19 @@
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
+      "away": "Iona",
+      "awayEspnTeamId": "314",
+      "awayScore": 71,
+      "date": "2027-01-01",
+      "eventId": "401921197",
+      "firstObservedAtUtc": "2027-01-02T01:56:08.032499Z",
+      "home": "Siena",
+      "homeEspnTeamId": "2561",
+      "homeScore": 84,
+      "scheduledStartUtc": "2027-01-01T20:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
       "away": "Temple",
       "awayEspnTeamId": "218",
       "awayScore": 70,
@@ -18738,6 +18751,32 @@
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
+      "away": "Drake",
+      "awayEspnTeamId": "2181",
+      "awayScore": 67,
+      "date": "2027-01-01",
+      "eventId": "401922526",
+      "firstObservedAtUtc": "2027-01-02T01:56:08.032499Z",
+      "home": "Murray St.",
+      "homeEspnTeamId": "93",
+      "homeScore": 88,
+      "scheduledStartUtc": "2027-01-01T21:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
+      "away": "UIC",
+      "awayEspnTeamId": "82",
+      "awayScore": 66,
+      "date": "2027-01-01",
+      "eventId": "401922527",
+      "firstObservedAtUtc": "2027-01-02T01:56:08.032499Z",
+      "home": "Belmont",
+      "homeEspnTeamId": "2057",
+      "homeScore": 78,
+      "scheduledStartUtc": "2027-01-01T22:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
       "away": "Mercer",
       "awayEspnTeamId": "2382",
       "awayScore": 84,
@@ -19138,6 +19177,45 @@
       "homeEspnTeamId": "2349",
       "homeScore": 61,
       "scheduledStartUtc": "2026-12-20T18:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
+      "away": "Charleston So.",
+      "awayEspnTeamId": "2127",
+      "awayScore": 75,
+      "date": "2027-01-01",
+      "eventId": "401924031",
+      "firstObservedAtUtc": "2027-01-02T01:56:08.032499Z",
+      "home": "Longwood",
+      "homeEspnTeamId": "2344",
+      "homeScore": 71,
+      "scheduledStartUtc": "2027-01-01T22:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
+      "away": "Gardner-Webb",
+      "awayEspnTeamId": "2241",
+      "awayScore": 72,
+      "date": "2027-01-01",
+      "eventId": "401924032",
+      "firstObservedAtUtc": "2027-01-02T01:56:08.032499Z",
+      "home": "Winthrop",
+      "homeEspnTeamId": "2737",
+      "homeScore": 90,
+      "scheduledStartUtc": "2027-01-01T19:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
+      "away": "Presbyterian",
+      "awayEspnTeamId": "2506",
+      "awayScore": 69,
+      "date": "2027-01-01",
+      "eventId": "401924033",
+      "firstObservedAtUtc": "2027-01-02T01:56:08.032499Z",
+      "home": "Radford",
+      "homeEspnTeamId": "2515",
+      "homeScore": 77,
+      "scheduledStartUtc": "2027-01-01T21:00:00Z",
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
