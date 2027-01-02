@@ -19570,6 +19570,19 @@
       "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
     },
     {
+      "away": "Fairfield",
+      "awayEspnTeamId": "2217",
+      "awayScore": 87,
+      "date": "2027-01-01",
+      "eventId": "401924768",
+      "firstObservedAtUtc": "2027-01-02T10:11:29.282839Z",
+      "home": "Rider",
+      "homeEspnTeamId": "2520",
+      "homeScore": 67,
+      "scheduledStartUtc": "2027-01-02T00:00:00Z",
+      "source": "ESPN college basketball STATUS_FINAL and season-2027 provider-authorized team IDs"
+    },
+    {
       "away": "Manhattan",
       "awayEspnTeamId": "2363",
       "awayScore": 86,
